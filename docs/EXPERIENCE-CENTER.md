@@ -86,3 +86,12 @@ WhatsApp click-to-chat; lead capture & CRM sync; smart contact routing; callback
 - Domain policy is designed around customer registrant ownership and transparent registrar/renewal charges. Registrar and registry rules control expiry, redemption and transfer locks; BusinessOS does not promise a grace period or domain recovery.
 - External photos are illustrative demo imagery only, not exclusive client assets. Unsplash's licence allows many commercial uses but does not grant rights to trademarks, recognisable people or depicted artwork, and restricts compiling images to build a competing image service. Use the images only as incidental website-demo placeholders and replace them with customer-approved/licensed assets for production.
 - The API/database and merchant payment limitations recorded above are unchanged. Static GitHub Pages deployment does not activate customer order processing, ticketing or payments.
+
+
+## Enterprise showroom redesign — 21 December 2026
+- Added a new visual layer without replacing the existing Experience Center rendering logic. It refines the header, navigation, hero, category directory, concept cards, preview workspace, visual style library, Experience Lab, decision planner, support cards and footer.
+- Added scroll progress, active-section navigation, progressive reveals, card/photo hover depth, hero entrance and a motion preference control. The controller honours `prefers-reduced-motion` and the visitor's motion-off choice.
+- The redesign retains the 43-category catalogue, 6 visual styles, 5 layouts, 10 page architectures, 50-item capability library, 26 local planning tools, customer discovery planner and support/terms links.
+- The 12,900 figure remains a calculated count of selectable design directions (43 × 6 × 5 × 10), not a count of separately built websites.
+- The UI is an original BusinessOS design informed by enterprise website patterns; it does not copy Salesforce source, brand assets or claim pixel-perfect reproduction of Salesforce motion.
+- All visual states require manual verification across current mobile and desktop browsers after deployment; CI success alone is not visual QA.
