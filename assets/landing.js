@@ -67,3 +67,29 @@ demoTabs.forEach(tab=>tab.addEventListener("click",()=>{demoTabs.forEach(item=>{
   });
  }
 })();
+
+
+/* Synchronized scroll progress: cards settle into the layered stack together */
+(()=> {
+ "use strict";
+ const cards=[...document.querySelectorAll(".modules-section .capability-group")];
+ if(!cards.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ let frame=0;
+ const update=()=>{
+  frame=0;
+  const vh=window.innerHeight||800;
+  cards.forEach((card,index)=>{
+   const rect=card.getBoundingClientRect();
+   const stickyTop=window.matchMedia("(max-width:760px)").matches
+    ? 78 + index*68
+    : 96 + index*76;
+   const startTop=Math.max(vh*.88,stickyTop+150);
+   const progress=Math.max(0,Math.min(1,(startTop-rect.top)/(startTop-stickyTop)));
+   card.style.setProperty("--suite-scroll-progress",progress.toFixed(4));
+  });
+ };
+ const schedule=()=>{if(!frame)frame=window.requestAnimationFrame(update)};
+ window.addEventListener("scroll",schedule,{passive:true});
+ window.addEventListener("resize",schedule,{passive:true});
+ update();
+})();
