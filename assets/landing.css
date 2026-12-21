@@ -539,12 +539,26 @@ body{overflow-x:hidden}
 }
 
 
-/* Refined layered stack: preserve a visible slice of every preceding suite card */
+/* Progressive overlap: the next suite card starts moving while the previous card is still pinned */
+.modules-section .capability-groups{
+  gap:0;
+}
 .modules-section .capability-group{
-  top:calc(96px + var(--suite-stack-index,0) * 24px);
+  top:calc(96px + var(--suite-stack-index,0) * 28px);
+}
+.modules-section .capability-group + .capability-group{
+  margin-top:-172px;
 }
 @media(max-width:760px){
   .modules-section .capability-group{
-    top:calc(78px + var(--suite-stack-index,0) * 18px);
+    top:calc(78px + var(--suite-stack-index,0) * 22px);
+  }
+  .modules-section .capability-group + .capability-group{
+    margin-top:-132px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .modules-section .capability-group + .capability-group{
+    margin-top:0;
   }
 }
