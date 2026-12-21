@@ -1,65 +1,29 @@
 # BusinessOS — Implementation Roadmap
 
-The roadmap is dependency-driven. Do not skip security foundations to build feature screens that cannot safely persist data.
+Dependency-driven delivery; do not skip security foundations.
 
 ## Phase 0 — Repository and product foundation
-**Deliverables:** repository baseline, product blueprint, architecture, requirements register, security baseline, feature status and contribution workflow.  
-**Exit:** documents agree; owner reviews scope and unresolved decisions.
+Repository baseline, blueprint, architecture, requirements, security baseline, feature status and contribution workflow. Exit: documents align and owner reviews scope/open decisions.
 
 ## Phase 1 — Technical proof-of-concept
-- Compare one frontend approach and one API approach.
-- Prove local Windows development and Android browser responsiveness.
-- Demonstrate Hindi/English locale switching, no-sidebar navigation and accessible form/table patterns.
-- Prove database migrations, API contract, CI and test setup.
-**Exit:** stack and hosting decision recorded in ADR; repeatable setup documented.
+Compare frontend/API approaches; prove local Windows development and Android responsiveness; demonstrate Hindi/English switching, no-sidebar navigation, accessible forms/tables, migrations, API contract, CI and tests. Exit: stack/hosting decision recorded in ADR.
 
 ## Phase 2 — Secure platform core
-- PostgreSQL schema and migrations.
-- Identity, secure sessions, password recovery and MFA path.
-- Organizations, invitations and memberships.
-- Server-side RBAC and tenant context.
-- Audit events, rate limiting, secrets handling and backup/restore.
-**Exit:** cross-tenant negative tests, auth tests, restore drill and security review pass.
+PostgreSQL migrations; identity, sessions, recovery and MFA path; organizations/memberships; server-side RBAC and tenant context; audit, rate limits, secrets and backup/restore. Exit: auth and cross-tenant tests plus restore drill pass.
 
-## Phase 3 — First useful business workspace
-- Owner/admin and staff workspace.
-- Customers, leads, contacts and activity timeline.
-- Projects, tasks, assignments and comments.
-- File uploads with tenant isolation.
-- Search, notifications and export.
-**Exit:** core workflows pass browser E2E in Hindi and English on mobile and desktop.
+## Phase 3 — First useful workspace
+Owner/admin and staff workspaces; customers/leads/contacts; projects/tasks/comments; tenant-isolated files; search, notifications and export. Exit: bilingual mobile/desktop E2E passes.
 
 ## Phase 4 — Commercial operations
-- Products/services, quotes, orders and invoices.
-- Expenses and payment-provider integration through hosted checkout.
-- Plan entitlements, subscription lifecycle and webhook verification.
-- Inventory and fulfillment.
-**Exit:** idempotent financial operations and reconciliation tests; tax/legal review completed.
+Products/services, quotes, orders, invoices, expenses, hosted checkout, plan entitlements, verified webhooks, inventory and fulfillment. Exit: idempotency/reconciliation tests and tax/legal review.
 
 ## Phase 5 — Customer, content and growth
-- Customer portal and support.
-- Website/content studio, form capture and publishing.
-- Campaigns, communications and analytics.
-- Knowledge base and academy.
-**Exit:** permission, privacy, publishing rollback and analytics validation.
+Customer portal/support, website/content studio, forms/publishing, campaigns, communications, analytics, knowledge base and academy. Exit: permission/privacy/publishing rollback checks pass.
 
-## Phase 6 — AI and workflow automation
-- Provider-neutral AI gateway and local-model option where viable.
-- Retrieval scoped to user/tenant permissions.
-- Tool allowlists, approvals and audit trails.
-- Durable workflow execution, retries, idempotency and monitoring.
-**Exit:** no unapproved consequential action; prompt/data boundary and abuse tests pass.
+## Phase 6 — AI and automation
+Provider-neutral gateway, permission-scoped retrieval, tool allowlists, approvals, durable workflows, retries and monitoring. Exit: no unapproved consequential action; abuse and data-boundary tests pass.
 
 ## Phase 7 — Enterprise readiness
-- Multiple entities/branches, advanced policy controls.
-- SSO/SCIM where justified, retention and export controls.
-- Observability, incident response, disaster recovery and capacity testing.
-- Accessibility and independent security assessment.
-**Exit:** documented operational readiness and owner release approval.
+Multiple entities, advanced policies, SSO/SCIM where justified, retention/export, observability, incident response, disaster recovery, capacity and independent security assessment. Exit: operational readiness and owner release approval.
 
-## Delivery rules
-
-- Work in small branches and reviewable commits.
-- Each phase has an explicit acceptance checklist.
-- Keep a working release at every milestone; do not replace the entire app in one risky change.
-- No production launch while P0 requirements are open.
+Work in small branches and reviewable commits. Keep a working release at each milestone. No production launch while P0 requirements remain open.

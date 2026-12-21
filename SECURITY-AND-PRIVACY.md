@@ -1,59 +1,34 @@
 # BusinessOS — Security and Privacy Baseline
 
-**Status:** required controls and review checklist; this document is not evidence that controls are implemented.
+**Status:** required controls; this document does not prove they are implemented.
 
 ## Identity and access
-- Use a proven password-hashing algorithm (Argon2id preferred where supported); never store plaintext or reversible passwords.
-- Secure, HttpOnly, SameSite cookies for browser sessions; rotate identifiers after login/privilege change and revoke on logout/recovery.
-- MFA support, recovery codes and abuse-resistant recovery workflow.
-- Enforce authorization server-side on every request and background job.
-- Default-deny permissions; least privilege; separate platform operator access from tenant administrator access.
+Use a proven password hash (Argon2id preferred); never store plaintext/reversible passwords. Use Secure, HttpOnly, SameSite browser cookies; rotate sessions after login/privilege changes and revoke on logout/recovery. Support MFA and safe recovery. Enforce authorization on every request and job; default deny and least privilege.
 
 ## Tenant isolation
-- Derive tenant context from verified membership.
-- Scope every query, write, export, file, cache key, notification and queued job.
-- Never trust a client-provided tenant ID without membership validation.
-- Add cross-tenant denial tests for every resource type.
-- Audit platform support access and require justification.
+Derive tenant context from verified membership. Scope every query, write, export, file, cache, notification and queued job. Never trust a client tenant ID without membership validation. Add cross-tenant denial tests for every resource. Audit platform support access.
 
 ## Application and API
-- Validate and normalize untrusted input.
-- Use CSRF protection where cookie-authenticated state-changing requests require it.
-- Apply rate limits, request size limits, secure headers and safe CORS policy.
-- Prevent SQL injection with parameterized queries; prevent XSS with contextual output encoding and safe content sanitization.
-- Verify webhook signatures and make webhook handling idempotent.
-- Do not expose stack traces, internal IDs unnecessarily or secrets in errors.
+Validate untrusted input; use CSRF protection where cookie-authenticated mutations require it; apply rate/request limits, secure headers and restrictive CORS. Use parameterized SQL, contextual output encoding and safe sanitization. Verify webhook signatures and make processing idempotent. Never expose stack traces or secrets.
 
 ## Data and files
-- TLS in transit; encryption at rest through platform/database/storage controls.
-- Private object storage, short-lived signed links and tenant-scoped authorization.
-- Define retention, export, correction and deletion workflows.
-- Keep production data out of development fixtures and logs.
-- Backups must be encrypted, access controlled and restore-tested.
+TLS in transit; encryption at rest through platform/database/storage controls. Private object storage, short-lived signed links and tenant-scoped authorization. Define retention/export/correction/deletion. Keep production data out of fixtures/logs. Encrypt, restrict and restore-test backups.
 
 ## AI and automation
-- Treat prompts, retrieved documents and tool outputs as untrusted input.
-- Enforce user and tenant permissions before retrieval and again before tool execution.
-- Use tool allowlists and least-privilege credentials.
-- Require human approval for financial, external communication, deletion, publishing or permission-changing actions.
-- Record model/provider, usage, action, approval and result metadata without logging secrets or unnecessary personal data.
+Treat prompts, retrieved documents and tool outputs as untrusted. Check user/tenant permissions before retrieval and tool execution. Use allowlists and least-privilege credentials. Require human approval for financial, external communication, deletion, publishing or permission changes. Avoid logging secrets or unnecessary personal data.
 
 ## Supply chain and operations
-- Pin and review dependencies; automate vulnerability alerts and updates.
-- Run secret scanning and dependency scanning in CI.
-- Keep secrets in deployment secret stores; rotate and revoke exposed credentials.
-- Maintain audit logs, monitoring, incident response and rollback procedures.
-- Test restore and recovery objectives.
+Pin/review dependencies; automate vulnerability alerts; run secret and dependency scans in CI. Store secrets in deployment secret stores and rotate exposures. Maintain audit logs, monitoring, incident response, rollback and tested recovery.
 
-## Release security gates
-- [ ] Authentication and session tests pass.
-- [ ] Authorization tests cover each role and action.
-- [ ] Cross-tenant negative tests pass for APIs, files, jobs, exports and caches.
-- [ ] Input validation, CSRF, XSS and rate-limit checks reviewed.
-- [ ] Dependency and secret scans pass; findings triaged.
-- [ ] Backup restore drill completed.
+## Release gates
+- [ ] Authentication/session tests pass.
+- [ ] Authorization covers each role/action.
+- [ ] Cross-tenant tests cover APIs, files, jobs, exports and caches.
+- [ ] Input validation, CSRF, XSS and rate limits reviewed.
+- [ ] Dependency/secret scans pass and findings triaged.
+- [ ] Backup restore drill complete.
 - [ ] AI tools have permission checks and approval gates.
-- [ ] Privacy, retention and deletion behavior documented.
-- [ ] No unresolved critical/high security issue accepted without explicit risk sign-off.
+- [ ] Privacy, retention and deletion documented.
+- [ ] No unresolved critical/high issue without explicit risk sign-off.
 
-Do not claim a penetration test, compliance certification or complete security review unless an independent, scoped assessment actually occurred.
+Do not claim penetration testing or compliance certification without a scoped assessment.
