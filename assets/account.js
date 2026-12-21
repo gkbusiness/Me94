@@ -42,6 +42,7 @@
       if(demoPill)demoPill.hidden=true;
       const notice=document.querySelector(".notice");
       if(notice)notice.textContent="Connected workspace · "+me.user.email;
+      window.dispatchEvent(new CustomEvent("businessos:authenticated",{detail:{organizationId:orgId,user:me.user}}));
       message("Signed in as "+me.user.email+". "+orgs.length+" workspace(s) available.");
     }catch(error){button.textContent="Sign in";message("Not signed in. "+error.message);}
   }
