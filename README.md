@@ -77,3 +77,26 @@ Before production business data is allowed, the platform still needs email verif
 ### Connecting a hosted API to the frontend
 
 The workspace account dialog accepts the public HTTPS base URL of a deployed BusinessOS API. The API must set `APP_ORIGIN=https://gkbusiness.github.io` (or the exact custom-domain origin), enable credentialed CORS, and use secure cross-site session cookies when frontend and API are on different sites (`COOKIE_SAME_SITE=none` with `Secure` in production). Do not put database credentials or session secrets in frontend files. This connection currently covers account/session and organization discovery only; customer/task CRUD and the other modules still need frontend data adapters and end-to-end verification.
+
+
+## Railway full-stack deployment
+
+BusinessOS can run as one Railway web service plus a Railway PostgreSQL service. The Node service serves the landing page, workspace assets and API from the same origin so secure session cookies remain first-party.
+
+1. Connect this GitHub repository to Railway and create a PostgreSQL service in the same project.
+2. Deploy the repository as a Node service using the checked-in `railway.json` configuration.
+3. Add these variables to the Node service:
+   - `NODE_ENV=production`
+   - `DATABASE_URL=${{Postgres.DATABASE_URL}}` (use the actual PostgreSQL service name if it differs)
+   - `SESSION_SECRET` = a newly generated random secret of at least 32 characters
+   - `APP_ORIGIN` = the exact public HTTPS origin assigned to the Node service, with no trailing slash
+   - `TRUST_PROXY=true`
+   - `COOKIE_SAME_SITE=lax`
+   - `DATABASE_SSL=false` when using Railway's private-network Postgres URL; follow the database provider's SSL instructions if using a public URL
+4. Generate a Railway domain for the Node service. Set `APP_ORIGIN` to that exact domain and redeploy.
+5. Open the Railway domain. The account dialog uses the current site origin as the API URL by default. Create the first owner account and workspace.
+6. Verify `/health` returns `{"status":"ok"}` and test registration, sign-in, sign-out and a customer/task create flow.
+
+Migrations run automatically before the server starts. Keep database credentials and `SESSION_SECRET` in Railway Variables only; never commit them. Configure backups and a paid persistent database before storing business-critical data. The GitHub Pages demo remains available separately.
+
+This deployment configuration does not provision a Railway account, create paid resources, or deploy without an authenticated Railway connection and your approval of provider-side resources.

@@ -31,10 +31,22 @@
       $("select[name=organizationId]").innerHTML=orgs.map(o=>'<option value="'+o.id+'">'+o.name.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+' · '+o.role+'</option>').join("");
       $("select[name=organizationId]").value=orgId;
       button.textContent=me.user.name.split(" ")[0];
+      const active=orgs.find(o=>o.id===orgId);
+      if(active){
+        const workspaceName=document.querySelector(".workspace-switch strong");
+        const workspaceIcon=document.querySelector(".workspace-switch-icon");
+        if(workspaceName)workspaceName.textContent=active.name;
+        if(workspaceIcon)workspaceIcon.textContent=active.name.slice(0,1).toUpperCase();
+      }
+      const demoPill=document.querySelector(".demo-pill");
+      if(demoPill)demoPill.hidden=true;
+      const notice=document.querySelector(".notice");
+      if(notice)notice.textContent="Connected workspace · "+me.user.email;
+      window.dispatchEvent(new CustomEvent("businessos:authenticated",{detail:{organizationId:orgId,user:me.user}}));
       message("Signed in as "+me.user.email+". "+orgs.length+" workspace(s) available.");
     }catch(error){button.textContent="Sign in";message("Not signed in. "+error.message);}
   }
-  button.addEventListener("click",()=>{dialog.showModal();$("input[name=apiBase]").value=base();sync();});
+  button.addEventListener("click",()=>{dialog.showModal();$("input[name=apiBase]").value=base() || location.origin;sync();});
   $("#accountClose").addEventListener("click",()=>dialog.close());
   $("select[name=organizationId]").addEventListener("change",e=>{localStorage.setItem(orgKey,e.target.value);message("Workspace changed. Reloading workspace data…");location.reload();});
   $("#accountForm").addEventListener("submit",async e=>{
