@@ -210,7 +210,7 @@ test("Website Project Studio provides a guided, secure project request journey",
   assert.match(script, /verify-payment/);
   assert.match(styles, /wo-feature-grid/);
   assert.match(styles, /prefers-reduced-motion/);
-  assert.match(page, /orders-2/);
+  assert.match(page, /orders-3/);
   assert.match(page, /not a paid order or binding contract/);
 });
 
