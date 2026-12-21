@@ -8,10 +8,13 @@ import argon2 from "argon2";
 import pg from "pg";
 import { z } from "zod";
 import rateLimit from "express-rate-limit";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { registerBusinessRoutes } from "./business-routes.js";
 
 const { Pool } = pg;
 const app = express();
+const REPOSITORY_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: process.env.DATABASE_SSL === "true" ? { rejectUnauthorized: true } : undefined
@@ -89,6 +92,20 @@ async function requireMembership(req, res, next) {
 }
 
 registerBusinessRoutes(app, { pool, requireAuth, requireMembership });
+// Serve the product UI and API from one origin in production.
+app.use("/assets", express.static(path.join(REPOSITORY_ROOT, "assets"), {
+  fallthrough: false,
+  maxAge: isProduction ? "1h" : 0,
+  setHeaders(res) { res.setHeader("X-Content-Type-Options", "nosniff"); }
+}));
+app.get("/", (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, "index.html")));
+app.get("/app.html", (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, "app.html")));
+app.get("/manifest.webmanifest", (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, "manifest.webmanifest")));
+app.get("/service-worker.js", (_req, res) => {
+  res.setHeader("Service-Worker-Allowed", "/");
+  res.sendFile(path.join(REPOSITORY_ROOT, "service-worker.js"));
+});
+
 
 app.get("/health", async (_req, res, next) => {
   try {
