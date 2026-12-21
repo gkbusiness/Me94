@@ -10,7 +10,11 @@ Last reviewed: 2026-12-21. Status refers only to code in this repository.
 | Separate workspace demo route | IMPLEMENTED | app.html |
 | Workspace horizontal navigation; no sidebar | IMPLEMENTED | app.html, assets/styles.css |
 | Hindi/English workspace switching | IMPLEMENTED | Locale dictionaries in assets/app.js |
-| Customer directory demo create/search | DEMO | Browser-local flow in assets/app.js |\n| Tenant-scoped CRM customer CRUD API | IMPLEMENTED (API only) | backend/src/business-routes.js, migration 002 |\n| Tenant-scoped projects create/read/update API | IMPLEMENTED (API only) | backend/src/business-routes.js, migration 002 |\n| Tenant-scoped tasks CRUD API | IMPLEMENTED (API only) | backend/src/business-routes.js, migration 002 |\n| CRM leads schema | SCHEMA ONLY | backend/migrations/002_business_data.sql |
+| Customer directory demo create/search | DEMO | Browser-local flow in assets/app.js |
+| Tenant-scoped CRM customer CRUD API | IMPLEMENTED (API only) | backend/src/business-routes.js, migration 002 |
+| Tenant-scoped projects create/read/update API | IMPLEMENTED (API only) | backend/src/business-routes.js, migration 002 |
+| Tenant-scoped tasks CRUD API | IMPLEMENTED (API only) | backend/src/business-routes.js, migration 002 |
+| CRM leads schema | SCHEMA ONLY | backend/migrations/002_business_data.sql |
 | Finance invoices and expenses APIs | CREATE/LIST/UPDATE API | backend/src/business-routes.js, migration 003 |
 | Invoice payment recording and balance validation | IMPLEMENTED (API only) | invoice payment endpoint |
 | Inventory products and stock adjustment | IMPLEMENTED (API only) | product endpoints and transactional stock movements |
@@ -37,10 +41,12 @@ Last reviewed: 2026-12-21. Status refers only to code in this repository.
 
 | Industry website Experience Center | DEMO | experience-center.html, assets/experience-center.css, assets/experience-center.js — 10 separate business categories, 12 feature options per category, six visual styles × five layouts (300 selectable combinations), customer-side editor for layout/colour/type/image/content, custom feature ideas, About sections, seeded FAQ assistant, illustrative price estimator and four photography/marketing placements per concept. Selected demo configuration can be submitted to the authenticated API through website-orders.html. |
 
-| Website visual style combinations | DEMO | Six selectable design systems (editorial, luxury, minimal, corporate, bold, playful) applied to each of the 10 starter business concepts; not 60 independently completed production sites. |
+| Website visual style combinations | DEMO | Six selectable design systems (editorial, luxury, minimal, corporate, bold, playful) applied to each of the 10 starter business concepts; not 300 independently completed production sites. |
 | Website photography & marketing visual showcase | DEMO | Four image placements per concept: landing-page hero, homepage feature, marketing campaign, service/portfolio; illustrative stock imagery pending asset licensing and customer-approved replacement. |
 
-| Customer website demo editor | DEMO | Category-specific feature toggles, up to 10 custom feature ideas, five layout choices, brand colour, typography and local image upload preview. No publishing or persistent save. |
+| Customer website demo editor | DEMO | Category-specific feature toggles, up to 10 custom feature ideas, five layout choices, brand colour, typography, editable hero/About text and local image preview. Draft configuration is saved in same-origin browser storage and submitted to the authenticated order API when deployed; no website publishing yet. |
 | Category About and FAQ experience | DEMO | Each preview has business-specific About copy and seeded FAQ responses. FAQ is not live AI generation. |
 | Website price estimator | DEMO | Illustrative sample formula only; ₹8,000 base + ₹650 per selected feature. Not approved service pricing or a binding quote. |
-| Customer website request and order tracking | IMPLEMENTED (API + UI; deployment dependent) | website-orders.html, assets/website-orders.js, backend/src/website-orders.js, migration 004; requires hosted API/database and authenticated session. |\n| Platform team order queue and quotation updates | IMPLEMENTED (API + UI; setup dependent) | PLATFORM_OPERATOR_EMAILS allowlist, platform API routes and restricted queue on website-orders.html. |\n| Razorpay checkout and payment verification | IMPLEMENTED (API adapter; disabled until configured) | Server-side order creation, callback signature + captured-state verification, raw-body webhook signature and event idempotency. Requires provider credentials and adult business-account owner approval. |
+| Customer website request and order tracking | IMPLEMENTED (API + UI; deployment dependent) | website-orders.html, assets/website-orders.js, backend/src/website-orders.js, migration 004; requires hosted API/database and authenticated session. |
+| Platform team order queue and quotation updates | IMPLEMENTED (API + UI; setup dependent) | PLATFORM_OPERATOR_EMAILS allowlist, platform API routes and restricted queue on website-orders.html. |
+| Razorpay checkout and payment verification | IMPLEMENTED (API adapter; disabled until configured) | Server-side order creation, callback signature + captured-state verification, raw-body webhook signature and event idempotency. Requires provider credentials and adult business-account owner approval. |
