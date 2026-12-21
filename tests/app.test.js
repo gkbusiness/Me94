@@ -152,3 +152,28 @@ test("customer invitation tokens are hashed, single-use and expiring", () => {
   assert.match(routes, /accepted_at IS NULL/);
   assert.match(migration, /token_hash char\(64\) NOT NULL UNIQUE/);
 });
+
+
+test("Experience Center exposes a dedicated Special Features library", () => {
+  const experience = read("experience-center.html");
+  const specialPage = read("special-features.html");
+  const specialJs = read("assets/special-features.js");
+  const specialCss = read("assets/special-features.css");
+  assert.match(experience, /href="special-features\\.html">Special Features/);
+  assert.match(experience, /ec-special-feature-promo/);
+  assert.match(specialPage, /Special Features/);
+  assert.match(specialPage, /sfGrid/);
+  assert.match(specialPage, /sfGuideContent/);
+  assert.match(specialPage, /sfPlayControls/);
+  assert.match(specialJs, /Overview/);
+  assert.match(specialJs, /Configuration/);
+  assert.match(specialJs, /Readiness/);
+  assert.match(specialJs, /Interactive workspace/);
+  assert.ok((specialJs.match(/\\["][^\\n]+\\",\\s*"[^\\n]+\\",\\s*"[^\\n]+\\",\\s*"[^\\n]+\\",\\s*\\[/g) || []).length >= 8);
+  assert.match(specialCss, /@media\\(max-width:650px\\)/);
+  assert.match(specialCss, /prefers-reduced-motion/);
+});
+
+test("PWA offline shell includes Special Features route and assets", () => {
+  for (const asset of ["./special-features.html","./assets/special-features.css","./assets/special-features.js"]) assert.ok(serviceWorker.includes(asset), "Missing offline asset: " + asset);
+});
