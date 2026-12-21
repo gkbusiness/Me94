@@ -55,10 +55,17 @@
       searchEmpty:"कोई मेल खाता ग्राहक नहीं मिला।",taskDone:"कार्य पूरा चिह्नित हुआ।",taskReopened:"कार्य फिर से खोल दिया गया।"
     }
   };
+  const icon = path => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${path}" /></svg>`;
   const moduleData = [
-    ["♧","crm","crmDesc"],["▦","projects","projectsDesc"],["₹","finance","financeDesc"],
-    ["▤","inventory","inventoryDesc"],["◇","website","websiteDesc"],["◎","people","peopleDesc"],
-    ["♡","support","supportDesc"],["⌁","analytics","analyticsDesc"],["✦","ai","aiDesc"]
+    [icon("M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M20 8v6 M23 11h-6"),"crm","crmDesc"],
+    [icon("M8 6h13 M8 12h13 M8 18h13 M3 6h.01 M3 12h.01 M3 18h.01"),"projects","projectsDesc"],
+    [icon("M12 2v20 M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"),"finance","financeDesc"],
+    [icon("M3 7 12 3l9 4-9 4-9-4 M3 12l9 4 9-4 M3 17l9 4 9-4"),"inventory","inventoryDesc"],
+    [icon("M3 4h18v16H3z M3 9h18 M8 4v5"),"website","websiteDesc"],
+    [icon("M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M20 8v6 M23 11h-6"),"people","peopleDesc"],
+    [icon("M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"),"support","supportDesc"],
+    [icon("M3 3v18h18 M7 14l4-4 4 4 6-7"),"analytics","analyticsDesc"],
+    [icon("M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5.6 5.6l2.1 2.1 M16.3 16.3l2.1 2.1 M18.4 5.6l-2.1 2.1 M7.7 16.3l-2.1 2.1 M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"),"ai","aiDesc"]
   ];
   const seed = {
     customers:[
@@ -129,7 +136,7 @@
     renderMetrics();
   }
   function renderModules(){
-    $("#moduleGrid").innerHTML=moduleData.map(([icon,title,desc])=>`<article class="module-card"><div class="module-icon" aria-hidden="true">${icon}</div><h3>${t(title)}</h3><p>${t(desc)}</p><span class="planned">${t("planned")}</span></article>`).join("");
+    $("#moduleGrid").innerHTML=moduleData.map(([icon,title,desc])=>`<article class="module-card"><div class="module-icon">${icon}</div><h3>${t(title)}</h3><p>${t(desc)}</p><span class="planned">${t("planned")}</span></article>`).join("");
   }
   function render(){
     renderMetrics(); renderCustomers(); renderTasks(); renderModules();
