@@ -111,7 +111,7 @@ The 561-entry registry and implementation tracker are retained as internal plann
 
 ## Experience Center
 
-The Experience Center is a customer-facing website-demo showroom. It currently contains 10 starter industry concepts with search, category filters, responsive desktop/tablet/mobile preview controls, feature-by-feature explanations (purpose, business benefit, customer experience, usage and outcome), and a local-only sample enquiry interaction. These are illustrative concept previews, not finished client websites or production booking/commerce integrations. The long-term target remains 25,000+ curated combinations; no live count claim is made for that target. See `docs/EXPERIENCE-CENTER.md` for the curation and release contract.
+The Experience Center is a customer-facing website-demo showroom. It currently contains 10 starter industry concepts with search, category filters, 300 selectable style/layout directions, customer-side preview editing, feature explanations, category About/FAQ content, illustrative pricing and image-placement examples. Selected configurations can be sent to the authenticated website request portal when the separate API is deployed. These remain concept previews, not independently completed client websites. The long-term target remains 25,000+ curated combinations; no live count claim is made for that target. See `docs/EXPERIENCE-CENTER.md` for the curation and release contract.
 
 
 ## Customer website requests and order tracking
