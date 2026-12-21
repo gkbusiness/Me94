@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_NAME = "businessos-shell-v6";
+const CACHE_NAME = "businessos-shell-v7";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -10,7 +10,9 @@ const APP_SHELL = [
   "./assets/app.js",
   "./assets/landing.js",
   "./manifest.webmanifest",
-  "./assets/icon.svg"
+  "./assets/icon.svg",
+  "./pages/index.html",
+  "./assets/pages.js"
 ];
 
 self.addEventListener("install", event => {
@@ -40,7 +42,7 @@ self.addEventListener("fetch", event => {
         .then(response => {
           if (response.ok) {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put("./index.html", copy));
+            caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
           }
           return response;
         })
