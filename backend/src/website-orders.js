@@ -91,10 +91,10 @@ export function registerRazorpayWebhook(app,{pool}){
     const client=await pool.connect();
     try{
       await client.query("BEGIN");
+      const attempt=await client.query("SELECT * FROM website_order_payment_attempts WHERE razorpay_order_id=$1 FOR UPDATE",[razorpayOrderId]);
+      if(!attempt.rowCount){await client.query("ROLLBACK");return res.json({received:true,unmatched:true});}
       const inserted=await client.query("INSERT INTO payment_webhook_events(provider_event_id,provider,event_type) VALUES($1,'razorpay',$2) ON CONFLICT DO NOTHING RETURNING provider_event_id",[eventId,type]);
       if(!inserted.rowCount){await client.query("COMMIT");return res.json({received:true,duplicate:true});}
-      const attempt=await client.query("SELECT * FROM website_order_payment_attempts WHERE razorpay_order_id=$1 FOR UPDATE",[razorpayOrderId]);
-      if(!attempt.rowCount){await client.query("COMMIT");return res.json({received:true,unmatched:true});}
       const a=attempt.rows[0];
       if(type==="payment.failed"){
         await client.query("UPDATE website_order_payment_attempts SET status='failed',razorpay_payment_id=$2,updated_at=now() WHERE id=$1",[a.id,payment?.id||null]);
