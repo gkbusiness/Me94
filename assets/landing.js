@@ -38,7 +38,7 @@ demoTabs.forEach(tab=>tab.addEventListener("click",()=>{demoTabs.forEach(item=>{
  const suiteCards=[...document.querySelectorAll(".modules-section .capability-group")];
  const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  if(!suiteCards.length)return;
- suiteCards.forEach((card,index)=>card.style.setProperty("--suite-index",String(index%6)));
+ suiteCards.forEach((card,index)=>{card.style.setProperty("--suite-index",String(index%6));card.style.setProperty("--suite-stack-index",String(index));});
  if(!reduceMotion && "IntersectionObserver" in window){
   const observer=new IntersectionObserver(entries=>{
    entries.forEach(entry=>{
