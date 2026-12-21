@@ -12,8 +12,6 @@ const APP_SHELL = [
   "./assets/landing.js",
   "./manifest.webmanifest",
   "./assets/icon.svg",
-  "./pages/index.html",
-  "./assets/pages.js"
 ];
 
 self.addEventListener("install", event => {

@@ -5,8 +5,8 @@ Updated: 2026-12-21
 - Source: `gkbusiness/BusinessOS/PAGE-REGISTRY.md`.
 - Verified entries: 561; IDs 1–561 continuous; 25 divisions.
 - Unique route slugs: 557. Duplicate route values retained: `/quote-detail`, `/project-detail`, `/design-review`, `/task-detail` (two IDs each).
-- This repository adds a searchable directory, 557 static route entry files, a shared responsive green-brand UI and a 39-field specification panel for every page.
-- Every route is **Code Present — route UI shell only**. This does not prove forms, APIs, database integration, RBAC, tenant isolation, audit, notifications, full localization, SEO, analytics or tests are complete. No page is marked Released by this work.
+- This registry is retained as an internal product-planning reference only. Customer-facing capabilities belong in the integrated BusinessOS workspace, not a separate page directory.
+- Every route is **Planned — not implemented**. This does not prove forms, APIs, database integration, RBAC, tenant isolation, audit, notifications, full localization, SEO, analytics or tests are complete. No page is marked Released by this work.
 
 | ID | Exact page name | Exact route | Division | Source status | Me94 status |
 |---:|---|---|---|---|---|
