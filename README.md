@@ -18,7 +18,7 @@ GitHub Pages serves static files only. It does not host the API or database.
 - Integrated business workspace with overview, customers, projects, tasks, finance, inventory, team, support, marketing and reports, all reached through the existing horizontal navigation.
 - Project creation and status updates, using the existing organization-scoped Projects API when an authenticated API is configured; browser-local demo mode remains clearly separate.
 - Browser-local customer and task sample records when no hosted API is configured.
-- Separate Owner, Admin and Customer sign-in entry pages; Owner access is checked against owner membership and Admin access against the server-side platform-operator allowlist. Customer identity/invitation services and dedicated role workspaces remain pending.
+- Separate Owner, Admin and Customer sign-in entry pages; Owner access is checked against owner membership, Admin access against the server-side platform-operator allowlist, and Customer access against a single-use invitation and explicit CRM customer link. Dedicated Admin and Customer workspaces are implemented; the Customer workspace includes linked records and support-request submission.
 - Installable PWA manifest, app icon and versioned offline app shell.
 - Responsive motion design with reduced-motion support.
 
@@ -161,4 +161,4 @@ The 26 concept tools now have a separate responsive workspace with searchable an
 - Configure `PUBLIC_APP_URL` to the public frontend URL, `APP_ORIGIN` to the exact browser origin, and `PLATFORM_OPERATOR_EMAILS` to explicitly authorised platform-operator email addresses.
 - For a cross-site frontend/API deployment, configure HTTPS and `COOKIE_SAME_SITE=none`; cookies must remain Secure in production. The API and PostgreSQL database must be hosted separately; GitHub Pages hosts only static frontend files.
 - The Admin workspace currently provides platform account/organisation/request overview. It is not a full support, billing or governance console yet.
-- Customer portal shows linked projects (where tasks connect a customer to a project), tasks, invoices, website requests linked to that customer, and support tickets. Owners can link website requests to a CRM customer using `PATCH /api/v1/organizations/:organizationId/website-orders/:id/customer`. Records without an explicit customer link are intentionally not exposed.
+- Customer portal shows linked projects (where tasks connect a customer to a project), tasks, invoices, website requests linked to that customer, and support tickets. Customers can submit a support request that is automatically scoped to their own linked CRM customer; inactive accounts are blocked on customer portal API routes. Owners can link website requests to a CRM customer using `PATCH /api/v1/organizations/:organizationId/website-orders/:id/customer`. Records without an explicit customer link are intentionally not exposed.
