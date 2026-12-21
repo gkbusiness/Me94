@@ -124,3 +124,18 @@
  .ec-live-site-footer{align-items:flex-start;flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){.ec-live-website *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Shared BusinessOS signature image across all industry concepts */
+.ec-shared-visual{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(220px,.95fr);align-items:center;gap:clamp(16px,3vw,34px);margin:28px 0;padding:clamp(14px,2.5vw,26px);border:1px solid #e4ebe5;border-radius:16px;background:linear-gradient(135deg,#f7faf7,#edf4ef)}
+.ec-shared-visual img{display:block;width:100%;height:clamp(150px,22vw,260px);object-fit:cover;border-radius:11px}
+.ec-shared-visual div{display:grid;gap:10px;padding:8px}
+.ec-shared-visual span{font:800 9px "DM Sans",sans-serif;letter-spacing:.15em;color:#548064}
+.ec-shared-visual b{font:800 clamp(17px,2vw,25px)/1.2 Manrope,sans-serif;color:#20372a}
+.ec-shared-visual small{font:500 11px/1.6 "DM Sans",sans-serif;color:#6f7d72}
+.ec-live-shared-visual{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(18px,4vw,48px);padding:clamp(22px,5vw,58px);background:var(--live-soft)}
+.ec-live-shared-visual img{width:100%;height:clamp(190px,27vw,330px);object-fit:cover;border-radius:12px}
+.ec-live-shared-visual div{max-width:540px}
+.ec-live-shared-visual span{font:800 9px "DM Sans",sans-serif;letter-spacing:.15em;color:var(--live-accent)}
+.ec-live-shared-visual h2{font:850 clamp(23px,3vw,38px)/1.12 Manrope,sans-serif;letter-spacing:-.03em;color:#1e3025}
+.ec-live-shared-visual p{font:500 12px/1.8 "DM Sans",sans-serif;color:#657469}
+@media(max-width:650px){.ec-shared-visual,.ec-live-shared-visual{grid-template-columns:1fr}.ec-shared-visual img,.ec-live-shared-visual img{height:190px}.ec-shared-visual div{padding:4px}}
