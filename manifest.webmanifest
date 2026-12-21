@@ -1,0 +1,19 @@
+{
+  "name": "BusinessOS",
+  "short_name": "BusinessOS",
+  "description": "A bilingual workspace for everyday business operations.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fc",
+  "theme_color": "#f7f8fc",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
