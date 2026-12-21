@@ -152,7 +152,7 @@
     const go=event.target.closest("[data-go]");if(go)navigate(go.dataset.go);
     const close=event.target.closest("[data-close]");if(close)$("#"+close.dataset.close).close();
     const check=event.target.closest("[data-task-id]");
-    if(check){const task=state.tasks.find(x=>x.id===check.dataset.taskId);if(task){task.done=check.checked;persist();render();showToast(task.done?t("taskDone"):t("taskReopened));}}
+    if(check){const task=state.tasks.find(x=>x.id===check.dataset.taskId);if(task){task.done=check.checked;persist();render();showToast(task.done?t("taskDone"):t("taskReopened"));}}
   });
   $("#languageButton").addEventListener("click",()=>{language=language==="en"?"hi":"en";localStorage.setItem("businessos.language",language);applyLanguage();showToast(t("languageChanged"));});
   $("#addCustomerButton").addEventListener("click",()=>$("#customerDialog").showModal());
