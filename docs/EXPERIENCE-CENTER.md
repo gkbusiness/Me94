@@ -14,7 +14,10 @@ A public-facing showroom for the founder's website development service. It lets 
 - Customer-side demo editor: five layouts, six visual styles, editable brand colour, three typography directions and local image upload preview. Changes are local to the browser preview and are not published or saved to an account.
 - Every preview includes a category-specific About section and sample FAQ assistant with seeded answers. The FAQ assistant is a local sample experience, not live generative AI; a secure, approved AI backend is required for real AI answers.
 - Demo price estimator uses clearly marked illustrative sample values (₹8,000 base + ₹650 per selected feature). These are not approved BusinessOS service prices or a binding quote; final rates must be configured by the business owner after scope review.
-- Contact action creates a prefilled GitHub enquiry draft. No payment is collected, no customer order is created, and no order status is stored or tracked in this static Experience Center.
+- “Discuss this design” stores the selected category, features, layout, visual style, brand colour, typography and editable text in a same-origin browser draft, then opens `website-orders.html`.
+- Customer request and tracking portal: `website-orders.html`, `assets/website-orders.js`, `assets/website-orders.css`. It requires an authenticated account and a separately hosted API; it creates a tenant-scoped request and displays its verified status timeline.
+- Platform team queue is restricted to server-configured `PLATFORM_OPERATOR_EMAILS`; operators can update status and issue a quotation. Customer-submitted data cannot set the quote amount or mark an order paid.
+- Razorpay checkout adapter is implemented server-side: order creation uses the server quotation, callback verification checks HMAC and fetches the payment state, and webhook signatures/idempotency are checked. It remains disabled until a legally responsible account holder configures the provider credentials and a hosted API. GitHub Pages alone cannot process payment.
 - Four visual asset placements per demo: landing-page hero image, homepage feature image, marketing campaign visual and services/portfolio image. Images are illustrative Unsplash stock photography and must be replaced with approved client-owned/licensed assets before commercial launch.
 - Device preview: desktop, tablet and mobile.
 - Feature guides explain purpose, business benefit, customer experience, how to use the feature and the practical outcome.
@@ -22,7 +25,7 @@ A public-facing showroom for the founder's website development service. It lets 
 - Website request CTA opens a GitHub issue draft; the visitor must review and submit it.
 
 ## Current scope and truth
-There are 10 starter business concepts, 6 visual systems and 4 image-placement examples per selected concept. These are design directions, not 240 independently completed client websites. The 25,000+ curated-combination goal is a future target, not a current catalogue count. The previews are not finished production sites, live booking systems, payment flows, production stores or connected CRMs.
+There are 10 starter business concepts, 6 visual systems × 5 layout systems = 300 selectable directions, and 4 image-placement examples per selected concept. These are design directions, not 300 independently completed client websites. The 25,000+ curated-combination goal is a future target, not a current catalogue count. The Experience Center is a concept editor, not a full production website publishing service.
 
 ## Future combination dimensions
 Industry and sub-type; business model and customer journey; page architecture; layout and component composition; brand palette and typography; motion and interaction; photography and creative direction; feature/integration requirements; language and region; accessibility; device behavior; implementation plan and limitations.
@@ -45,6 +48,17 @@ Before a combination is marked TESTED/APPROVED/RELEASED: visual review on mobile
 
 ## Explicit implementation boundaries (21 December 2026)
 - **DEMO implemented:** customer-side preview editing, category-specific feature selection, custom feature ideas, local colour/type/layout changes, local image preview, category About copy, seeded FAQ answers and illustrative price estimate.
-- **Not implemented:** persistent customer accounts or saved configurations, live AI FAQ generation, production enquiry intake, online payment checkout, verified payment webhooks, customer order records/status portal, and admin fulfilment workflow.
+- **Implemented in repository, deployment dependent:** authenticated website request creation, tenant-scoped customer order tracking and event history, platform-operator queue/quotation updates, server-side Razorpay order creation, payment signature verification, provider status check and idempotent webhook processing.
+- **Not yet live:** hosted API/database, configured platform operator allowlist, merchant payment credentials, real payment capture, production AI FAQ generation, email notifications, file storage for customer-uploaded images, full publishing/hosting workflow, refunds automation, and independent security review.
 - Do not present a sample FAQ response as generated by AI, a sample estimate as an offer, or a contact draft as a submitted order.
 - Real payment/order processing must be designed around authenticated customer identity, server-side price calculation, payment-provider verification/webhooks, idempotency, tenant-scoped order access, audit history, refunds/cancellations and appropriate legal/account ownership. No payment credentials or secrets belong in frontend code.
+
+
+## Website request, order tracking and payments
+- Customer request endpoint: `POST /api/v1/organizations/:organizationId/website-orders`.
+- Customer order list/detail: `GET /api/v1/organizations/:organizationId/website-orders` and `GET .../website-orders/:id`.
+- Platform team queue and quotation/status updates: `GET /api/v1/platform/website-orders`, `PATCH /api/v1/platform/website-orders/:id`; requires the authenticated user's email to be present in server-only `PLATFORM_OPERATOR_EMAILS`.
+- Checkout creates a provider order only from the server-stored quotation; the client cannot choose the payable amount. Payment confirmation checks the provider signature and captured payment state; the webhook checks the raw-body signature and provider event ID for duplicate delivery.
+- Required server variables: `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`. Keep all values in the hosting provider's secret store, never in frontend code or Git. Leave them blank to keep payment disabled.
+- A responsible adult/business account holder must own and approve any merchant account, provider terms, financial account and live payment activation. No account has been created or payment provider activated by this repository change.
+- This code has not yet been deployed to a hosted API/database or tested with real provider credentials. Test mode, live mode, refunds, settlement reconciliation, notification delivery, and legal/business policies still require supervised setup and verification.
