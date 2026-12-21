@@ -54,3 +54,11 @@ Last reviewed: 2026-12-21. Status refers only to code in this repository.
 | BusinessOS Support hub | UI PRESENT — ROUTES ONLY | index.html#support and experience-center.html#support-center; FAQ, website order portal, domain terms and public product feedback links. No staffed ticket inbox or response-time SLA is active. |
 | Terms & Conditions | DRAFT — LEGAL REVIEW REQUIRED | terms.html; detailed website development, domain, hosting, content, payment, cancellation, support and dispute terms with verified-business placeholders. Not approved for customer contracts. |
 | Industry directory expansion | DEMO | 43 category-specific concept records, industry-specific feature guides and 4 illustrative Unsplash photo placements per category. 12,900 calculated selectable directions; not 12,900 production websites. |
+
+
+## Experience Center enterprise showroom redesign — 21 December 2026
+- Added a BusinessOS-branded enterprise visual layer inspired by modern enterprise product-showroom patterns: stronger horizontal navigation, scroll progress, refined hero and preview composition, image-led category cards, clearer content hierarchy, responsive demo/editor/lab/planner/support layouts, and consistent interaction states.
+- Added a dedicated motion controller for progressive scroll reveals, navigation section state, sticky-header feedback, reading progress and a user-controlled motion-off switch. System reduced-motion preferences are respected.
+- Existing 43 categories, 12,900 calculated selectable directions, 50 capability ideas, 26 local Experience Lab tools, demo editor, planner, terms and support routes are retained.
+- This is an original BusinessOS interface, not a pixel-identical Salesforce copy. Motion is original and intentionally restrained; it does not claim to reproduce every proprietary Salesforce animation.
+- CI syntax checks and unit tests are required before release. Visual verification on real desktop and mobile browsers remains a separate QA gate.
