@@ -6,6 +6,7 @@ A premium, bilingual (Hindi + English) business platform with a responsive produ
 
 - Product landing page: https://gkbusiness.github.io/Me94/
 - Experience Center: https://gkbusiness.github.io/Me94/experience-center.html
+- Customer website requests and order tracking: https://gkbusiness.github.io/Me94/website-orders.html
 - Workspace demo: https://gkbusiness.github.io/Me94/app.html
 
 GitHub Pages serves static files only. It does not host the API or database.
@@ -58,7 +59,7 @@ The API listens on port 4000 by default. Configure `APP_ORIGIN` to the exact bro
 - `GET|POST|PATCH /api/v1/organizations/:organizationId/employees`
 - `GET|POST|PATCH /api/v1/organizations/:organizationId/tickets`
 - `GET|POST|PATCH /api/v1/organizations/:organizationId/campaigns`
-- `GET /api/v1/organizations/:organizationId/reports/summary`
+- `GET /api/v1/organizations/:organizationId/reports/summary`\n- `POST|GET /api/v1/organizations/:organizationId/website-orders` and `GET .../website-orders/:id`\n- `GET|PATCH /api/v1/platform/website-orders` and `PATCH .../website-orders/:id` (platform-operator allowlist)\n- `POST .../website-orders/:id/checkout` and `POST .../website-orders/:id/verify-payment` (Razorpay adapter)\n- `POST /api/v1/payments/razorpay/webhook` (raw-body signature verification)
 
 Registration accepts `name`, `email`, `password` (minimum 12 characters) and `organizationName`. Browser requests use cookie sessions and must include credentials.
 
@@ -111,3 +112,16 @@ The 561-entry registry and implementation tracker are retained as internal plann
 ## Experience Center
 
 The Experience Center is a customer-facing website-demo showroom. It currently contains 10 starter industry concepts with search, category filters, responsive desktop/tablet/mobile preview controls, feature-by-feature explanations (purpose, business benefit, customer experience, usage and outcome), and a local-only sample enquiry interaction. These are illustrative concept previews, not finished client websites or production booking/commerce integrations. The long-term target remains 25,000+ curated combinations; no live count claim is made for that target. See `docs/EXPERIENCE-CENTER.md` for the curation and release contract.
+
+
+## Customer website requests and order tracking
+
+The Experience Center's “Discuss this design” action saves the selected demo configuration to a same-origin browser draft and opens the customer portal at `website-orders.html`. The portal requires an authenticated API session and an active organization. Requests are stored in PostgreSQL with tenant-scoped access and an event timeline. A customer cannot submit their own quotation amount or mark their payment as successful.
+
+The restricted team queue is available on the same portal to authenticated users whose normalized email appears in the server-side `PLATFORM_OPERATOR_EMAILS` allowlist. Team operators can review requests, set a quotation and update project status. The customer portal reads these changes from the API.
+
+### Payment integration boundary
+
+A server-side Razorpay adapter is included. It creates provider orders only from the quotation stored by the server, verifies the checkout signature, checks that the provider reports the payment as captured, and verifies raw-body webhook signatures while deduplicating provider event IDs. Required server-only variables are `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, and `RAZORPAY_WEBHOOK_SECRET`. Configure them only in the API host's secret manager. Leave them empty to keep online checkout disabled. A responsible adult/business account holder must own and approve the merchant account, provider agreement and any live financial activity. No provider account or live payment setup is performed by this repository change.
+
+**Deployment boundary:** GitHub Pages hosts the static UI only. The order database, authenticated API, operator allowlist and payment webhook must be deployed on the separate Node/PostgreSQL host before customer requests or payments can work end-to-end. The repository code has not been tested with live merchant credentials; do not accept real customer payments until supervised test-mode, webhook, reconciliation, refund and security checks are completed.
