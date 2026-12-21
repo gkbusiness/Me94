@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
+import express from "express";
 import { z } from "zod";
 
 const uuid=z.string().uuid();
@@ -71,7 +72,7 @@ async function markCaptured(pool,{razorpayOrderId,razorpayPaymentId,amount,curre
 }
 
 export function registerRazorpayWebhook(app,{pool}){
-  app.post("/api/v1/payments/razorpay/webhook",async(req,res,next)=>{
+  app.post("/api/v1/payments/razorpay/webhook",express.raw({type:"application/json",limit:"256kb"}),async(req,res,next)=>{
     // This route is mounted with express.raw before the global JSON parser.
     const raw=req.body;
     const secret=process.env.RAZORPAY_WEBHOOK_SECRET;
