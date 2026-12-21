@@ -1,8 +1,8 @@
-# BusinessOS — 561-page route registry
+# BusinessOS — 562-page route registry
 
 > **Planning registry, not a claim that 561 pages are implemented.** All 561 entries are planned page identities. Existing repository pages remain separately tracked in `FEATURE-STATUS.md` and `REMAINING-IMPLEMENTATION-REGISTER.md`. Route names are proposed stable URL slugs; confirm collisions and implementation status before creating page files.
 >
-> **Registry reconciliation (21 December 2026):** IDs 1–561 are present exactly once. The 25 division boundaries below are corrected to match the actual row groups without changing any page ID, exact page name or proposed route. Four duplicate route values remain flagged in `PAGE-IMPLEMENTATION-TRACKER.md` for explicit resolution; they have not been silently renamed.
+> **Registry reconciliation (21 December 2026):** IDs 1–562 are present exactly once. The 25 division boundaries below are corrected to match the actual row groups without changing any page ID, exact page name or proposed route. Four duplicate route values remain flagged in `PAGE-IMPLEMENTATION-TRACKER.md` for explicit resolution; they have not been silently renamed.
 
 ## Page contract (required for every route)
 
@@ -706,4 +706,10 @@ Pages 1–50 have a public route/page shell in the repository (existing pages re
 
 ## Registry count and implementation rule
 
-This inventory contains 561 named page entries. The prior planning estimate of 558 pages is a scope target; this file names the currently enumerated routes and does not pad missing entries. If any division's enumerated count differs from its target range above, reconcile the count in a reviewed change before calling the registry complete. Do not create hundreds of near-duplicate pages solely to meet a numeric target.
+This inventory contains 562 named page entries. The prior planning estimate of 558 pages is a scope target; this file names the currently enumerated routes and does not pad missing entries. If any division's enumerated count differs from its target range above, reconcile the count in a reviewed change before calling the registry complete. Do not create hundreds of near-duplicate pages solely to meet a numeric target.
+
+### Public legal and commercial pages — page 562
+
+| ID | Page | Proposed route | Status |
+|---:|---|---|---|
+| 562 | Terms & Conditions | `/terms` | Code Present — draft only; business details and legal review pending |
