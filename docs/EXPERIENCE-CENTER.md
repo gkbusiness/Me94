@@ -95,3 +95,11 @@ WhatsApp click-to-chat; lead capture & CRM sync; smart contact routing; callback
 - The 12,900 figure remains a calculated count of selectable design directions (43 × 6 × 5 × 10), not a count of separately built websites.
 - The UI is an original BusinessOS design informed by enterprise website patterns; it does not copy Salesforce source, brand assets or claim pixel-perfect reproduction of Salesforce motion.
 - All visual states require manual verification across current mobile and desktop browsers after deployment; CI success alone is not visual QA.
+
+
+## Dedicated Experience Lab workspace — 21 December 2026
+- Added `experience-lab.html` as a dedicated, responsive destination linked from the Experience Center's 26-tool section.
+- Added searchable tool directory and category filters across the eight planning areas, plus individual tool cards with category and icon cues.
+- Each selected tool now has a detailed guide describing its purpose, what to enter, expected output and explicit limitations, alongside its existing interactive browser-side controls.
+- Existing 26 tool behaviours remain in `assets/experience-lab.js`; the new page presentation and guide layer are in `assets/experience-lab-page.js` and `assets/experience-lab-page.css`.
+- Tool outputs remain concept previews/local browser interactions. No new live AI, third-party integrations, domain checks, server-side saves, booking, payments or support service is implied.
