@@ -49,7 +49,7 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  const isVersionedAppAsset = /\\.(css|js)$/.test(url.pathname);
+  const isVersionedAppAsset = url.pathname.endsWith(".css") || url.pathname.endsWith(".js");
   if (isVersionedAppAsset) {
     event.respondWith(
       fetch(request).then(response => {
