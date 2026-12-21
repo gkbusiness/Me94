@@ -8,6 +8,16 @@ const activateSchema=z.object({token:z.string().min(32).max(200),name:z.string()
 const portalLoginSchema=z.object({email:z.string().trim().email().max(254),password:z.string().min(1).max(128),portal:z.enum(["owner","admin","customer"])}).strict();
 const hashToken=token=>createHash("sha256").update(token).digest("hex");
 function portalGuard(portal){return (req,res,next)=>{if(!req.session.userId)return res.status(401).json({error:"authentication_required"});if(req.session.portal!==portal)return res.status(403).json({error:"portal_access_required"});next();};}
+function platformAdminGuard(pool){return async(req,res,next)=>{
+  if(!req.session.userId||req.session.portal!=="admin")return res.status(403).json({error:"admin_portal_required"});
+  const allowlist=new Set((process.env.PLATFORM_OPERATOR_EMAILS||"").split(",").map(v=>v.trim().toLowerCase()).filter(Boolean));
+  if(!allowlist.size)return res.status(503).json({error:"platform_operator_access_not_configured"});
+  try{
+    const result=await pool.query("SELECT email_normalized FROM users WHERE id=$1 AND is_active=true",[req.session.userId]);
+    if(!result.rowCount||!allowlist.has(result.rows[0].email_normalized))return res.status(403).json({error:"platform_operator_required"});
+    next();
+  }catch(error){next(error);}
+};}
 function regenerate(req,res,next,userId,portal,extra={}){req.session.regenerate(error=>{if(error)return next(error);req.session.userId=userId;req.session.portal=portal;Object.assign(req.session,extra);req.session.save(saveError=>{if(saveError)return next(saveError);res.json({success:true,portal});});});}
 
 export function registerPortalRoutes(app,{pool,requireAuth,requireMembership,limitAuth}){
@@ -90,7 +100,7 @@ export function registerPortalRoutes(app,{pool,requireAuth,requireMembership,lim
     }catch(error){next(error);}
   });
 
-  app.get("/api/v1/platform/overview",requireAuth,portalGuard("admin"),async(req,res,next)=>{
+  app.get("/api/v1/platform/overview",requireAuth,platformAdminGuard(pool),async(req,res,next)=>{
     try{
       const [users,organizations,orders,recent]=await Promise.all([
         pool.query("SELECT count(*)::int AS total,count(*) FILTER(WHERE is_active)::int AS active FROM users"),
