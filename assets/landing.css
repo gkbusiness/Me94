@@ -506,3 +506,34 @@ body{overflow-x:hidden}
  .modules-section .capability-head::after,.modules-section .capability-icon{animation:none!important}
  .modules-section .capability-group{will-change:auto}
 }
+
+
+/* Salesforce-style single-column sticky suite-card stack */
+.modules-section .capability-groups{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:start;
+  gap:24px;
+  margin-top:34px;
+  isolation:isolate;
+}
+.modules-section .capability-group{
+  position:sticky;
+  top:calc(96px + var(--suite-stack-index,0) * 2px);
+  align-self:start;
+  z-index:calc(10 + var(--suite-stack-index,0));
+  width:100%;
+  margin:0;
+  transform-origin:center top;
+  scroll-margin-top:110px;
+}
+.modules-section .capability-group.suite-visible{
+  transition:opacity .78s cubic-bezier(.2,.75,.25,1),transform .86s cubic-bezier(.2,.75,.25,1),box-shadow .72s cubic-bezier(.2,.82,.2,1),border-color .42s ease;
+}
+@media(max-width:760px){
+  .modules-section .capability-groups{grid-template-columns:minmax(0,1fr);gap:17px;margin-top:26px}
+  .modules-section .capability-group{top:calc(74px + var(--suite-stack-index,0) * 2px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .modules-section .capability-group{position:relative;top:auto;z-index:auto}
+}
