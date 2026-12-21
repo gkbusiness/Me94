@@ -18,7 +18,27 @@ test("public homepage is the new product landing page", () => {
   assert.match(landing, /id="platform"/);
   assert.match(landing, /id="workflow"/);
   assert.match(landing, /id="capabilities"/);
-  assert.match(landing, /id="trust"/);\n  assert.match(landing, /class="mega-footer"/);\n  assert.match(landing, /id="customer-suite"/);\n  assert.match(landing, /id="digital-suite"/);\n  assert.match(landing, /25,000\\+/);
+  assert.match(landing, /id="trust"/);
+  assert.match(landing, /class="mega-footer"/);
+  assert.match(landing, /id="customer-suite"/);
+  assert.match(landing, /id="digital-suite"/);
+  assert.match(landing, /25,000\\+/);
+});
+
+
+test("each BusinessOS feature suite has its own detailed page", () => {
+  for (const file of [
+    "customer-relationships.html",
+    "projects-and-productivity.html",
+    "finance-and-billing.html",
+    "inventory-and-commerce.html",
+    "team-and-organisation.html",
+    "website-and-digital-studio.html",
+    "marketing-and-growth.html",
+    "support-and-customer-service.html",
+    "ai-automation-and-intelligence.html",
+    "administration-and-governance.html"
+  ]) assert.ok(fs.existsSync("platform/" + file), "Missing suite page: " + file);
 });
 
 test("workspace remains reachable and has no sidebar navigation", () => {
