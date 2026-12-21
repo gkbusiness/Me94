@@ -12,13 +12,13 @@ const workspaceJs = read("assets/app.js");
 const serviceWorker = read("service-worker.js");
 
 test("public homepage is the new product landing page", () => {
-  assert.match(landing, /Run your business, clearly/);
+  assert.match(landing, /Run your business/);
   assert.match(landing, /assets\/landing\.css/);
   assert.match(landing, /assets\/landing\.js/);
   assert.match(landing, /id="platform"/);
   assert.match(landing, /id="workflow"/);
-  assert.match(landing, /id="modules"/);
-  assert.match(landing, /id="principles"/);
+  assert.match(landing, /id="capabilities"/);
+  assert.match(landing, /id="trust"/);\n  assert.match(landing, /class="mega-footer"/);\n  assert.match(landing, /id="customer-suite"/);\n  assert.match(landing, /id="digital-suite"/);\n  assert.match(landing, /25,000\\+/);
 });
 
 test("workspace remains reachable and has no sidebar navigation", () => {
