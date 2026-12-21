@@ -7,6 +7,7 @@ import connectPgSimple from "connect-pg-simple";
 import argon2 from "argon2";
 import pg from "pg";
 import { z } from "zod";
+import rateLimit from "express-rate-limit";
 
 const { Pool } = pg;
 const app = express();
@@ -42,17 +43,7 @@ app.use((req, res, next) => {
   next();
 });
 
-const authLimiter = new Map();
-function limitAuth(req, res, next) {
-  const key = req.ip || "unknown";
-  const now = Date.now();
-  const current = authLimiter.get(key) || { count: 0, reset: now + 60_000 };
-  if (now > current.reset) { current.count = 0; current.reset = now + 60_000; }
-  current.count += 1;
-  authLimiter.set(key, current);
-  if (current.count > 20) return res.status(429).json({ error: "too_many_requests" });
-  next();
-}
+const limitAuth = rateLimit({ windowMs: 60_000, limit: 20, standardHeaders: "draft-8", legacyHeaders: false });
 
 const registerSchema = z.object({
   name: z.string().trim().min(2).max(100),
