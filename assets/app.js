@@ -154,8 +154,14 @@
   function renderModules(){
     $("#moduleGrid").innerHTML=moduleData.map(([icon,title,desc])=>`<article class="module-card"><div class="module-icon">${icon}</div><h3>${t(title)}</h3><p>${t(desc)}</p><span class="planned">${t("planned")}</span></article>`).join("");
   }
+  function renderOverviewCustomers(){
+    const node=$("#overviewCustomers"); if(!node)return;
+    const items=state.customers.slice(0,4);
+    node.innerHTML=items.map(c=>'<div class="overview-customer"><span class="customer-avatar">'+safe((c.name||"?").trim().slice(0,1).toUpperCase())+'</span><span class="overview-customer-copy"><strong>'+safe(c.name)+'</strong><small>'+safe(c.company||c.email||"Customer")+'</small></span><span class="customer-status">'+t("active")+'</span></div>').join("");
+    if(!items.length)node.innerHTML='<p class="customer-empty">Your recent customer list will appear here.</p>';
+  }
   function render(){
-    renderMetrics(); renderCustomers(); renderTasks(); renderModules();
+    renderMetrics(); renderCustomers(); renderOverviewCustomers(); renderTasks(); renderModules();
     $("#todayLabel").textContent=new Intl.DateTimeFormat(language==="hi"?"hi-IN":"en-IN",{dateStyle:"medium"}).format(new Date());
   }
   async function addCustomer(form){
