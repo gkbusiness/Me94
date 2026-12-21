@@ -139,10 +139,20 @@
     $("#taskMetric").textContent=state.tasks.filter(x=>!x.done).length;
     $("#doneMetric").textContent=state.tasks.filter(x=>x.done).length;
   }
+  async function inviteCustomer(customerId,button){
+    if(!remoteMode||!organizationId())return showToast("Connect an Owner workspace first.");
+    button.disabled=true;
+    try{
+      const result=await api("/api/v1/organizations/"+encodeURIComponent(organizationId())+"/customer-invitations",{method:"POST",body:JSON.stringify({customerId})});
+      window.prompt("Share this single-use customer activation link (expires in 48 hours):",result.activationUrl);
+      showToast("Customer invitation created. Share the link securely.");
+    }catch(error){showToast(error.message);}
+    finally{button.disabled=false;}
+  }
   function renderCustomers(){
     const query=$("#customerSearch").value.trim().toLowerCase();
     const list=state.customers.filter(c=>[c.name,c.company,c.email].join(" ").toLowerCase().includes(query));
-    $("#customerRows").innerHTML=list.map(c=>`<tr><td>${safe(c.name)}</td><td>${safe(c.company||"—")}</td><td>${safe(c.email||"—")}</td><td><span class="status-tag">${t("active")}</span></td></tr>`).join("");
+    $("#customerRows").innerHTML=list.map(c=>`<tr><td>${safe(c.name)}</td><td>${safe(c.company||"—")}</td><td>${safe(c.email||"—")}</td><td><span class="status-tag">${t("active")}</span></td><td>${remoteMode&&c.email?`<button class="secondary-button" type="button" data-invite-customer="${safe(c.id)}">Invite to portal</button>`:"—"}</td></tr>`).join("");
     $("#customerCount").textContent=state.customers.length;
     $("#customerEmpty").classList.toggle("hidden",list.length!==0);
     $("#customerEmpty").textContent=query?t("searchEmpty"):t("noCustomers");
@@ -253,6 +263,7 @@
   document.addEventListener("change",event=>{const select=event.target.closest("[data-project-status]");if(select)updateProjectStatus(select.dataset.projectStatus,select.value);});
   document.addEventListener("click",event=>{
     const nav=event.target.closest("[data-view]");if(nav)navigate(nav.dataset.view);
+    const invite=event.target.closest("[data-invite-customer]");if(invite)inviteCustomer(invite.dataset.inviteCustomer,invite);
     const go=event.target.closest("[data-go]");if(go)navigate(go.dataset.go);
     const close=event.target.closest("[data-close]");if(close)$("#"+close.dataset.close).close();
     const check=event.target.closest("[data-task-id]");
