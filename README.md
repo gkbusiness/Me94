@@ -150,3 +150,15 @@ The Experience Center now has a BusinessOS-branded enterprise showroom layer wit
 
 ### Dedicated Experience Lab
 The 26 concept tools now have a separate responsive workspace with searchable and category-filtered tool discovery. Each tool includes an individual guide for purpose, inputs, expected output and limitations, while retaining the existing local interactive preview. Open https://gkbusiness.github.io/Me94/experience-lab.html.
+
+## Separate role portals
+
+- Owner: `owner-sign-in.html` → authenticated Owner workspace (`app.html`). Organisation data endpoints require an Owner portal session and organisation membership.
+- Global Admin: `admin-sign-in.html` → `admin-control-center.html`. Platform data endpoints require the server-side `PLATFORM_OPERATOR_EMAILS` allowlist.
+- Customer: `customer-sign-in.html` → invited account activation → `customer-workspace.html`. A customer sees only records linked to their portal identity.
+- Owners can create a customer CRM record with an email, then use **Invite to portal** to create a single-use 48-hour activation link. The link must be shared with the intended customer through a trusted channel. Email delivery is not configured.
+- Apply migration `005_customer_portals.sql` using `npm run migrate` before using customer invitations.
+- Configure `PUBLIC_APP_URL` to the public frontend URL, `APP_ORIGIN` to the exact browser origin, and `PLATFORM_OPERATOR_EMAILS` to explicitly authorised platform-operator email addresses.
+- For a cross-site frontend/API deployment, configure HTTPS and `COOKIE_SAME_SITE=none`; cookies must remain Secure in production. The API and PostgreSQL database must be hosted separately; GitHub Pages hosts only static frontend files.
+- The Admin workspace currently provides platform account/organisation/request overview. It is not a full support, billing or governance console yet.
+- Customer portal shows linked projects (where tasks connect a customer to a project), tasks, invoices, website requests linked to that customer, and support tickets. Records without an explicit customer link are intentionally not exposed.
