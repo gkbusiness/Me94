@@ -5,6 +5,7 @@ A premium, bilingual (Hindi + English) business platform with a responsive produ
 ## Live frontend
 
 - Product landing page: https://gkbusiness.github.io/Me94/
+- Experience Center: https://gkbusiness.github.io/Me94/experience-center.html
 - Workspace demo: https://gkbusiness.github.io/Me94/app.html
 
 GitHub Pages serves static files only. It does not host the API or database.
@@ -105,3 +106,8 @@ This deployment configuration does not provision a Railway account, create paid 
 ## Product requirements inventory
 
 The 561-entry registry and implementation tracker are retained as internal planning references. They are not presented as a separate customer-facing page directory or as 561 completed features. Product capabilities are surfaced through the integrated workspace and must be implemented and verified module by module.
+
+
+## Experience Center
+
+The Experience Center is a customer-facing website-demo showroom. It currently contains 10 starter industry concepts with search, category filters, responsive desktop/tablet/mobile preview controls, feature-by-feature explanations (purpose, business benefit, customer experience, usage and outcome), and a local-only sample enquiry interaction. These are illustrative concept previews, not finished client websites or production booking/commerce integrations. The long-term target remains 25,000+ curated combinations; no live count claim is made for that target. See `docs/EXPERIENCE-CENTER.md` for the curation and release contract.
