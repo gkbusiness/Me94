@@ -154,6 +154,22 @@ export function registerWebsiteOrderRoutes(app,{pool,requireAuth,requireMembersh
       res.json({order:result.rows[0],events:events.rows});
     }catch(error){next(error);}
   });
+  app.patch("/api/v1/organizations/:organizationId/website-orders/:id/customer",...memberGuard,async(req,res,next)=>{
+    if(!uuid.safeParse(req.params.id).success)return res.status(400).json({error:"invalid_id"});
+    if(!["owner","admin"].includes(req.organizationRole))return res.status(403).json({error:"owner_permission_required"});
+    const parsed=z.object({customerId:uuid.nullable()}).strict().safeParse(req.body);
+    if(!parsed.success)return res.status(400).json({error:"invalid_input"});
+    try{
+      if(parsed.data.customerId){
+        const customer=await pool.query("SELECT id FROM customers WHERE id=$1 AND organization_id=$2",[parsed.data.customerId,req.organizationId]);
+        if(!customer.rowCount)return res.status(404).json({error:"customer_not_found"});
+      }
+      const updated=await pool.query("UPDATE website_orders SET customer_id=$3,updated_at=now() WHERE id=$1 AND organization_id=$2 RETURNING id,order_number,customer_id",[req.params.id,req.organizationId,parsed.data.customerId]);
+      if(!updated.rowCount)return res.status(404).json({error:"order_not_found"});
+      await pool.query("INSERT INTO audit_events(organization_id,actor_user_id,action,entity_type,entity_id,metadata) VALUES($1,$2,'website_order.customer_linked','website_order',$3,$4)",[req.organizationId,req.session.userId,req.params.id,JSON.stringify({customerId:parsed.data.customerId})]);
+      res.json({order:updated.rows[0]});
+    }catch(error){next(error);}
+  });
   app.get("/api/v1/platform/website-orders",requireAuth,operatorOnly,async(req,res,next)=>{
     try{
       const result=await pool.query("SELECT w.id,w.order_number,w.business_category,w.business_name,w.status,w.quote_amount,w.currency,w.payment_status,w.created_at,o.name AS organization_name,u.full_name AS customer_name,u.email_normalized AS customer_email FROM website_orders w JOIN organizations o ON o.id=w.organization_id JOIN users u ON u.id=w.created_by ORDER BY w.created_at DESC LIMIT 250");
