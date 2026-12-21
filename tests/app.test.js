@@ -22,6 +22,7 @@ test("public homepage is the new product landing page", () => {
   assert.match(landing, /class="mega-footer"/);
   assert.match(landing, /id="customer-suite"/);
   assert.match(landing, /id="digital-suite"/);
+  assert.equal((landing.match(/class="capability-icon-link"/g) || []).length, 10);
   assert.match(landing, /25,000\\+/);
 });
 
@@ -67,6 +68,7 @@ test("customer and task demo flows remain available", () => {
 
 test("both pages include responsive and reduced-motion styles", () => {
   assert.match(landingCss, /@media\(max-width:760px\)/);
+  assert.match(landingCss, /capability-icon-link/);
   assert.match(landingCss, /prefers-reduced-motion/);
   assert.match(workspaceCss, /@media/);
 });
@@ -76,6 +78,8 @@ test("PWA offline shell includes landing and workspace routes", () => {
     assert.ok(serviceWorker.includes(asset), `Missing offline asset: ${asset}`);
   }
   assert.match(serviceWorker, /caches\.match\(request\)/);
+  assert.match(serviceWorker, /platform\/customer-relationships\.html/);
+  assert.match(serviceWorker, /assets\/platform-detail\.css/);
 });
 
 
