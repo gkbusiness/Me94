@@ -142,3 +142,7 @@ A server-side Razorpay adapter is included. It creates provider orders only from
 - New Interactive Experience Lab with 26 browser-side planning tools: business discovery, moodboards, homepage structure, sitemap, typography, gallery, cart/booking samples, language/theme/motion/accessibility previews, SEO, lead/chat samples, comparison, feedback, indicative timeline, domain ideas, hosting, maintenance, proposal and saved favorites.
 - Customer Decision Journey adds guided progress, goal-based scope suggestions, transparent user-entered cost inputs, local plan saving and text export.\n- Local simulations are not production integrations. AI recommendations are rule-based, domain availability is not checked, performance is not measured, and WhatsApp/chat/payment/booking/lead workflows are not live unless separately connected and verified.
 - Experience Center entry: https://gkbusiness.github.io/Me94/experience-center.html
+
+
+### Experience Center enterprise redesign
+The Experience Center now has a BusinessOS-branded enterprise showroom layer with responsive navigation, refined demo cards and preview workspace, progressive motion, scroll progress and reduced-motion controls. Existing category, editor, lab, planner and support functionality is preserved. The UI is an original enterprise-inspired design, not a pixel-identical Salesforce copy. Manual visual QA is still required on real devices.
