@@ -17,6 +17,8 @@ test("customer invitations store only token hashes and expire",()=>{
   assert.ok(routes.includes("randomBytes(32)"));
   assert.ok(routes.includes("hashToken(token)"));
   assert.ok(routes.includes("expiresAt=new Date(Date.now()+48*60*60*1000)"));
+  assert.ok(routes.includes("PUBLIC_API_URL"));
+  assert.ok(routes.includes("new URLSearchParams({token,api:apiUrl})"));
   assert.ok(migration.includes("token_hash char(64) NOT NULL UNIQUE"));
   assert.ok(migration.includes("accepted_at"));
 });
