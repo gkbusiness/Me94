@@ -50,3 +50,12 @@ Status: PLANNED (not implemented), IN-PROGRESS (active evidence), VERIFIED (code
 | BOS-044 | CI, browser tests and security regression suite | P0 | PLANNED |
 
 P0 items block production. VERIFIED requires code and test evidence. UI-only hiding never enforces permissions or plan limits. Every tenant-scoped endpoint needs positive and cross-tenant-denial tests.
+
+
+## Role portal implementation note
+
+- Separate Owner, Admin and Customer sign-in entry pages are present.
+- Owner registration uses the existing server registration flow and creates an owner membership; Owner sign-in verifies that membership server-side.
+- Admin sign-in verifies the server-side `PLATFORM_OPERATOR_EMAILS` allowlist. Admin provisioning is not public.
+- Customer sign-in is intentionally unavailable until customer identity, invitation and project-to-customer mapping are implemented. Do not present the customer portal as functional.
+- The Admin Control Center UI and customer workspace UI are not yet implemented. Portal selection alone never grants permissions.
