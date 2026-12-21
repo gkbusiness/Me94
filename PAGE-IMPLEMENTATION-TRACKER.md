@@ -295,7 +295,7 @@ Updated: 2026-12-21
 | 283 | Experience Center Home | `/experience-center-home` | 10 BusinessOS Experience Center | Code Present | Implemented in consolidated experience-center.html; separate route not built |
 | 284 | Demo Catalog | `/demo-catalog` | 10 BusinessOS Experience Center | Code Present | Implemented in consolidated experience-center.html; starter catalogue only |
 | 285 | Demo Detail | `/demo-detail` | 10 BusinessOS Experience Center | Code Present | In-page selected-demo detail and feature guide; separate route not built |
-| 286 | Industry Templates | `/industry-templates` | 10 BusinessOS Experience Center | Code Present | 10 starter industry concepts; category-specific content and feature guides in experience-center.html |
+| 286 | Industry Templates | `/industry-templates` | 10 BusinessOS Experience Center | Code Present | 10 starter industry concepts; category-specific content, feature guides and 50-item capability expansion library in experience-center.html |
 | 287 | Business Type Selector | `/business-type-selector` | 10 BusinessOS Experience Center | Code Present | Separate business-type directory and exact category filtering in experience-center.html |
 | 288 | Use Case Explorer | `/use-case-explorer` | 10 BusinessOS Experience Center | Planned | Planned — not implemented |
 | 289 | Feature Playground | `/feature-playground` | 10 BusinessOS Experience Center | Planned | Planned — not implemented |
@@ -306,7 +306,7 @@ Updated: 2026-12-21
 | 294 | Staff Workspace Preview | `/staff-workspace-preview` | 10 BusinessOS Experience Center | Planned | Planned — not implemented |
 | 295 | Website Preview | `/website-preview` | 10 BusinessOS Experience Center | Planned | Planned — not implemented |
 | 296 | Device Preview | `/device-preview` | 10 BusinessOS Experience Center | Planned | Planned — not implemented |
-| 297 | Theme Variations | `/theme-variations` | 10 BusinessOS Experience Center | Code Present | Six selectable visual systems applied to each selected starter concept; no separate route |
+| 297 | Theme Variations | `/theme-variations` | 10 BusinessOS Experience Center | Code Present | Six selectable visual systems × five layouts × ten page architectures (3,000 selectable directions); no separate route |
 | 298 | Component Showcase | `/component-showcase` | 10 BusinessOS Experience Center | Planned | Planned — not implemented |
 | 299 | Workflow Showcase | `/workflow-showcase` | 10 BusinessOS Experience Center | Planned | Planned — not implemented |
 | 300 | Accessibility Showcase | `/accessibility-showcase` | 10 BusinessOS Experience Center | Planned | Planned — not implemented |
