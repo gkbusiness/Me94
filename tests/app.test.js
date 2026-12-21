@@ -126,19 +126,19 @@ test("role portals have separate destinations and server-backed role boundaries"
   }
   const portalRoutes = fs.readFileSync("backend/src/portal-routes.js", "utf8");
   const server = fs.readFileSync("backend/src/server.js", "utf8");
-  assert.match(portalRoutes, /platform\\/overview/);
-  assert.match(portalRoutes, /customer\\/portal/);
+  assert.match(portalRoutes, /platform\/overview/);
+  assert.match(portalRoutes, /customer\/portal/);
   assert.match(portalRoutes, /customer-invitations/);
   assert.match(portalRoutes, /customer-activate/);
-  assert.match(server, /req\\.session\\.portal !== "owner"/);
+  assert.match(server, /req\.session\.portal !== "owner"/);
   assert.match(portalRoutes, /PLATFORM_OPERATOR_EMAILS/);
 });
 
 test("customer invitation tokens are hashed, single-use and expiring", () => {
   const routes = fs.readFileSync("backend/src/portal-routes.js", "utf8");
   const migration = fs.readFileSync("backend/migrations/005_customer_portals.sql", "utf8");
-  assert.match(routes, /createHash\\("sha256"\\)/);
-  assert.match(routes, /expires_at>now\\(\\)/);
+  assert.match(routes, /createHash\("sha256"\)/);
+  assert.match(routes, /expires_at>now\(\)/);
   assert.match(routes, /accepted_at IS NULL/);
-  assert.match(migration, /token_hash char\\(64\\) NOT NULL UNIQUE/);
+  assert.match(migration, /token_hash char\(64\) NOT NULL UNIQUE/);
 });
