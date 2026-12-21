@@ -9,11 +9,11 @@ Status: PLANNED (not implemented), IN-PROGRESS (active evidence), VERIFIED (code
 | BOS-003 | Light-first responsive UI; optional dark mode | P0 | PLANNED |
 | BOS-004 | Keyboard, focus, semantics and reduced motion | P0 | PLANNED |
 | BOS-005 | Modular monolith with domain boundaries | P0 | PLANNED |
-| BOS-006 | Secure registration, login, logout and recovery | P0 | PLANNED |
+| BOS-006 | Secure registration, login, logout and recovery | P0 | IN-PROGRESS |
 | BOS-007 | Session rotation, expiry and revocation | P0 | PLANNED |
 | BOS-008 | MFA and recovery controls | P1 | PLANNED |
-| BOS-009 | Organizations, branches, memberships, invitations | P0 | PLANNED |
-| BOS-010 | Server-side role and permission enforcement | P0 | PLANNED |
+| BOS-009 | Organizations, branches, memberships, invitations | P0 | IN-PROGRESS |
+| BOS-010 | Server-side role and permission enforcement | P0 | IN-PROGRESS |
 | BOS-011 | Tenant isolation across data, files and jobs | P0 | PLANNED |
 | BOS-012 | Versioned migrations, constraints and rollback | P0 | PLANNED |
 | BOS-013 | Versioned API, validation, pagination, stable errors | P0 | PLANNED |
@@ -24,7 +24,7 @@ Status: PLANNED (not implemented), IN-PROGRESS (active evidence), VERIFIED (code
 | BOS-018 | Projects, milestones, tasks, assignments, comments | P1 | PLANNED |
 | BOS-019 | Quotes, orders, invoices and expenses | P1 | PLANNED |
 | BOS-020 | Products, inventory, vendors and fulfillment | P2 | PLANNED |
-| BOS-021 | Customer portal and support requests | P1 | PLANNED |
+| BOS-021 | Customer portal and support requests | P1 | IN-PROGRESS |
 | BOS-022 | Website pages, forms, assets and publishing | P2 | PLANNED |
 | BOS-023 | Campaigns, lead capture and analytics | P2 | PLANNED |
 | BOS-024 | Staff lifecycle, knowledge base and academy | P2 | PLANNED |
@@ -38,8 +38,8 @@ Status: PLANNED (not implemented), IN-PROGRESS (active evidence), VERIFIED (code
 | BOS-032 | Audit events with actor, tenant and timestamp | P1 | PLANNED |
 | BOS-033 | Locale resources and translation completeness checks | P0 | PLANNED |
 | BOS-034 | Shared design tokens and accessible components | P0 | PLANNED |
-| BOS-035 | Owner/admin workspace with top navigation and tabs | P1 | PLANNED |
-| BOS-036 | Customer workspace with scoped data | P1 | PLANNED |
+| BOS-035 | Owner/admin workspace with top navigation and tabs | P1 | IN-PROGRESS |
+| BOS-036 | Customer workspace with scoped data | P1 | IN-PROGRESS |
 | BOS-037 | Staff workspace with permission-limited tasks | P1 | PLANNED |
 | BOS-038 | CRM/project workflows with audit history | P1 | PLANNED |
 | BOS-039 | Plan entitlements and provider-backed billing | P2 | PLANNED |
