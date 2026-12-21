@@ -78,7 +78,7 @@
       {id:"t2",title:"Prepare weekly business update",due:"",done:false},
       {id:"t3",title:"Organise project documents",due:"",done:true}
     ],
-    projects:[]
+    projects:[], products:[], invoices:[], expenses:[], employees:[], tickets:[], campaigns:[], report:null
   };
   let state = loadState();
   let language = localStorage.getItem("businessos.language") === "hi" ? "hi" : "en";
@@ -93,17 +93,20 @@
   }
   async function loadRemoteData() {
     const root = `/api/v1/organizations/${encodeURIComponent(organizationId())}`;
-    const [customers, tasks, projects] = await Promise.all([api(root + "/customers"), api(root + "/tasks"), api(root + "/projects")]);
-    state.customers = customers.customers.map(c => ({ id:c.id, name:c.name, company:c.company, email:c.email, status:c.status }));
-    state.tasks = tasks.tasks.map(t => ({ id:t.id, title:t.title, due:t.due_date || "", done:t.status === "done" }));
-    state.projects = projects.projects.map(p => ({ id:p.id, name:p.name, description:p.description || "", status:p.status, due:p.due_date || "" }));
+    const paths=["customers","tasks","projects","products","invoices","expenses","employees","tickets","campaigns","reports/summary"];
+    const results=await Promise.all(paths.map(path=>api(root+"/"+path)));
+    const [customers,tasks,projects,products,invoices,expenses,employees,tickets,campaigns,report]=results;
+    state.customers=customers.customers.map(c=>({id:c.id,name:c.name,company:c.company,email:c.email,status:c.status}));
+    state.tasks=tasks.tasks.map(t=>({id:t.id,title:t.title,due:t.due_date||"",done:t.status==="done"}));
+    state.projects=projects.projects.map(p=>({id:p.id,name:p.name,description:p.description||"",status:p.status,due:p.due_date||""}));
+    state.products=products.products;state.invoices=invoices.invoices;state.expenses=expenses.expenses;state.employees=employees.employees;state.tickets=tickets.tickets;state.campaigns=campaigns.campaigns;state.report=report;
     remoteMode = true;
     render();
   }
   function loadState(){
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      if(saved && Array.isArray(saved.customers) && Array.isArray(saved.tasks)) return { ...seed, ...saved, projects:Array.isArray(saved.projects)?saved.projects:[] };
+      if(saved && Array.isArray(saved.customers) && Array.isArray(saved.tasks)) return { ...seed, ...saved, projects:Array.isArray(saved.projects)?saved.projects:[], products:Array.isArray(saved.products)?saved.products:[], invoices:Array.isArray(saved.invoices)?saved.invoices:[], expenses:Array.isArray(saved.expenses)?saved.expenses:[], employees:Array.isArray(saved.employees)?saved.employees:[], tickets:Array.isArray(saved.tickets)?saved.tickets:[], campaigns:Array.isArray(saved.campaigns)?saved.campaigns:[] };
     } catch (_) {}
     return structuredClone(seed);
   }
@@ -126,7 +129,7 @@
     render();
   }
   function navigate(view){
-    $$(".view").forEach(node=>node.classList.toggle("active",node.id==="view-"+view));
+    $(".view").forEach(node=>node.classList.toggle("active",node.id==="view-"+view));
     $$(".nav-link").forEach(node=>node.classList.toggle("active",node.dataset.view===view));
     const heading=$("#view-"+view+" h1"); if(heading) heading.focus?.({preventScroll:true});
   }
@@ -160,8 +163,36 @@
     $("#projectCount").textContent=state.projects.length;
     $("#projectEmpty").classList.toggle("hidden",state.projects.length!==0);
   }
+  const resourceConfig={
+    products:{title:"Inventory · Products",path:"products",key:"products",singular:"product",fields:[["sku","SKU","text"],["name","Product name","text"],["description","Description","textarea"],["unitPrice","Unit price (₹)","number"],["quantityOnHand","Quantity on hand","number"],["reorderLevel","Reorder level","number"]]},
+    invoices:{title:"Finance · Invoices",path:"invoices",key:"invoices",singular:"invoice",fields:[["invoiceNumber","Invoice number","text"],["issueDate","Issue date","date"],["dueDate","Due date","date"],["subtotal","Subtotal (₹)","number"],["tax","Tax (₹)","number"],["notes","Notes","textarea"]]},
+    expenses:{title:"Finance · Expenses",path:"expenses",key:"expenses",singular:"expense",fields:[["description","Description","text"],["category","Category","text"],["amount","Amount (₹)","number"],["expenseDate","Expense date","date"],["vendor","Vendor","text"]]},
+    employees:{title:"People · Team",path:"employees",key:"employees",singular:"employee",fields:[["fullName","Full name","text"],["email","Email","email"],["jobTitle","Job title","text"],["department","Department","text"],["employmentStatus","Employment status","select",["active","on_leave","inactive"]],["startDate","Start date","date"]],statusField:"employmentStatus"},
+    tickets:{title:"Support · Tickets",path:"tickets",key:"tickets",singular:"ticket",fields:[["subject","Subject","text"],["description","Description","textarea"],["priority","Priority","select",["low","normal","high","urgent"]],["status","Status","select",["open","in_progress","waiting","resolved","closed"]]],statusField:"status"},
+    campaigns:{title:"Marketing · Campaigns",path:"campaigns",key:"campaigns",singular:"campaign",fields:[["name","Campaign name","text"],["channel","Channel","text"],["status","Status","select",["draft","scheduled","active","paused","completed"]],["budget","Budget (₹)","number"]],statusField:"status"}
+  };
+  const resourceFields=(config)=>config.fields.map(([key,label,type,options])=>`<label><span>${safe(label)}</span>${type==="textarea"?`<textarea name="${key}" rows="3" maxlength="10000"></textarea>`:type==="select"?`<select name="${key}">${options.map(value=>`<option value="${value}">${value.replaceAll("_"," ")}</option>`).join("")}</select>`:`<input name="${key}" type="${type}" ${type==="number"?"min=\"0\" step=\"0.01\"":""} ${["text","email"].includes(type)?"maxlength=\"240\"":""} ${["sku","name","invoiceNumber","description","fullName","email","subject"].includes(key)?"required":""}>`}</label>`).join("");
+  function money(value){return new Intl.NumberFormat(language==="hi"?"hi-IN":"en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(Number(value||0));}
+  function renderResource(key){
+    const config=resourceConfig[key],node=$("#"+key+"Rows");if(!node)return;const records=state[key]||[];
+    node.innerHTML=records.map(record=>{const title=record.name||record.full_name||record.invoice_number||record.description||record.subject||record.sku||"Record";const details=key==="products"?`SKU ${safe(record.sku)} · ${Number(record.quantity_on_hand||0)} in stock · ${money(record.unit_price)}`:key==="invoices"?`${safe(record.invoice_number)} · ${money(record.total)} · ${safe(record.status||"draft")}`:key==="expenses"?`${safe(record.category)} · ${money(record.amount)} · ${safe(record.vendor||"")}`:key==="employees"?`${safe(record.job_title||"Team member")} · ${safe(record.department||"")} · ${safe(record.email)}`:key==="tickets"?`${safe(record.priority)} priority · ${safe(record.status)}`:`${safe(record.channel)} · ${money(record.budget)} · ${safe(record.status)}`;
+      const status=config.statusField?`<label class="record-status"><span class="sr-only">Update ${safe(config.singular)} status</span><select data-resource-status="${key}" data-record-id="${safe(record.id)}" aria-label="Update ${safe(title)} status">${config.fields.find(f=>f[0]===config.statusField)[3].map(v=>`<option value="${v}" ${record[config.statusField]===v?"selected":""}>${v.replaceAll("_"," ")}</option>`).join("")}</select></label>`:"";
+      return `<article class="panel resource-card"><div><h3>${safe(title)}</h3><p>${details}</p></div>${status}</article>`;}).join("");
+    $("#"+key+"Count").textContent=records.length+" records";$("#"+key+"Empty").classList.toggle("hidden",records.length>0);
+  }
+  function renderOperations(){Object.keys(resourceConfig).forEach(renderResource);const report=state.report;if(report){$("#reportMetrics").innerHTML=[["Customers",report.customers],["Open tasks",report.openTasks],["Active products",report.activeProducts],["Low stock",report.lowStock],["Invoiced",money(report.invoiced)],["Expenses",money(report.expenses)],["Open tickets",report.openTickets]].map(([label,value])=>`<article class="metric-card"><span class="metric-label">${label}</span><strong>${safe(value)}</strong></article>`).join("");}else $("#reportMetrics").innerHTML=`<p class="muted">Connect an authenticated workspace to view live reports. Demo mode does not invent business metrics.</p>`;}
+  function openResourceForm(key){const config=resourceConfig[key];let dialog=$("#resourceDialog");if(!dialog){dialog=document.createElement("dialog");dialog.id="resourceDialog";dialog.className="modal";document.body.append(dialog);}dialog.innerHTML=`<form id="resourceForm"><div class="modal-heading"><h2>New ${safe(config.singular)}</h2><button class="icon-button" type="button" data-close-resource aria-label="Close">×</button></div>${resourceFields(config)}<div class="modal-actions"><button class="secondary-button" type="button" data-close-resource>Cancel</button><button class="primary-button" type="submit">Save ${safe(config.singular)}</button></div></form>`;dialog.showModal();dialog.querySelectorAll("[data-close-resource]").forEach(button=>button.addEventListener("click",()=>dialog.close()));dialog.querySelector("form").addEventListener("submit",event=>{event.preventDefault();saveResource(key,event.currentTarget);});}
+  async function saveResource(key,form){const config=resourceConfig[key],data=new FormData(form),record={};for(const [field,,type] of config.fields){const value=String(data.get(field)||"").trim();if(type==="number")record[field]=value===""?0:Number(value);else if(value!=="")record[field]=value;}
+    if(key==="invoices")record.currency="INR";
+    try{if(remoteMode){const root="/api/v1/organizations/"+encodeURIComponent(organizationId());const result=await api(root+"/"+config.path,{method:"POST",body:JSON.stringify(record)});state[key].unshift(result[config.singular]);}else state[key].unshift({id:crypto.randomUUID(),...record,created_at:new Date().toISOString(),total:key==="invoices"?(record.subtotal||0)+(record.tax||0):undefined});
+      persist();$("#resourceDialog").close();renderOperations();showToast(config.singular+" saved "+(remoteMode?"to workspace.":"in this browser."));
+    }catch(error){showToast(error.message);}}
+  async function updateResourceStatus(key,id,status){const config=resourceConfig[key],record=state[key].find(item=>item.id===id);if(!record)return;const previous=record[config.statusField];record[config.statusField]=status;try{if(remoteMode){const root="/api/v1/organizations/"+encodeURIComponent(organizationId());await api(root+"/"+config.path+"/"+encodeURIComponent(id),{method:"PATCH",body:JSON.stringify({[config.statusField]:status})});}persist();renderResource(key);showToast("Status updated.");}catch(error){record[config.statusField]=previous;renderResource(key);showToast(error.message);}}
+  document.addEventListener("change",event=>{const select=event.target.closest("[data-resource-status]");if(select)updateResourceStatus(select.dataset.resourceStatus,select.dataset.recordId,select.value);});
   function renderModules(){
-    $("#moduleGrid").innerHTML=moduleData.map(([icon,title,desc])=>`<article class="module-card"><div class="module-icon">${icon}</div><h3>${t(title)}</h3><p>${t(desc)}</p><span class="planned">${t("planned")}</span></article>`).join("");
+    const destinations={crm:"customers",projects:"projects",finance:"finance",inventory:"inventory",website:"modules",people:"people",support:"support",analytics:"analytics",ai:"modules"};
+    $("#moduleGrid").innerHTML=moduleData.map(([symbol,title,desc])=>`<button class="module-card module-card-action" type="button" data-module-go="${destinations[title]||"modules"}"><div class="module-icon">${symbol}</div><h3>${t(title)}</h3><p>${t(desc)}</p><span class="planned">${destinations[title]&&destinations[title]!=="modules"?"Open workspace":"Explore roadmap"}</span></button>`).join("");
+    $("#moduleGrid [data-module-go]").forEach(button=>button.addEventListener("click",()=>navigate(button.dataset.moduleGo)));
   }
   function renderOverviewCustomers(){
     const node=$("#overviewCustomers"); if(!node)return;
@@ -170,7 +201,7 @@
     if(!items.length)node.innerHTML='<p class="customer-empty">Your recent customer list will appear here.</p>';
   }
   function render(){
-    renderMetrics(); renderCustomers(); renderOverviewCustomers(); renderTasks(); renderProjects(); renderModules();
+    renderMetrics(); renderCustomers(); renderOverviewCustomers(); renderTasks(); renderProjects(); renderModules(); renderOperations();
     $("#todayLabel").textContent=new Intl.DateTimeFormat(language==="hi"?"hi-IN":"en-IN",{dateStyle:"medium"}).format(new Date());
     const hour=new Date().getHours();
     const greeting=hour<12?(language==="hi"?"सुप्रभात":"Good morning"):hour<17?(language==="hi"?"नमस्कार":"Good afternoon"):(language==="hi"?"शुभ संध्या":"Good evening");
@@ -230,6 +261,7 @@
   $("#addCustomerButton").addEventListener("click",()=>$("#customerDialog").showModal());
   $("#addTaskButton").addEventListener("click",()=>$("#taskDialog").showModal());
   $("#addProjectButton").addEventListener("click",()=>$("#projectDialog").showModal());
+  $("[data-resource-add]").forEach(button=>button.addEventListener("click",()=>openResourceForm(button.dataset.resourceAdd)));
   $("#customerForm").addEventListener("submit",event=>{event.preventDefault();addCustomer(event.currentTarget);});
   $("#taskForm").addEventListener("submit",event=>{event.preventDefault();addTask(event.currentTarget);});
   $("#projectForm").addEventListener("submit",event=>{event.preventDefault();addProject(event.currentTarget);});
