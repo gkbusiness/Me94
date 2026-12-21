@@ -30,7 +30,7 @@ if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is required.");
 
 app.disable("x-powered-by");
 app.set("trust proxy", process.env.TRUST_PROXY === "true" ? 1 : false);
-app.use(helmet());
+app.use(helmet({contentSecurityPolicy:{directives:{ "script-src":["'self'","https://checkout.razorpay.com"],"frame-src":["'self'","https://checkout.razorpay.com","https://api.razorpay.com"],"connect-src":["'self'","https://api.razorpay.com"],"form-action":["'self'","https://checkout.razorpay.com","https://api.razorpay.com"]}}}));
 app.use(cors({
   origin: APP_ORIGIN,
   credentials: true,
