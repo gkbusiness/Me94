@@ -765,3 +765,47 @@ body{overflow-x:hidden}
 @media(max-width:900px){.pillar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pillar-page .pillar-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.pillar-grid{grid-template-columns:1fr;gap:13px}.pillar-card{min-height:0;padding:22px}.pillar-card-top{margin-bottom:20px}.pillar-page .pillar-feature-grid{grid-template-columns:1fr 1fr}.pillar-page .suite-feature{min-height:230px}.pillar-page .pillar-source-links{grid-template-columns:1fr}.pillar-page .pillar-meta span{font-size:7px}}
 @media(max-width:380px){.pillar-page .pillar-feature-grid{grid-template-columns:1fr}.pillar-page .suite-feature{min-height:0}}
+
+ 
+/* Salesforce-inspired stacked platform pillars */
+.modules-section .pillar-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:26px;
+  margin-top:42px;
+  padding:0 3.5%;
+  isolation:isolate;
+}
+.modules-section .pillar-card{
+  position:sticky;
+  top:calc(94px + var(--pillar-index,0) * 19px);
+  z-index:calc(10 + var(--pillar-index,0));
+  width:100%;
+  min-height:300px;
+  padding:clamp(25px,4vw,42px);
+  transform-origin:center top;
+  will-change:transform;
+  transition:box-shadow .45s cubic-bezier(.2,.75,.25,1),border-color .35s,background .35s;
+  box-shadow:0 20px 55px rgba(28,55,36,.09),0 3px 10px rgba(28,55,36,.035);
+}
+.modules-section .pillar-card:nth-child(1){background:linear-gradient(125deg,#fff 0%,#f2f7ed 100%)}
+.modules-section .pillar-card:nth-child(2){background:linear-gradient(125deg,#fff 0%,#f1f6f7 100%)}
+.modules-section .pillar-card:nth-child(3){background:linear-gradient(125deg,#fff 0%,#f8f5ed 100%)}
+.modules-section .pillar-card:nth-child(4){background:linear-gradient(125deg,#fff 0%,#f4f1f8 100%)}
+.modules-section .pillar-card:nth-child(5){background:linear-gradient(125deg,#fff 0%,#f1f6f1 100%)}
+.modules-section .pillar-card .pillar-card-top{margin-bottom:30px}
+.modules-section .pillar-card h3{font-size:clamp(25px,3vw,38px)}
+.modules-section .pillar-card p{max-width:760px;font-size:clamp(12px,1.2vw,14px)}
+.modules-section .pillar-card-bottom{max-width:760px}
+.modules-section .pillar-card:focus-visible{outline-offset:5px}
+@media(max-width:760px){
+ .modules-section .pillar-grid{gap:18px;padding:0 2%;margin-top:28px}
+ .modules-section .pillar-card{top:calc(72px + var(--pillar-index,0) * 14px);min-height:255px;padding:22px 19px}
+ .modules-section .pillar-card .pillar-card-top{margin-bottom:23px}
+ .modules-section .pillar-card h3{font-size:24px}
+ .modules-section .pillar-card p{font-size:11px;line-height:1.7}
+ .modules-section .pillar-card-bottom{padding-top:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .modules-section .pillar-card{position:relative;top:auto;transform:none!important;will-change:auto;transition:none}
+}
