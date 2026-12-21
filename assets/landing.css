@@ -304,3 +304,5 @@ body{overflow-x:hidden}
 .mega-footer-bottom>div{gap:14px}
 }
 @media(max-width:390px){.capability-links{grid-template-columns:1fr}.capability-links>a{min-height:0}.solution-grid{grid-template-columns:1fr}.solution-grid>a{min-height:0}.solution-grid>a>small{min-height:0}}
+
+.capability-icon-link{display:inline-flex;align-self:center;border-radius:12px;outline-offset:4px}.capability-icon-link:hover .capability-icon{background:#dcebd6;transform:translateY(-2px);box-shadow:0 8px 18px #284d3214}.capability-icon{transition:background .2s,transform .2s,box-shadow .2s}
