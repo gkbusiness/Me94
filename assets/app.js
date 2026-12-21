@@ -83,7 +83,7 @@
   let language = localStorage.getItem("businessos.language") === "hi" ? "hi" : "en";
   let toastTimer;
   let remoteMode = false;
-  const apiBase = () => (localStorage.getItem("businessos.apiBase") || "").replace(/\\/$/, "");
+  const apiBase = () => (localStorage.getItem("businessos.apiBase") || "").replace(/\/$/, "");
   const organizationId = () => localStorage.getItem("businessos.organizationId") || "";
   async function api(path, options = {}) {
     const response = await fetch(apiBase() + path, { ...options, credentials: "include", headers: { "Content-Type": "application/json", ...(options.headers || {}) } });
