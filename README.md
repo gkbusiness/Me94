@@ -17,6 +17,8 @@ Deployment is automated by [Deploy BusinessOS to GitHub Pages](.github/workflows
 - Browser-local customer demo: create and search.
 - Browser-local task demo: create and complete/reopen.
 - Module catalogue preview.
+- Installable Progressive Web App (PWA) manifest and app icon.
+- Offline app-shell caching through a versioned service worker; browser-local records remain on that device.
 - Node syntax and basic behavior checks in GitHub Actions.
 
 ## Important limitations
