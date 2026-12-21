@@ -1,0 +1,18 @@
+:root{--bos-thanks-ink:#18251d;--bos-thanks-muted:#68766d;--bos-thanks-line:#e4ebe4;--bos-thanks-green:#285b39}
+.bos-thanks-backdrop{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:rgba(14,25,18,.58);backdrop-filter:blur(9px);opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}
+.bos-thanks-backdrop.is-visible{opacity:1;visibility:visible}
+.bos-thanks-card{position:relative;width:min(100%,540px);max-height:min(88vh,760px);overflow:auto;background:#fff;border:1px solid rgba(255,255,255,.65);border-radius:26px;padding:38px;box-shadow:0 35px 100px rgba(8,25,13,.28);text-align:center;transform:translateY(14px) scale(.985);transition:transform .25s}
+.bos-thanks-backdrop.is-visible .bos-thanks-card{transform:translateY(0) scale(1)}
+.bos-thanks-close{position:absolute;right:16px;top:16px;width:36px;height:36px;border:1px solid var(--bos-thanks-line);border-radius:50%;background:#fff;color:#536257;font-size:20px;cursor:pointer}
+.bos-thanks-mark{width:66px;height:66px;margin:0 auto 20px;border-radius:22px;display:grid;place-items:center;background:#eaf4eb;color:var(--bos-thanks-green);font-size:30px;box-shadow:0 0 0 9px #f5f9f4}
+.bos-thanks-eyebrow{display:block;color:#63806a;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.bos-thanks-card h2{margin:12px 0 10px;color:var(--bos-thanks-ink);font:700 clamp(27px,5vw,36px)/1.08 Manrope,Inter,system-ui,sans-serif;letter-spacing:-.055em}
+.bos-thanks-card p{margin:0 auto;color:var(--bos-thanks-muted);font-size:13px;line-height:1.8;max-width:420px}
+.bos-thanks-reference{margin:20px auto 0;padding:12px 14px;border:1px solid var(--bos-thanks-line);border-radius:12px;background:#f8faf8;color:#536257;font-size:11px;max-width:390px}
+.bos-thanks-reference b{color:#253b2b}
+.bos-thanks-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:24px}
+.bos-thanks-action{min-height:44px;padding:0 18px;border:1px solid var(--bos-thanks-green);border-radius:999px;background:var(--bos-thanks-green);color:#fff;font-size:12px;font-weight:750;cursor:pointer}
+.bos-thanks-action.is-secondary{background:#fff;color:#385640;border-color:#dce6dc}
+.bos-thanks-foot{margin-top:18px!important;font-size:10px!important;color:#879188!important}
+@media(max-width:560px){.bos-thanks-backdrop{padding:12px;align-items:end}.bos-thanks-card{padding:34px 22px 26px;border-radius:24px 24px 18px 18px;max-height:88vh}.bos-thanks-actions{display:grid;grid-template-columns:1fr}.bos-thanks-action{width:100%}}
+@media(prefers-reduced-motion:reduce){.bos-thanks-backdrop,.bos-thanks-card{transition:none}}
