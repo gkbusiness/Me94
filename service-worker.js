@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_NAME = "businessos-shell-v14";
+const CACHE_NAME = "businessos-shell-v15";
 const APP_SHELL = [
   "./",
   "./index.html",
