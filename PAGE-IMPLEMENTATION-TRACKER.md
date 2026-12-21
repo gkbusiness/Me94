@@ -292,9 +292,9 @@ Updated: 2026-12-21
 | 280 | Publish Queue | `/publish-queue` | 09 Website & Digital Experience Studio | Planned | Planned — not implemented |
 | 281 | Domain Connection | `/domain-connection` | 09 Website & Digital Experience Studio | Planned | Planned — not implemented |
 | 282 | Website QA | `/website-qa` | 09 Website & Digital Experience Studio | Planned | Planned — not implemented |
-| 283 | Experience Center Home | `/experience-center-home` | 10 BusinessOS Experience Center | Planned | Planned — not implemented |
-| 284 | Demo Catalog | `/demo-catalog` | 10 BusinessOS Experience Center | Planned | Planned — not implemented |
-| 285 | Demo Detail | `/demo-detail` | 10 BusinessOS Experience Center | Planned | Planned — not implemented |
+| 283 | Experience Center Home | `/experience-center-home` | 10 BusinessOS Experience Center | Code Present | Implemented in consolidated experience-center.html; separate route not built |
+| 284 | Demo Catalog | `/demo-catalog` | 10 BusinessOS Experience Center | Code Present | Implemented in consolidated experience-center.html; starter catalogue only |
+| 285 | Demo Detail | `/demo-detail` | 10 BusinessOS Experience Center | Code Present | In-page selected-demo detail and feature guide; separate route not built |
 | 286 | Industry Templates | `/industry-templates` | 10 BusinessOS Experience Center | Planned | Planned — not implemented |
 | 287 | Business Type Selector | `/business-type-selector` | 10 BusinessOS Experience Center | Planned | Planned — not implemented |
 | 288 | Use Case Explorer | `/use-case-explorer` | 10 BusinessOS Experience Center | Planned | Planned — not implemented |
