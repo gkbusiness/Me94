@@ -1,32 +1,108 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fbfcf9">
-<meta name="description" content="View your BusinessOS website request, quotation and project progress.">
-<title>My Website Orders — BusinessOS</title>
-<link rel="stylesheet" href="assets/website-orders.css?v=orders-1">
-<script src="assets/website-orders.js?v=orders-1" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f8f6">
+<meta name="description" content="Plan, request and track your BusinessOS website project with a clear scope, quotation and verified project updates.">
+<title>Website Project Studio — BusinessOS</title>
+<link rel="stylesheet" href="assets/website-orders.css?v=orders-2">
+<script src="assets/website-orders.js?v=orders-2" defer></script>
 </head>
 <body>
-<header class="wo-header"><a class="wo-brand" href="index.html"><span class="wo-mark">b.</span><span>BusinessOS<small>WEBSITE PROJECTS</small></span></a><nav><a href="experience-center.html">Experience Center</a><a href="app.html">Workspace / Sign in</a></nav></header>
+<header class="wo-header">
+  <a class="wo-brand" href="index.html"><span class="wo-mark">b.</span><span>BusinessOS<small>WEBSITE PROJECT STUDIO</small></span></a>
+  <nav aria-label="Main navigation"><a href="experience-center.html">Explore demos</a><a href="special-features.html">Capabilities</a><a href="app.html">Workspace</a></nav>
+</header>
 <main class="wo-shell">
-<section class="wo-intro"><span class="wo-eyebrow">CUSTOMER PROJECT SPACE</span><h1>Your website.<br><em>Your project journey.</em></h1><p>Send your selected demo configuration, review quotations and follow verified project updates from one place.</p></section>
-<section class="wo-connect" id="connectNotice"><div><b>Connect your BusinessOS account</b><p>Sign in through your Workspace first. Your order history is private to your account and organization.</p></div><a class="wo-button" href="app.html">Open Workspace / Sign in ↗</a></section>
-<section class="wo-grid">
-<article class="wo-panel wo-request-panel"><div class="wo-panel-head"><div><span class="wo-eyebrow">01 / WEBSITE REQUEST</span><h2>Send your selected design.</h2></div><span class="wo-step">New request</span></div>
-<div id="draftSummary" class="wo-draft-summary">Choose a demo in the Experience Center and select “Discuss this design” to bring your configuration here.</div>
-<form id="orderForm">
-<label>Business name<input name="businessName" minlength="2" maxlength="160" required placeholder="Your business name"></label>
-<label>Contact phone <span class="wo-optional">optional</span><input name="contactPhone" maxlength="40" placeholder="A number where the team can reach you"></label>
-<label>Additional requirements<textarea name="customerNotes" maxlength="3000" rows="4" placeholder="Tell us about pages, content, integrations or special requirements…"></textarea></label>
-<button class="wo-button" type="submit" id="submitOrder">Submit website request</button>
-<p class="wo-hint">Submitting creates a request for discussion, not a paid order or a binding contract. Final scope and pricing are confirmed separately.</p>
-</form></article>
-<article class="wo-panel"><div class="wo-panel-head"><div><span class="wo-eyebrow">02 / PROJECT TRACKING</span><h2>Your requests.</h2></div><button class="wo-quiet" id="refreshOrders" type="button">Refresh ↻</button></div><div id="orderList" class="wo-order-list"><div class="wo-empty">Sign in to load your website requests.</div></div></article>
-</section>
-<section class="wo-panel wo-admin" id="teamQueue" hidden><div class="wo-panel-head"><div><span class="wo-eyebrow">BUSINESSOS TEAM</span><h2>Website project queue.</h2><p>Restricted team view. Only configured platform operators can access this queue.</p></div><button class="wo-quiet" id="refreshAdmin" type="button">Refresh ↻</button></div><div id="adminList" class="wo-admin-list"></div></section>
-<section class="wo-security"><b>Payments &amp; privacy</b><p>Only a quotation confirmed by the BusinessOS team can become payable. Payment status changes only after server-side provider verification. Never send card, UPI PIN, password or one-time codes in the notes field.</p></section>
+  <section class="wo-hero">
+    <div class="wo-hero-copy"><span class="wo-eyebrow"><i></i> YOUR DIGITAL PROJECT, CLEARLY PLANNED</span>
+      <h1>From first idea<br>to <em>launch-ready website.</em></h1>
+      <p>Tell us what your business needs. Shape the scope, share your content readiness and follow every confirmed project update in one organised place.</p>
+      <div class="wo-hero-points"><span><b>01</b> Define your brief</span><span><b>02</b> Review the scope</span><span><b>03</b> Track the journey</span></div>
+    </div>
+    <div class="wo-hero-art" aria-label="Illustration of a website project plan">
+      <div class="wo-art-top"><span>PROJECT OVERVIEW</span><span class="wo-live-dot">PLANNING SPACE</span></div>
+      <div class="wo-art-window"><div class="wo-art-browser"><i></i><i></i><i></i><span>yourbusiness.com</span></div><div class="wo-art-layout"><div class="wo-art-copy"><small>YOUR BUSINESS, ONLINE</small><b>A website built around your next step.</b><span></span><span></span><i></i></div><div class="wo-art-photo"><div></div></div></div><div class="wo-art-bottom"><span>BRAND</span><span>CONTENT</span><span>EXPERIENCE</span></div></div>
+      <div class="wo-art-note"><b>✓</b><span><strong>One clear project brief</strong><small>Scope · Milestones · Updates</small></span></div>
+    </div>
+  </section>
+
+  <section class="wo-connect" id="connectNotice"><div class="wo-connect-icon">↗</div><div><b>Connect your BusinessOS account</b><p>Sign in through your Workspace to create requests and view organisation-protected project records.</p></div><a class="wo-button wo-button-dark" href="app.html">Open Workspace <span>↗</span></a></section>
+
+  <section class="wo-workspace" id="orderWorkspace">
+    <div class="wo-section-heading"><div><span class="wo-eyebrow">01 / NEW WEBSITE PROJECT</span><h2>Build your project brief.</h2><p>A guided request helps the team understand the outcome you want before preparing a confirmed scope and quotation.</p></div><div class="wo-private"><span>▣</span> Private to your workspace</div></div>
+    <div class="wo-grid">
+      <section class="wo-panel wo-request-panel">
+        <div class="wo-wizard-head"><div><span class="wo-step-label" id="stepLabel">STEP 01 OF 04</span><h3 id="stepTitle">Business foundation</h3><p id="stepDescription">Start with the basics so the project is connected to the right business.</p></div><span class="wo-draft-pill"><i></i> Request draft</span></div>
+        <div class="wo-step-track" aria-label="Request progress"><span class="active"></span><span></span><span></span><span></span></div>
+        <div id="draftSummary" class="wo-demo-attachment"><span class="wo-demo-icon">◇</span><div><b>Experience Center design</b><p>Choose a website concept in the Experience Center and use “Discuss this design” to attach its configuration. You can also start with a fresh brief below.</p></div><a href="experience-center.html">Explore demos ↗</a></div>
+        <form id="orderForm" novalidate>
+          <div class="wo-step-pane active" data-step="0">
+            <div class="wo-field-grid">
+              <label class="wo-field wo-span-2">Business / brand name <span class="wo-required">*</span><input name="businessName" minlength="2" maxlength="160" required placeholder="e.g. The Green Table"><small>Use the name customers recognise.</small></label>
+              <label class="wo-field">Business category <span class="wo-required">*</span><select name="businessCategory" id="businessCategory" required><option value="">Choose a category</option><option value="restaurant">Restaurant & Café</option><option value="decor">Wedding & Event Decoration</option><option value="salon">Salon & Beauty Studio</option><option value="retail">Retail & Boutique Store</option><option value="coaching">Coaching & Training</option><option value="photo">Photography Studio</option><option value="property">Real Estate & Property</option><option value="agency">Creative & Digital Agency</option><option value="local">Home & Local Services</option><option value="events">Event Planner & Venue</option></select></label>
+              <label class="wo-field">Current website <span class="wo-optional">Optional</span><input name="currentWebsite" type="url" placeholder="https://example.com"></label>
+              <label class="wo-field">Primary contact phone <span class="wo-optional">Optional</span><input name="contactPhone" maxlength="40" inputmode="tel" placeholder="+91 …"></label>
+              <label class="wo-field">Business location <span class="wo-optional">Optional</span><input name="businessLocation" maxlength="160" placeholder="City, state"></label>
+            </div>
+            <div class="wo-callout"><b>Why we ask</b><p>Your business type helps us understand the right page structure, customer journey and relevant website capabilities.</p></div>
+          </div>
+          <div class="wo-step-pane" data-step="1">
+            <div class="wo-field-grid">
+              <label class="wo-field wo-span-2">What should your website primarily help you achieve? <span class="wo-required">*</span><select name="websiteGoal" required><option value="">Select your main goal</option><option>Generate enquiries and leads</option><option>Showcase services and portfolio</option><option>Sell products online</option><option>Accept bookings or appointments</option><option>Share information and build credibility</option><option>Receive event / project enquiries</option><option>Support an existing business workflow</option></select></label>
+              <label class="wo-field">Who are your main customers? <span class="wo-optional">Optional</span><input name="targetAudience" maxlength="220" placeholder="e.g. Local families, businesses…"></label>
+              <label class="wo-field">Preferred launch timeframe <span class="wo-optional">Planning only</span><select name="timeline"><option value="">Not decided</option><option>As soon as scope is confirmed</option><option>Within 2–4 weeks</option><option>Within 1–2 months</option><option>Flexible / no fixed date</option></select></label>
+              <fieldset class="wo-field wo-span-2"><legend>Pages you may need <span class="wo-optional">Choose all that apply</span></legend><div class="wo-check-grid">
+                <label><input type="checkbox" name="pages" value="Home">Home</label><label><input type="checkbox" name="pages" value="About">About</label><label><input type="checkbox" name="pages" value="Services">Services</label><label><input type="checkbox" name="pages" value="Products">Products</label><label><input type="checkbox" name="pages" value="Portfolio / Gallery">Portfolio / Gallery</label><label><input type="checkbox" name="pages" value="Contact">Contact</label><label><input type="checkbox" name="pages" value="FAQs">FAQs</label><label><input type="checkbox" name="pages" value="Blog / Updates">Blog / Updates</label></div></fieldset>
+            </div>
+          </div>
+          <div class="wo-step-pane" data-step="2">
+            <div class="wo-feature-intro"><b>Choose the capabilities relevant to your business.</b><span>These are scope preferences, not a promise that every integration is currently connected.</span></div>
+            <div class="wo-feature-grid">
+              <label class="wo-feature"><input type="checkbox" name="features" value="WhatsApp enquiry link"><span class="wo-feature-icon">◉</span><span><b>WhatsApp enquiries</b><small>Help visitors start a conversation.</small></span></label>
+              <label class="wo-feature"><input type="checkbox" name="features" value="Contact and lead form"><span class="wo-feature-icon">↗</span><span><b>Enquiry forms</b><small>Collect structured customer requests.</small></span></label>
+              <label class="wo-feature"><input type="checkbox" name="features" value="Booking / appointment workflow"><span class="wo-feature-icon">▦</span><span><b>Bookings</b><small>Appointment or availability workflow.</small></span></label>
+              <label class="wo-feature"><input type="checkbox" name="features" value="Product catalogue / ecommerce"><span class="wo-feature-icon">◇</span><span><b>Product catalogue</b><small>Show products and buying options.</small></span></label>
+              <label class="wo-feature"><input type="checkbox" name="features" value="Online payment integration"><span class="wo-feature-icon">₹</span><span><b>Online payments</b><small>Payment provider setup, subject to approval.</small></span></label>
+              <label class="wo-feature"><input type="checkbox" name="features" value="Customer reviews and testimonials"><span class="wo-feature-icon">☆</span><span><b>Reviews</b><small>Display genuine customer feedback.</small></span></label>
+              <label class="wo-feature"><input type="checkbox" name="features" value="SEO and local search setup"><span class="wo-feature-icon">⌕</span><span><b>SEO foundations</b><small>Search-ready structure and metadata.</small></span></label>
+              <label class="wo-feature"><input type="checkbox" name="features" value="Multilingual Hindi and English"><span class="wo-feature-icon">文</span><span><b>Hindi + English</b><small>Plan a bilingual customer experience.</small></span></label>
+              <label class="wo-feature"><input type="checkbox" name="features" value="Customer login / portal"><span class="wo-feature-icon">◎</span><span><b>Customer portal</b><small>Private account area, if in scope.</small></span></label>
+              <label class="wo-feature"><input type="checkbox" name="features" value="Analytics and reporting"><span class="wo-feature-icon">▥</span><span><b>Analytics</b><small>Measurement plan and reporting.</small></span></label>
+            </div>
+            <label class="wo-field wo-custom-feature">Other capability or integration <span class="wo-optional">Optional</span><input name="otherFeatures" maxlength="300" placeholder="Describe any other requirement"></label>
+          </div>
+          <div class="wo-step-pane" data-step="3">
+            <div class="wo-field-grid">
+              <label class="wo-field">Brand assets <select name="brandAssets"><option>Need guidance / not ready</option><option>Logo and brand colours are ready</option><option>Logo ready, other assets pending</option><option>Need a new brand direction</option></select></label>
+              <label class="wo-field">Website content <select name="contentReady"><option>Need help preparing content</option><option>Text and photos are ready</option><option>Some content is ready</option><option>Content will be supplied later</option></select></label>
+              <label class="wo-field wo-span-2">Reference websites <span class="wo-optional">Optional</span><input name="referenceSites" maxlength="500" placeholder="Paste links or describe the style you like"></label>
+              <label class="wo-field wo-span-2">Additional project notes <span class="wo-optional">Optional · max 1,500 characters</span><textarea name="customerNotes" maxlength="1500" rows="4" placeholder="Tell us about special workflows, must-have details, existing tools or constraints…"></textarea></label>
+            </div>
+            <div class="wo-review" id="briefReview"><div class="wo-review-head"><span>PROJECT BRIEF</span><b>Review before submitting</b></div><div id="briefReviewContent"></div></div>
+            <div class="wo-callout wo-callout-amber"><b>Scope and quotation clarity</b><p>This is a project enquiry, not a paid order or binding contract. Final deliverables, timeline, domain/hosting, third-party fees, revisions and quotation must be confirmed in writing before work or payment begins.</p></div>
+          </div>
+          <div class="wo-wizard-actions"><button class="wo-button wo-button-quiet" id="prevStep" type="button" disabled>← Back</button><span id="stepCounter">1 of 4</span><button class="wo-button wo-button-dark" id="nextStep" type="button">Continue <span>→</span></button><button class="wo-button wo-button-dark" id="submitOrder" type="submit" hidden>Submit project request <span>↗</span></button></div>
+          <p class="wo-form-foot">By submitting, you ask the BusinessOS team to review this brief and contact you through the details available in your workspace. Do not include passwords, OTPs, payment PINs or sensitive personal information.</p>
+        </form>
+      </section>
+
+      <aside class="wo-side-column">
+        <section class="wo-panel wo-side-card"><span class="wo-eyebrow">02 / WHAT HAPPENS NEXT</span><h3>A clear process, not guesswork.</h3><div class="wo-process"><article><i>01</i><div><b>Request received</b><p>Your brief is recorded against your organisation after successful submission.</p></div></article><article><i>02</i><div><b>Scope review</b><p>The team reviews goals, pages, content and requested capabilities.</p></div></article><article><i>03</i><div><b>Quotation & approval</b><p>Deliverables, exclusions, pricing and expected timeline are confirmed separately.</p></div></article><article><i>04</i><div><b>Build & review</b><p>Project progress and customer review milestones are shared as verified updates.</p></div></article><article><i>05</i><div><b>Handover</b><p>Launch readiness, access, ownership and maintenance expectations are clarified.</p></div></article></div></section>
+        <section class="wo-panel wo-scope-card"><span class="wo-eyebrow">PROJECT SCOPE CHECKLIST</span><h3>Details worth confirming.</h3><ul><li>Pages, sections and content responsibilities</li><li>Mobile responsiveness and accessibility</li><li>Domain, hosting and renewal ownership</li><li>Third-party tools and recurring charges</li><li>Revision rounds and approval checkpoints</li><li>Security, backups and handover access</li><li>Support and maintenance boundaries</li></ul><a href="terms.html">Review service terms ↗</a></section>
+        <section class="wo-help-card"><span>NEED TO EXPLORE FIRST?</span><b>See a website concept before you request it.</b><p>Browse business-specific demos and attach your selected configuration to this brief.</p><a href="experience-center.html">Open Experience Center ↗</a></section>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wo-panel wo-orders-panel" id="myProjects">
+    <div class="wo-section-heading wo-project-heading"><div><span class="wo-eyebrow">03 / YOUR PROJECTS</span><h2>Requests & project updates.</h2><p>See the latest status, confirmed quotation and chronological updates for your workspace.</p></div><button class="wo-quiet" id="refreshOrders" type="button">↻ Refresh</button></div>
+    <div class="wo-project-summary"><div><span>PROJECT RECORDS</span><b id="projectCount">—</b></div><div><span>IN PROGRESS</span><b id="activeCount">—</b></div><div><span>PAYMENT STATUS</span><b>Verified updates</b></div></div>
+    <div id="orderList" class="wo-order-list"><div class="wo-empty">Sign in to load your website project requests.</div></div>
+  </section>
+
+  <section class="wo-panel wo-admin" id="teamQueue" hidden><div class="wo-panel-head"><div><span class="wo-eyebrow">RESTRICTED BUSINESSOS TEAM</span><h2>Website project queue.</h2><p>Only configured platform operators can access this view.</p></div><button class="wo-quiet" id="refreshAdmin" type="button">↻ Refresh</button></div><div id="adminList" class="wo-admin-list"></div></section>
+  <section class="wo-security"><span class="wo-security-icon">⌑</span><div><b>Security, privacy & payment safety</b><p>Project records are loaded through your authenticated organisation membership. A payable amount appears only after a quotation is confirmed. Payment status changes only after server-side provider verification. Never share passwords, card details, UPI PINs or one-time codes in a project brief.</p></div></section>
 </main>
-<footer class="wo-footer"><a href="index.html">BusinessOS</a><span>Clear scope · Verified updates · Account-protected access</span><a href="experience-center.html">Explore demos ↗</a></footer>
+<footer class="wo-footer"><a class="wo-brand" href="index.html"><span class="wo-mark">b.</span><span>BusinessOS<small>WEBSITE PROJECT STUDIO</small></span></a><span>Clear scope · Account-protected records · Verified payment updates</span><div><a href="terms.html">Terms</a><a href="experience-center.html">Experience Center</a><a href="index.html">Home ↗</a></div></footer>
 <div class="wo-toast" id="woToast" role="status" aria-live="polite"></div>
 </body></html>
