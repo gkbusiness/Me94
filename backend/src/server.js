@@ -12,6 +12,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { registerBusinessRoutes } from "./business-routes.js";
 import { registerWebsiteOrderRoutes, registerRazorpayWebhook } from "./website-orders.js";
+import { registerPortalRoutes } from "./portal-routes.js";
 
 const { Pool } = pg;
 const app = express();
@@ -90,6 +91,7 @@ function requireAuth(req, res, next) {
 }
 
 async function requireMembership(req, res, next) {
+  if (req.session.portal !== "owner") return res.status(403).json({ error: "owner_portal_required" });
   try {
     const result = await pool.query(
       "SELECT role FROM organization_memberships WHERE organization_id = $1 AND user_id = $2",
@@ -102,6 +104,7 @@ async function requireMembership(req, res, next) {
   } catch (error) { next(error); }
 }
 
+registerPortalRoutes(app, { pool, requireAuth, requireMembership, limitAuth });
 registerBusinessRoutes(app, { pool, requireAuth, requireMembership });
 registerWebsiteOrderRoutes(app, { pool, requireAuth, requireMembership });
 // Serve the product UI and API from one origin in production.
@@ -112,6 +115,9 @@ app.use("/assets", express.static(path.join(REPOSITORY_ROOT, "assets"), {
 }));
 app.get("/", (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, "index.html")));
 app.get("/app.html", (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, "app.html")));
+for (const page of ["sign-in.html","owner-sign-in.html","admin-sign-in.html","customer-sign-in.html","admin-control-center.html","customer-workspace.html","customer-activate.html"]) {
+  app.get("/" + page, (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, page)));
+}
 app.get("/manifest.webmanifest", (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, "manifest.webmanifest")));
 app.get("/service-worker.js", (_req, res) => {
   res.setHeader("Service-Worker-Allowed", "/");
@@ -160,6 +166,8 @@ app.post("/api/v1/auth/register", limitAuth, async (req, res, next) => {
     req.session.regenerate((sessionError) => {
       if (sessionError) return next(sessionError);
       req.session.userId = user.rows[0].id;
+      req.session.portal = "owner";
+      req.session.organizationId = organization.rows[0].id;
       req.session.save((saveError) => {
         if (saveError) return next(saveError);
         res.status(201).json({
@@ -188,58 +196,21 @@ app.post("/api/v1/auth/login", limitAuth, async (req, res, next) => {
     const user = result.rows[0];
     const valid = user && user.is_active && await argon2.verify(user.password_hash, parsed.data.password);
     if (!valid) return res.status(401).json({ error: "invalid_credentials" });
+    const membership = await pool.query("SELECT organization_id FROM organization_memberships WHERE user_id=$1 AND role='owner' ORDER BY created_at LIMIT 1", [user.id]);
+    if (!membership.rowCount) return res.status(403).json({ error: "owner_portal_required" });
     req.session.regenerate((error) => {
       if (error) return next(error);
       req.session.userId = user.id;
+      req.session.portal = "owner";
+      req.session.organizationId = membership.rows[0].organization_id;
       req.session.save((saveError) => {
         if (saveError) return next(saveError);
-        res.json({ user: { id: user.id, name: user.full_name, email: user.email_normalized } });
+        res.json({ user: { id: user.id, name: user.full_name, email: user.email_normalized }, portal: "owner", organizationId: membership.rows[0].organization_id });
       });
     });
   } catch (error) { next(error); }
 });
 
-
-app.post("/api/v1/auth/portal-login", limitAuth, async (req, res, next) => {
-  const parsed = loginSchema.extend({ portal: z.enum(["owner", "admin", "customer"]) }).safeParse(req.body);
-  if (!parsed.success) return res.status(400).json({ error: "invalid_input" });
-  const { email, password, portal } = parsed.data;
-  try {
-    const result = await pool.query(
-      "SELECT id, full_name, email_normalized, password_hash, is_active FROM users WHERE email_normalized = $1",
-      [email.toLowerCase()]
-    );
-    const user = result.rows[0];
-    const valid = user && user.is_active && await argon2.verify(user.password_hash, password);
-    if (!valid) return res.status(401).json({ error: "invalid_credentials" });
-
-    if (portal === "customer") {
-      return res.status(503).json({ error: "customer_portal_not_configured" });
-    }
-    if (portal === "owner") {
-      const membership = await pool.query(
-        "SELECT 1 FROM organization_memberships WHERE user_id=$1 AND role='owner' LIMIT 1",
-        [user.id]
-      );
-      if (!membership.rowCount) return res.status(403).json({ error: "owner_portal_required" });
-    }
-    if (portal === "admin") {
-      const allowlist = new Set((process.env.PLATFORM_OPERATOR_EMAILS || "").split(",").map(value => value.trim().toLowerCase()).filter(Boolean));
-      if (!allowlist.size) return res.status(503).json({ error: "platform_operator_access_not_configured" });
-      if (!allowlist.has(user.email_normalized)) return res.status(403).json({ error: "platform_operator_required" });
-    }
-
-    req.session.regenerate((error) => {
-      if (error) return next(error);
-      req.session.userId = user.id;
-      req.session.portal = portal;
-      req.session.save((saveError) => {
-        if (saveError) return next(saveError);
-        res.json({ user: { id: user.id, name: user.full_name, email: user.email_normalized }, portal });
-      });
-    });
-  } catch (error) { next(error); }
-});
 
 app.post("/api/v1/auth/logout", requireAuth, (req, res, next) => {
   req.session.destroy((error) => {
@@ -266,7 +237,8 @@ app.get("/api/v1/me", requireAuth, async (req, res, next) => {
     );
     res.json({
       user: { id: user.rows[0].id, name: user.rows[0].full_name, email: user.rows[0].email_normalized },
-      organizations: organizations.rows
+      organizations: organizations.rows,
+      portal: req.session.portal || null
     });
   } catch (error) { next(error); }
 });
