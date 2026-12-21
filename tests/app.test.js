@@ -2,34 +2,58 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 
-const html = fs.readFileSync("index.html", "utf8");
-const css = fs.readFileSync("assets/styles.css", "utf8");
-const js = fs.readFileSync("assets/app.js", "utf8");
+const read = path => fs.readFileSync(path, "utf8");
+const landing = read("index.html");
+const workspace = read("app.html");
+const landingCss = read("assets/landing.css");
+const workspaceCss = read("assets/styles.css");
+const landingJs = read("assets/landing.js");
+const workspaceJs = read("assets/app.js");
+const serviceWorker = read("service-worker.js");
 
-test("application has no sidebar navigation", () => {
-  assert.doesNotMatch(html, /sidebar|side-nav|sidenav/i);
-  assert.match(html, /primary-nav/);
+test("public homepage is the new product landing page", () => {
+  assert.match(landing, /Run your business, clearly/);
+  assert.match(landing, /assets\/landing\.css/);
+  assert.match(landing, /assets\/landing\.js/);
+  assert.match(landing, /id="platform"/);
+  assert.match(landing, /id="workflow"/);
+  assert.match(landing, /id="modules"/);
+  assert.match(landing, /id="principles"/);
 });
 
-test("application exposes English and Hindi locale resources", () => {
-  assert.match(js, /en:\s*\{/);
-  assert.match(js, /hi:\s*\{/);
-  assert.match(html, /languageButton/);
+test("workspace remains reachable and has no sidebar navigation", () => {
+  assert.match(landing, /href="app\.html"/);
+  assert.match(workspace, /primary-nav/);
+  assert.doesNotMatch(workspace, /sidebar|side-nav|sidenav/i);
 });
 
-test("customer and task flows are present", () => {
-  assert.match(html, /customerForm/);
-  assert.match(html, /taskForm/);
-  assert.match(js, /function addCustomer/);
-  assert.match(js, /function addTask/);
-  assert.match(js, /localStorage/);
+test("English and Hindi switching is wired on both pages", () => {
+  assert.match(landing, /data-en=/);
+  assert.match(landing, /data-hi=/);
+  assert.match(landingJs, /language==="en"\?"hi":"en"/);
+  assert.match(workspaceJs, /en:\s*\{/);
+  assert.match(workspaceJs, /hi:\s*\{/);
+  assert.match(workspace, /languageButton/);
 });
 
-test("prototype warns that browser storage is not a secure service", () => {
-  assert.match(html, /not a secure multi-user service/);
+test("customer and task demo flows remain available", () => {
+  assert.match(workspace, /customerForm/);
+  assert.match(workspace, /taskForm/);
+  assert.match(workspaceJs, /function addCustomer/);
+  assert.match(workspaceJs, /function addTask/);
+  assert.match(workspaceJs, /localStorage/);
+  assert.match(workspace, /not a secure multi-user service/);
 });
 
-test("styles support mobile layouts and reduced motion", () => {
-  assert.match(css, /@media\(max-width:760px\)/);
-  assert.match(css, /prefers-reduced-motion/);
+test("both pages include responsive and reduced-motion styles", () => {
+  assert.match(landingCss, /@media\(max-width:760px\)/);
+  assert.match(landingCss, /prefers-reduced-motion/);
+  assert.match(workspaceCss, /@media/);
+});
+
+test("PWA offline shell includes landing and workspace routes", () => {
+  for (const asset of ["./index.html", "./app.html", "./assets/landing.css", "./assets/landing.js", "./assets/styles.css", "./assets/app.js"]) {
+    assert.ok(serviceWorker.includes(asset), `Missing offline asset: ${asset}`);
+  }
+  assert.match(serviceWorker, /caches\.match\(request\)/);
 });

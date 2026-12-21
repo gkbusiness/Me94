@@ -1,11 +1,11 @@
 {
   "name": "businessos",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "BusinessOS responsive bilingual prototype",
+  "description": "BusinessOS premium landing page and bilingual workspace prototype",
   "scripts": {
     "test": "node --test",
-    "check": "node --check assets/app.js"
+    "check": "node --check assets/app.js && node --check assets/landing.js"
   },
   "engines": { "node": ">=20" }
 }

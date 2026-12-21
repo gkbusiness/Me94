@@ -4,19 +4,21 @@ Last reviewed: 2026-12-21. Status refers only to code in this repository.
 
 | Feature | Status | Evidence |
 |---|---|---|
-| GitHub repository and Phase 0 docs | VERIFIED | Repository and docs on phase-0-foundation |
-| Responsive app shell | IN-PROGRESS | index.html, assets/styles.css |
-| Light-first visual foundation | IN-PROGRESS | CSS design tokens and responsive components |
-| No-sidebar primary navigation | IN-PROGRESS | Horizontal navigation in index.html |
-| Hindi/English UI switching | IN-PROGRESS | Locale dictionary and language toggle in assets/app.js |
-| Customer directory demo CRUD | IN-PROGRESS | Add/search and browser-local persistence |
-| Task list demo CRUD | IN-PROGRESS | Add/complete and browser-local persistence |
-| Dashboard metrics | IN-PROGRESS | Derived from local demo records |
-| Module catalogue | IN-PROGRESS | Planned modules visibly labelled |
-| Automated checks | IN-PROGRESS | Node tests and GitHub Actions workflow added; execution pending |
-| Secure authentication / sessions | PLANNED | No backend yet |
-| Database / migrations | PLANNED | No server database yet |
-| Tenant isolation / RBAC | PLANNED | No server authorization yet |
-| Production deployment | NOT VERIFIED | No production hosting configured |
+| Premium product landing page | IMPLEMENTED | index.html, assets/landing.css, assets/landing.js |
+| Responsive landing page and mobile navigation | IMPLEMENTED | assets/landing.css, assets/landing.js |
+| English/Hindi landing page switching | IMPLEMENTED | data-en/data-hi content and language control |
+| Separate workspace demo route | IMPLEMENTED | app.html |
+| Workspace horizontal navigation; no sidebar | IMPLEMENTED | app.html, assets/styles.css |
+| Hindi/English workspace switching | IMPLEMENTED | Locale dictionaries in assets/app.js |
+| Customer directory demo create/search | DEMO | Browser-local flow in assets/app.js |
+| Task demo create/complete/reopen | DEMO | Browser-local flow in assets/app.js |
+| Dashboard metrics and module catalogue | DEMO | app.html, assets/app.js |
+| PWA manifest and app icon | IMPLEMENTED | manifest.webmanifest, assets/icon.svg |
+| Offline shell for landing and workspace | IMPLEMENTED | service-worker.js |
+| Automated syntax and behavior checks | IMPLEMENTED | package.json, tests/app.test.js, .github/workflows/ci.yml |
+| Production authentication / sessions | NOT IMPLEMENTED | Requires deployed backend and identity provider |
+| Database / migrations | NOT IMPLEMENTED | No production database is connected |
+| Tenant isolation / server-side RBAC | NOT IMPLEMENTED | No production API authorization |
+| Billing, backups and operational monitoring | NOT IMPLEMENTED | Not connected or deployed |
 
-**Important:** customer/task records use browser localStorage for prototype demonstration only. This is not secure storage, not shared between users/devices and not suitable for real business data. A feature is VERIFIED only after implementation and relevant test evidence.
+**Important:** customer/task records use browser localStorage for demonstration only. This is not secure storage, not shared between users/devices and not suitable for real business data. A feature is marked implemented only for the exact scope described in its row.
