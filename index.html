@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="BusinessOS — one clear workspace for your business.">
+  <title>BusinessOS — Business workspace</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="BusinessOS home">
+      <span class="brand-mark">B</span><span>BusinessOS</span>
+    </a>
+    <div class="topbar-actions">
+      <span class="demo-pill" data-i18n="demoMode">DEMO MODE</span>
+      <button class="icon-button" id="languageButton" type="button" aria-label="Switch language">हिंदी</button>
+      <button class="avatar" type="button" aria-label="Demo profile">G</button>
+    </div>
+  </header>
+  <nav class="primary-nav" aria-label="Main navigation">
+    <button class="nav-link active" data-view="overview" data-i18n="overview">Overview</button>
+    <button class="nav-link" data-view="customers" data-i18n="customers">Customers</button>
+    <button class="nav-link" data-view="tasks" data-i18n="tasks">Tasks</button>
+    <button class="nav-link" data-view="modules" data-i18n="modules">Modules</button>
+  </nav>
+  <main id="main" class="page-shell">
+    <div class="notice" role="note"><strong data-i18n="prototypeNotice">Local prototype:</strong> <span data-i18n="prototypeText">Sample records are stored only in this browser. This is not a secure multi-user service.</span></div>
+    <section class="view active" id="view-overview" aria-labelledby="pageTitle">
+      <div class="page-heading">
+        <div><p class="eyebrow" data-i18n="workspace">WORKSPACE</p><h1 id="pageTitle" data-i18n="goodMorning">Good morning</h1><p class="muted" data-i18n="overviewSubtitle">A clear view of what's happening in your business.</p></div>
+        <span class="date-chip" id="todayLabel"></span>
+      </div>
+      <div class="metric-grid">
+        <article class="metric-card"><span class="metric-label" data-i18n="totalCustomers">Total customers</span><strong id="customerMetric">0</strong><span class="metric-foot" data-i18n="demoMetric">Demo workspace data</span></article>
+        <article class="metric-card"><span class="metric-label" data-i18n="openTasks">Open tasks</span><strong id="taskMetric">0</strong><span class="metric-foot" data-i18n="stayOnTrack">Keep work moving</span></article>
+        <article class="metric-card"><span class="metric-label" data-i18n="completedTasks">Completed tasks</span><strong id="doneMetric">0</strong><span class="metric-foot" data-i18n="smallSteps">Progress, one step at a time</span></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow" data-i18n="workQueue">WORK QUEUE</p><h2 data-i18n="recentTasks">Recent tasks</h2></div><button class="text-button" data-go="tasks" data-i18n="viewAll">View all</button></div><div id="overviewTasks" class="task-list"></div></article>
+        <article class="panel welcome-panel"><div class="welcome-icon">✦</div><p class="eyebrow" data-i18n="yourBusiness">YOUR BUSINESS, IN FOCUS</p><h2 data-i18n="oneWorkspace">One workspace.<br>More clarity.</h2><p class="muted" data-i18n="workspaceDescription">Bring customer relationships and everyday work into one simple view.</p><button class="primary-button" data-go="customers" data-i18n="manageCustomers">Manage customers</button></article>
+      </div>
+    </section>
+    <section class="view" id="view-customers" aria-labelledby="customersTitle">
+      <div class="page-heading"><div><p class="eyebrow" data-i18n="relationships">RELATIONSHIPS</p><h1 id="customersTitle" data-i18n="customers">Customers</h1><p class="muted" data-i18n="customersSubtitle">Keep important customer details close at hand.</p></div><button class="primary-button" id="addCustomerButton" data-i18n="addCustomer">＋ Add customer</button></div>
+      <article class="panel"><div class="table-toolbar"><input id="customerSearch" type="search" data-i18n-placeholder="searchCustomers" placeholder="Search customers…" aria-label="Search customers"><span class="muted" id="customerCount"></span></div><div class="table-wrap"><table><thead><tr><th data-i18n="name">Name</th><th data-i18n="company">Company</th><th data-i18n="email">Email</th><th data-i18n="status">Status</th></tr></thead><tbody id="customerRows"></tbody></table></div><p class="empty-state hidden" id="customerEmpty" data-i18n="noCustomers">No customers yet. Add your first customer.</p></article>
+    </section>
+    <section class="view" id="view-tasks" aria-labelledby="tasksTitle">
+      <div class="page-heading"><div><p class="eyebrow" data-i18n="execution">EXECUTION</p><h1 id="tasksTitle" data-i18n="tasks">Tasks</h1><p class="muted" data-i18n="tasksSubtitle">A simple list to keep the next action visible.</p></div><button class="primary-button" id="addTaskButton" data-i18n="addTask">＋ Add task</button></div>
+      <article class="panel"><div class="table-toolbar"><h2 data-i18n="yourTasks">Your tasks</h2><span class="muted" id="taskCount"></span></div><div id="taskRows" class="task-list"></div><p class="empty-state hidden" id="taskEmpty" data-i18n="noTasks">No tasks yet. Add a task to get started.</p></article>
+    </section>
+    <section class="view" id="view-modules" aria-labelledby="modulesTitle">
+      <div class="page-heading"><div><p class="eyebrow" data-i18n="platform">PLATFORM</p><h1 id="modulesTitle" data-i18n="modules">Modules</h1><p class="muted" data-i18n="modulesSubtitle">The planned BusinessOS product areas.</p></div></div>
+      <div class="module-grid" id="moduleGrid"></div>
+    </section>
+  </main>
+  <footer class="footer"><span>BusinessOS</span><span data-i18n="footerNote">Built for clarity. Prototype build.</span></footer>
+  <dialog id="customerDialog" class="modal"><form id="customerForm" method="dialog"><div class="modal-heading"><h2 data-i18n="newCustomer">New customer</h2><button class="icon-button" type="button" data-close="customerDialog" aria-label="Close">×</button></div><label><span data-i18n="name">Name</span><input name="name" required maxlength="80" autocomplete="name"></label><label><span data-i18n="company">Company</span><input name="company" maxlength="100" autocomplete="organization"></label><label><span data-i18n="email">Email</span><input name="email" type="email" maxlength="120" autocomplete="email"></label><div class="modal-actions"><button class="secondary-button" type="button" data-close="customerDialog" data-i18n="cancel">Cancel</button><button class="primary-button" type="submit" data-i18n="saveCustomer">Save customer</button></div></form></dialog>
+  <dialog id="taskDialog" class="modal"><form id="taskForm" method="dialog"><div class="modal-heading"><h2 data-i18n="newTask">New task</h2><button class="icon-button" type="button" data-close="taskDialog" aria-label="Close">×</button></div><label><span data-i18n="taskTitle">Task title</span><input name="title" required maxlength="120"></label><label><span data-i18n="dueDate">Due date</span><input name="due" type="date"></label><div class="modal-actions"><button class="secondary-button" type="button" data-close="taskDialog" data-i18n="cancel">Cancel</button><button class="primary-button" type="submit" data-i18n="saveTask">Save task</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
