@@ -100,3 +100,7 @@ BusinessOS can run as one Railway web service plus a Railway PostgreSQL service.
 Migrations run automatically before the server starts. Keep database credentials and `SESSION_SECRET` in Railway Variables only; never commit them. Configure backups and a paid persistent database before storing business-critical data. The GitHub Pages demo remains available separately.
 
 This deployment configuration does not provision a Railway account, create paid resources, or deploy without an authenticated Railway connection and your approval of provider-side resources.
+
+## Complete 561-page directory
+
+The landing page links to `pages/`, a searchable directory of all 561 registered page entries across 25 divisions. The authoritative inventory is preserved in `PAGE-REGISTRY.md`; the page-by-page status is recorded in `PAGE-IMPLEMENTATION-TRACKER.md`. All 557 unique proposed route slugs have static `index.html` entry points using a shared responsive UI aligned with the existing green brand. Duplicate route IDs remain selectable with `?pageId=`. These are route UI shells, not claims that all business workflows, APIs, database integrations or security controls are Released.
