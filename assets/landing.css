@@ -539,26 +539,12 @@ body{overflow-x:hidden}
 }
 
 
-/* Progressive overlap: the next suite card starts moving while the previous card is still pinned */
-.modules-section .capability-groups{
-  gap:0;
-}
+/* Restored layered sticky stack: cards scroll naturally while their top edges remain visible */
 .modules-section .capability-group{
-  top:calc(96px + var(--suite-stack-index,0) * 28px);
-}
-.modules-section .capability-group + .capability-group{
-  margin-top:-172px;
+  top:calc(96px + var(--suite-stack-index,0) * 24px);
 }
 @media(max-width:760px){
   .modules-section .capability-group{
-    top:calc(78px + var(--suite-stack-index,0) * 22px);
-  }
-  .modules-section .capability-group + .capability-group{
-    margin-top:-132px;
-  }
-}
-@media(prefers-reduced-motion:reduce){
-  .modules-section .capability-group + .capability-group{
-    margin-top:0;
+    top:calc(78px + var(--suite-stack-index,0) * 18px);
   }
 }
