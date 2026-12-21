@@ -66,3 +66,16 @@ test("projects workspace uses the existing project API and CRUD UI", () => {
   assert.match(workspaceJs, /updateProjectStatus/);
   assert.match(workspaceJs, /state\.projects/);
 });
+
+
+test("core operations modules are integrated into the main workspace", () => {
+  for (const view of ["finance","inventory","people","support","marketing","analytics"]) assert.match(workspace, new RegExp(`id="view-${view}"`));
+  for (const resource of ["products","invoices","expenses","employees","tickets","campaigns"]) assert.match(workspaceJs, new RegExp(`path:"${resource}"`));
+  assert.match(workspaceJs, /reports\/summary/);
+  assert.match(workspaceJs, /function saveResource/);
+});
+
+test("public navigation opens the workspace rather than a page directory", () => {
+  assert.match(landing, /href="app\.html">Workspace/);
+  assert.doesNotMatch(landing, /All 561 pages/);
+});
