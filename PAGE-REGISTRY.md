@@ -345,9 +345,9 @@ Planned · Designed · In Development · Code Present · Setup Blocked · Tested
 
 | ID | Page | Proposed route | Status |
 |---:|---|---|---|
-| 283 | Experience Center Home | `/experience-center-home` | Planned |
-| 284 | Demo Catalog | `/demo-catalog` | Planned |
-| 285 | Demo Detail | `/demo-detail` | Planned |
+| 283 | Experience Center Home | `/experience-center-home` | Code Present — consolidated in experience-center.html |
+| 284 | Demo Catalog | `/demo-catalog` | Code Present — consolidated in experience-center.html |
+| 285 | Demo Detail | `/demo-detail` | Code Present — in-page detail within experience-center.html |
 | 286 | Industry Templates | `/industry-templates` | Planned |
 | 287 | Business Type Selector | `/business-type-selector` | Planned |
 | 288 | Use Case Explorer | `/use-case-explorer` | Planned |
