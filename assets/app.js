@@ -160,5 +160,12 @@
   $("#customerForm").addEventListener("submit",event=>{event.preventDefault();addCustomer(event.currentTarget);});
   $("#taskForm").addEventListener("submit",event=>{event.preventDefault();addTask(event.currentTarget);});
   $("#customerSearch").addEventListener("input",renderCustomers);
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./service-worker.js").catch(() => {
+        // The app remains usable online if offline support cannot be registered.
+      });
+    });
+  }
   applyLanguage();
 })();
