@@ -35,7 +35,7 @@ CREATE TABLE IF NOT EXISTS invoices (
  created_by uuid REFERENCES users(id) ON DELETE SET NULL,
  created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now(),
  UNIQUE(organization_id,invoice_number),
- FOREIGN KEY(customer_id,organization_id) REFERENCES customers(id,organization_id) ON DELETE SET NULL
+ FOREIGN KEY(customer_id,organization_id) REFERENCES customers(id,organization_id) ON DELETE SET NULL (customer_id)
 );
 CREATE TABLE IF NOT EXISTS invoice_payments (
  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -69,6 +69,7 @@ CREATE TABLE IF NOT EXISTS employees (
  job_title varchar(120) NOT NULL DEFAULT '',
  department varchar(100) NOT NULL DEFAULT '',
  employment_status varchar(20) NOT NULL DEFAULT 'active' CHECK(employment_status IN ('active','on_leave','inactive')),
+ created_by uuid REFERENCES users(id) ON DELETE SET NULL,
  start_date date,
  created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now(),
  UNIQUE(organization_id,email), UNIQUE(id,organization_id)
