@@ -11,14 +11,26 @@ Last reviewed: 2026-12-21. Status refers only to code in this repository.
 | Workspace horizontal navigation; no sidebar | IMPLEMENTED | app.html, assets/styles.css |
 | Hindi/English workspace switching | IMPLEMENTED | Locale dictionaries in assets/app.js |
 | Customer directory demo create/search | DEMO | Browser-local flow in assets/app.js |\n| Tenant-scoped CRM customer CRUD API | IMPLEMENTED (API only) | backend/src/business-routes.js, migration 002 |\n| Tenant-scoped projects create/read/update API | IMPLEMENTED (API only) | backend/src/business-routes.js, migration 002 |\n| Tenant-scoped tasks CRUD API | IMPLEMENTED (API only) | backend/src/business-routes.js, migration 002 |\n| CRM leads schema | SCHEMA ONLY | backend/migrations/002_business_data.sql |
+| Finance invoices and expenses APIs | CREATE/LIST/UPDATE API | backend/src/business-routes.js, migration 003 |
+| Invoice payment recording and balance validation | IMPLEMENTED (API only) | invoice payment endpoint |
+| Inventory products and stock adjustment | IMPLEMENTED (API only) | product endpoints and transactional stock movements |
+| HR employee directory API | CREATE/LIST/UPDATE API | employees endpoint, migration 003 |
+| Support ticket API | CREATE/LIST/UPDATE API | tickets endpoint, migration 003 |
+| Marketing campaign API | CREATE/LIST/UPDATE API | campaigns endpoint, migration 003 |
+| Analytics summary endpoint | IMPLEMENTED (API only) | reports/summary endpoint |
+| Database-backed frontend integration | NOT IMPLEMENTED | Public workspace remains browser-local demo |
+| Website Studio, AI workflows, billing/subscriptions | NOT IMPLEMENTED | No production integrations or execution engine |
 | Task demo create/complete/reopen | DEMO | Browser-local flow in assets/app.js |
 | Dashboard metrics and module catalogue | DEMO | app.html, assets/app.js |
 | PWA manifest and app icon | IMPLEMENTED | manifest.webmanifest, assets/icon.svg |
 | Offline shell for landing and workspace | IMPLEMENTED | service-worker.js |
 | Automated syntax and behavior checks | IMPLEMENTED | package.json, tests/app.test.js, .github/workflows/ci.yml |
+| Development authentication / sessions | IMPLEMENTED (API only) | backend/src/server.js; not hosted |
 | Production authentication / sessions | NOT IMPLEMENTED | Requires deployed backend and identity provider |
-| Database / migrations | NOT IMPLEMENTED | No production database is connected |
-| Tenant isolation / server-side RBAC | NOT IMPLEMENTED | No production API authorization |
+| Development database schema / migrations | IMPLEMENTED (API only) | backend/migrations/001–003; requires local PostgreSQL |
+| Production database connection | NOT IMPLEMENTED | No production database is connected |
+| Organization membership guards | IMPLEMENTED (API only) | API checks membership for organization-scoped routes |
+| Complete production RBAC / RLS | NOT IMPLEMENTED | Role matrix and database row-level security remain incomplete |
 | Billing, backups and operational monitoring | NOT IMPLEMENTED | Not connected or deployed |
 
-**Important:** customer/task records use browser localStorage for demonstration only. This is not secure storage, not shared between users/devices and not suitable for real business data. A feature is marked implemented only for the exact scope described in its row.
+**Important:** frontend customer/task records use browser localStorage for demonstration only. This is not secure storage, not shared between users/devices and not suitable for real business data. A feature is marked implemented only for the exact scope described in its row.
