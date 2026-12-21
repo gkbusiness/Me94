@@ -132,6 +132,7 @@ test("role portals have separate destinations and server-backed role boundaries"
   assert.match(portalRoutes, /customer-activate/);
   assert.match(server, /req\.session\.portal !== "owner"/);
   assert.match(portalRoutes, /PLATFORM_OPERATOR_EMAILS/);
+  assert.match(portalRoutes, /platformAdminGuard\(pool\)/);
 });
 
 test("customer invitation tokens are hashed, single-use and expiring", () => {
