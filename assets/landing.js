@@ -95,13 +95,16 @@ demoTabs.forEach(tab=>tab.addEventListener("click",()=>{demoTabs.forEach(item=>{
 })();
 
 
-/* Scroll-linked layered stack for the five landing-page pillars */
+/* Reliable scroll-linked sticky stack for the five landing-page pillars */
 (()=>{
  "use strict";
  const cards=[...document.querySelectorAll(".modules-section .pillar-grid .pillar-card")];
  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  if(!cards.length)return;
- cards.forEach((card,index)=>card.style.setProperty("--pillar-index",String(index)));
+ cards.forEach((card,index)=>{
+  card.style.top=((window.matchMedia("(max-width:760px)").matches?72:94)+index*(window.matchMedia("(max-width:760px)").matches?14:19))+"px";
+  card.style.zIndex=String(10+index);
+ });
  if(reduce)return;
  let frame=0;
  const update=()=>{
@@ -109,12 +112,14 @@ demoTabs.forEach(tab=>tab.addEventListener("click",()=>{demoTabs.forEach(item=>{
   const mobile=window.matchMedia("(max-width:760px)").matches;
   const vh=window.innerHeight||800;
   cards.forEach((card,index)=>{
-   const rect=card.getBoundingClientRect();
    const top=(mobile?72:94)+index*(mobile?14:19);
-   const start=Math.max(vh*.9,top+190);
+   card.style.top=top+"px";
+   card.style.zIndex=String(10+index);
+   const rect=card.getBoundingClientRect();
+   const start=Math.max(vh*.92,top+220);
    const progress=Math.max(0,Math.min(1,(start-rect.top)/(start-top)));
-   const scale=1-progress*(mobile?.006:.009);
-   const lift=(1-progress)*(mobile?7:11);
+   const scale=1-progress*(mobile?.018:.026);
+   const lift=(1-progress)*(mobile?9:14);
    card.style.transform="translate3d(0,"+lift.toFixed(2)+"px,0) scale("+scale.toFixed(4)+")";
    card.style.setProperty("--pillar-progress",progress.toFixed(3));
   });
