@@ -57,3 +57,12 @@ test("PWA offline shell includes landing and workspace routes", () => {
   }
   assert.match(serviceWorker, /caches\.match\(request\)/);
 });
+
+
+test("projects workspace uses the existing project API and CRUD UI", () => {
+  assert.match(workspace, /id="view-projects"/);
+  assert.match(workspace, /id="projectForm"/);
+  assert.match(workspaceJs, /api\(root\+"\/projects"\)/);
+  assert.match(workspaceJs, /updateProjectStatus/);
+  assert.match(workspaceJs, /state\.projects/);
+});
