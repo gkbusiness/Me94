@@ -5,7 +5,7 @@ A premium, bilingual (Hindi + English) business platform with a responsive produ
 ## Live frontend
 
 - Product landing page: https://gkbusiness.github.io/Me94/
-- Experience Center: https://gkbusiness.github.io/Me94/experience-center.html
+- Experience Center: https://gkbusiness.github.io/Me94/experience-center.html\n- Interactive Experience Lab: https://gkbusiness.github.io/Me94/experience-lab.html
 - Customer website requests and order tracking: https://gkbusiness.github.io/Me94/website-orders.html
 - Workspace demo: https://gkbusiness.github.io/Me94/app.html
 
@@ -146,3 +146,7 @@ A server-side Razorpay adapter is included. It creates provider orders only from
 
 ### Experience Center enterprise redesign
 The Experience Center now has a BusinessOS-branded enterprise showroom layer with responsive navigation, refined demo cards and preview workspace, progressive motion, scroll progress and reduced-motion controls. Existing category, editor, lab, planner and support functionality is preserved. The UI is an original enterprise-inspired design, not a pixel-identical Salesforce copy. Manual visual QA is still required on real devices.
+
+
+### Dedicated Experience Lab
+The 26 concept tools now have a separate responsive workspace with searchable and category-filtered tool discovery. Each tool includes an individual guide for purpose, inputs, expected output and limitations, while retaining the existing local interactive preview. Open https://gkbusiness.github.io/Me94/experience-lab.html.
