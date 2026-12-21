@@ -20,9 +20,9 @@ test("public homepage is the new product landing page", () => {
   assert.match(landing, /id="capabilities"/);
   assert.match(landing, /id="trust"/);
   assert.match(landing, /class="mega-footer"/);
-  assert.match(landing, /id="customer-suite"/);
-  assert.match(landing, /id="digital-suite"/);
-  assert.equal((landing.match(/class="capability-icon-link"/g) || []).length, 10);
+  assert.equal((landing.match(/class="pillar-card"/g) || []).length, 5);
+  for (const route of ["customer-growth.html","work-and-people.html","finance-and-commerce.html","website-and-digital.html","intelligence-and-automation.html"]) assert.ok(landing.includes(`platform/${route}`));
+  assert.doesNotMatch(landing, /class="capability-group"/);
   assert.ok(landing.includes("25,000+"));
 });
 
@@ -38,8 +38,17 @@ test("each BusinessOS feature suite has its own detailed page", () => {
     "marketing-and-growth.html",
     "support-and-customer-service.html",
     "ai-automation-and-intelligence.html",
-    "administration-and-governance.html"
+    "administration-and-governance.html",
+    "customer-growth.html",
+    "work-and-people.html",
+    "finance-and-commerce.html",
+    "website-and-digital.html",
+    "intelligence-and-automation.html"
   ]) assert.ok(fs.existsSync("platform/" + file), "Missing suite page: " + file);
+  for (const file of ["customer-growth.html","work-and-people.html","finance-and-commerce.html","website-and-digital.html","intelligence-and-automation.html"]) {
+    const page = read("platform/" + file);
+    assert.equal((page.match(/class="suite-feature"/g) || []).length, 24, `${file} should contain 24 detailed features`);
+  }
 });
 
 test("workspace remains reachable and has no sidebar navigation", () => {
