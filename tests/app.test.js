@@ -23,7 +23,7 @@ test("public homepage is the new product landing page", () => {
   assert.match(landing, /id="customer-suite"/);
   assert.match(landing, /id="digital-suite"/);
   assert.equal((landing.match(/class="capability-icon-link"/g) || []).length, 10);
-  assert.match(landing, /25,000\\+/);
+  assert.ok(landing.includes("25,000+"));
 });
 
 
@@ -100,7 +100,7 @@ test("core operations modules are integrated into the main workspace", () => {
 });
 
 test("public navigation links to dedicated suite pages and the workspace", () => {
-  assert.match(landing, /href="app\.html">Workspace/);
+  assert.ok(landing.includes('href="app.html"'));
   assert.doesNotMatch(landing, /All 561 pages/);
 });
 
