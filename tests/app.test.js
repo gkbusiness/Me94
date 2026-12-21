@@ -213,3 +213,19 @@ test("Website Project Studio provides a guided, secure project request journey",
   assert.match(page, /orders-2/);
   assert.match(page, /not a paid order or binding contract/);
 });
+
+test("Website Project Studio supports detailed direct WhatsApp and email enquiries", () => {
+  const page = read("website-orders.html");
+  const script = read("assets/website-orders.js");
+  const styles = read("assets/website-orders.css");
+  assert.ok(page.includes("https://wa.me/916263138524"));
+  assert.ok(page.includes("gkbusiness94@gmail.com"));
+  for (const field of ["customerName","customerEmail","customerPhone","budgetRange"]) assert.ok(page.includes('name="'+field+'"'));
+  assert.ok(page.includes('id="sendWhatsApp"') && page.includes('id="sendEmail"'));
+  assert.match(script, /function buildDirectMessage/);
+  assert.match(script, /encodeURIComponent\(message\)/);
+  assert.match(script, /mailto:gkbusiness94@gmail\.com/);
+  assert.match(styles, /wo-contact-strip/);
+  assert.match(styles, /wo-direct-send/);
+  assert.ok(page.includes("orders-3"));
+});
