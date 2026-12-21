@@ -29,6 +29,7 @@ CREATE TABLE IF NOT EXISTS projects (
 );
 CREATE INDEX IF NOT EXISTS projects_org_created_idx ON projects(organization_id, created_at DESC);
 
+
 CREATE TABLE IF NOT EXISTS tasks (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   organization_id uuid NOT NULL REFERENCES organizations(id) ON DELETE CASCADE,
@@ -43,9 +44,9 @@ CREATE TABLE IF NOT EXISTS tasks (
   created_by uuid REFERENCES users(id) ON DELETE SET NULL,
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now(),
-  CONSTRAINT tasks_project_org_fk FOREIGN KEY (project_id, organization_id) REFERENCES projects(id, organization_id) ON DELETE SET NULL,
-  CONSTRAINT tasks_customer_org_fk FOREIGN KEY (customer_id, organization_id) REFERENCES customers(id, organization_id) ON DELETE SET NULL,
-  CONSTRAINT tasks_assignee_org_fk FOREIGN KEY (organization_id, assigned_to) REFERENCES organization_memberships(organization_id, user_id) ON DELETE SET NULL
+  CONSTRAINT tasks_project_org_fk FOREIGN KEY (project_id, organization_id) REFERENCES projects(id, organization_id) ON DELETE SET NULL (project_id),
+  CONSTRAINT tasks_customer_org_fk FOREIGN KEY (customer_id, organization_id) REFERENCES customers(id, organization_id) ON DELETE SET NULL (customer_id),
+  CONSTRAINT tasks_assignee_org_fk FOREIGN KEY (organization_id, assigned_to) REFERENCES organization_memberships(organization_id, user_id) ON DELETE SET NULL (assigned_to)
 );
 CREATE UNIQUE INDEX IF NOT EXISTS projects_id_org_unique ON projects(id, organization_id);
 CREATE UNIQUE INDEX IF NOT EXISTS customers_id_org_unique ON customers(id, organization_id);
