@@ -13,7 +13,8 @@ GitHub Pages serves static files only. It does not host the API or database.
 
 - Premium responsive product landing page with top navigation and no sidebar.
 - English/Hindi language switch and mobile navigation.
-- Separate interactive workspace demo with overview, customer directory, tasks and module catalogue.
+- Separate interactive workspace with overview, customer directory, projects, tasks and module catalogue.
+- Project creation and status updates, using the existing organization-scoped Projects API when an authenticated API is configured; browser-local demo mode remains clearly separate.
 - Browser-local customer and task sample records when no hosted API is configured.
 - Workspace account dialog with API URL configuration, registration, login, logout and organization selection; it calls the existing session API when a backend is deployed.
 - Installable PWA manifest, app icon and versioned offline app shell.
@@ -62,7 +63,7 @@ Registration accepts `name`, `email`, `password` (minimum 12 characters) and `or
 
 ## Production limitations
 
-**This is not a production SaaS release.** The API is not deployed. The workspace now includes an account connection UI, but it only becomes usable after a separately hosted API is configured. Customer/task screens still use browser-local demo data and are not yet wired to the remote CRUD endpoints. Operations APIs are development-only and require database migrations. The workspace continues to store demo records in browser-local storage. The CRM, project, task, finance, inventory, HR, support, marketing and summary endpoints are development API routes only; they are not yet connected to the public frontend or hosted backend.
+**This is not a production SaaS release.** The API is not deployed. The workspace now includes an account connection UI, but it only becomes usable after a separately hosted API is configured. Customer, task and project screens support browser-local demo mode; authenticated customer/task/project records can be loaded and changed through the corresponding API routes when a hosted API is configured. Operations APIs are development-only and require database migrations. The workspace continues to store demo records in browser-local storage. The CRM, project, task, finance, inventory, HR, support, marketing and summary endpoints are development API routes only; they are not yet connected to the public frontend or hosted backend.
 
 Before production business data is allowed, the platform still needs email verification, password reset, MFA, invitations, complete default-deny RBAC, PostgreSQL row-level security, comprehensive cross-tenant tests, shared rate limiting, backup/restore drills, TLS, managed secrets, monitoring, deployment hardening and an independent security review. The current authentication rate limiter is in-memory and suitable only for a single-process development instance. Production cross-site cookie deployment also requires deliberate `SameSite=None; Secure` and trusted-origin configuration.
 
