@@ -170,6 +170,7 @@ export function registerWebsiteOrderRoutes(app,{pool,requireAuth,requireMembersh
       const current=await client.query("SELECT * FROM website_orders WHERE id=$1 FOR UPDATE",[req.params.id]);
       if(!current.rowCount){await client.query("ROLLBACK");return res.status(404).json({error:"order_not_found"});}
       const old=current.rows[0],v=parsed.data;
+      if(v.quoteAmount!==undefined&&["pending","paid"].includes(old.payment_status)&&Number(v.quoteAmount)!==Number(old.quote_amount)){await client.query("ROLLBACK");return res.status(409).json({error:"quotation_locked_during_or_after_payment"});}
       const nextStatus=v.status||(v.quoteAmount!==undefined?"quote_sent":old.status);
       const quote=v.quoteAmount===undefined?old.quote_amount:v.quoteAmount;
       await client.query("UPDATE website_orders SET status=$2,quote_amount=$3,updated_at=now() WHERE id=$1",[old.id,nextStatus,quote]);
@@ -182,7 +183,7 @@ export function registerWebsiteOrderRoutes(app,{pool,requireAuth,requireMembersh
   });
   app.post("/api/v1/organizations/:organizationId/website-orders/:id/checkout",...memberGuard,async(req,res,next)=>{
     if(!uuid.safeParse(req.params.id).success)return res.status(400).json({error:"invalid_id"});
-    if(!process.env.RAZORPAY_KEY_ID||!process.env.RAZORPAY_KEY_SECRET)return res.status(503).json({error:"online_payment_not_configured"});
+    if(!process.env.RAZORPAY_KEY_ID||!process.env.RAZORPAY_KEY_SECRET||!process.env.RAZORPAY_WEBHOOK_SECRET)return res.status(503).json({error:"online_payment_not_configured"});
     try{
       const owner=req.organizationRole==="owner"||req.organizationRole==="admin";
       const found=await pool.query("SELECT * FROM website_orders WHERE id=$1 AND organization_id=$2 AND ($3::boolean=true OR created_by=$4)",[req.params.id,req.organizationId,owner,req.session.userId]);
@@ -198,6 +199,7 @@ export function registerWebsiteOrderRoutes(app,{pool,requireAuth,requireMembersh
       if(!response.ok||!provider.id)return res.status(502).json({error:"payment_provider_unavailable"});
       await pool.query("INSERT INTO website_order_payment_attempts(order_id,razorpay_order_id,amount_paise,currency) VALUES($1,$2,$3,$4)",[order.id,provider.id,amountPaise,order.currency]);
       await pool.query("UPDATE website_orders SET payment_status='pending',razorpay_order_id=$2,updated_at=now() WHERE id=$1",[order.id,provider.id]);
+      await addEvent(pool,{orderId:order.id,organizationId:req.organizationId,actorUserId:req.session.userId,eventType:"payment.initiated",note:"Secure payment session created for the confirmed quotation."});
       res.status(201).json({keyId:process.env.RAZORPAY_KEY_ID,razorpayOrderId:provider.id,amount:amountPaise,currency:order.currency,businessName:order.business_name,orderNumber:order.order_number});
     }catch(error){next(error);}
   });
@@ -205,7 +207,7 @@ export function registerWebsiteOrderRoutes(app,{pool,requireAuth,requireMembersh
     if(!uuid.safeParse(req.params.id).success)return res.status(400).json({error:"invalid_id"});
     const parsed=verifySchema.safeParse(req.body);
     if(!parsed.success)return res.status(400).json({error:"invalid_input"});
-    if(!process.env.RAZORPAY_KEY_ID||!process.env.RAZORPAY_KEY_SECRET)return res.status(503).json({error:"online_payment_not_configured"});
+    if(!process.env.RAZORPAY_KEY_ID||!process.env.RAZORPAY_KEY_SECRET||!process.env.RAZORPAY_WEBHOOK_SECRET)return res.status(503).json({error:"online_payment_not_configured"});
     try{
       const owner=req.organizationRole==="owner"||req.organizationRole==="admin";
       const found=await pool.query("SELECT w.*,p.amount_paise,p.currency AS payment_currency FROM website_orders w JOIN website_order_payment_attempts p ON p.order_id=w.id AND p.razorpay_order_id=$3 WHERE w.id=$1 AND w.organization_id=$2 AND ($4::boolean=true OR w.created_by=$5)",[req.params.id,req.organizationId,parsed.data.razorpayOrderId,owner,req.session.userId]);
