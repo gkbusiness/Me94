@@ -1,61 +1,46 @@
 # BusinessOS — Target Architecture
 
-**Status:** proposed; implementation not started.
-
-## Direction
-Start with a **modular monolith** and clear domain boundaries. Split services only when scale, ownership or deployment needs justify the operational cost.
+**Status:** modular monolith direction accepted; first API and PostgreSQL foundation implemented locally.
 
 ## Logical design
-```text
-Web / PWA: Public site | Owner/Admin | Staff | Customer
-                         │ HTTPS
-                         ▼
-              Versioned Application API
-  Identity | Organizations | Authorization | Tenant context
-  CRM | Projects | Orders/Invoices | Inventory | Content
-  Support | Learning | Analytics | AI gateway | Workflows
-                         │
-          PostgreSQL | Private object storage
-             Queue/worker | Provider adapters
-```
 
-## Stack candidates (decision pending proof-of-concept)
-| Layer | Candidate | Notes |
+Web / PWA → Node.js / Express API (/api/v1) → PostgreSQL. Identity, organizations, tenant membership and audit are the first API domains. CRM, projects, finance, inventory, content, AI, private object storage and workers remain future domains.
+
+## Current technology decisions
+
+| Layer | Decision | Status |
 |---|---|---|
-| Frontend | TypeScript + React or accessible web components | Evaluate maintainability and hosting |
-| API | FastAPI or Node.js/TypeScript | Select one backend |
-| Database | PostgreSQL | Production system of record |
-| Local prototype | SQLite | Development only |
-| Jobs | Redis-compatible or managed queue | Add when needed |
-| Files | S3-compatible private object storage | Tenant-scoped signed links |
-| CI | GitHub Actions | Lint, typecheck, tests, scans |
-| AI | Provider-neutral gateway; local Ollama where viable | Permission and approval checks |
+| Frontend | Existing static bilingual web/PWA | Prototype |
+| API | Node.js 20+ and Express 5 | Initial foundation implemented |
+| Database | PostgreSQL 16+ | Initial schema implemented |
+| Password hashing | Argon2id | Implemented |
+| Sessions | PostgreSQL-backed server sessions | Implemented |
+| Validation | Zod | Initial auth inputs |
+| API security | Helmet, CORS/origin checks, rate limiting | Initial controls |
+| Jobs/files | Add when required | Planned |
+| CI | GitHub Actions | Active |
 
-Final selection depends on cost, maintainability, hosting, performance and the owner's Windows/Android workflow.
+## Tenant isolation
 
-## Domain boundaries
-Identity (credentials/sessions/MFA); Organizations (tenants/memberships); Authorization (roles/scopes); CRM; Work management; Finance operations; Commerce/inventory; Content/publishing; Communications; AI/automation; Platform operations (audit/backups/observability). Each module owns its business rules and data access.
-
-## Multi-tenancy
-Tenant context must come from validated authenticated membership, never from an untrusted client tenant ID. Scope every query, write, export, file, cache key, notification and queued job. Add cross-tenant denial tests. Consider PostgreSQL row-level security as defense in depth. Audit and time-limit platform support access.
-
-## API
-Version public endpoints (e.g. `/api/v1`); validate inputs; stable errors; pagination and rate limits; idempotency keys for financial/external side effects; OpenAPI contract; no stack traces or secrets in responses.
+Tenant context comes from a verified authenticated membership, never from an untrusted client tenant ID alone. The initial members endpoint verifies membership before querying organization-scoped rows. This is a starting control, not a complete tenant-isolation guarantee. Every future query, write, export, file, cache key, notification and queued job must be scoped. Add PostgreSQL row-level security and cross-tenant denial tests before production.
 
 ## Frontend
-**No sidebar in any screen, route, demo, state or viewport.** Use top header, horizontal navigation, tabs, breadcrumbs and contextual panels. On mobile use a menu sheet or bottom navigation, never a persistent side rail. Use locale resources, accessible semantics, visible focus and reduced-motion support.
+
+No sidebar in any screen, route, demo, state or viewport. Use top header, horizontal navigation, tabs, breadcrumbs and contextual panels.
 
 ## Deployment
-GitHub Pages serves static assets only; it cannot run the API, database, workers or private storage. Production needs separately hosted app services, PostgreSQL, private storage, secret management, backups and monitoring.
+
+GitHub Pages serves static assets only. It cannot run the API, database, workers or private storage. The API is currently a local/development foundation and is not connected to the public frontend. Production needs separately hosted API services, PostgreSQL, private storage, secret management, TLS, backups and monitoring.
 
 ## Architecture decisions
+
 | ID | Decision | Status |
 |---|---|---|
-| ADR-001 | Modular monolith first | Proposed |
-| ADR-002 | PostgreSQL production database | Proposed |
-| ADR-003 | Server-side tenant enforcement | Mandatory design rule |
+| ADR-001 | Modular monolith first | Accepted |
+| ADR-002 | PostgreSQL production database | Accepted |
+| ADR-003 | Server-side tenant enforcement | Mandatory |
 | ADR-004 | No sidebar | Accepted |
-| ADR-005 | Hindi + English locale resources | Accepted |
+| ADR-005 | Hindi + English | Accepted |
 | ADR-006 | Free/open-source-first | Accepted |
-| ADR-007 | Framework choice after proof-of-concept | Open |
-| ADR-008 | Hosting/data region after review | Open |
+| ADR-007 | Node.js/Express API | Selected for initial foundation |
+| ADR-008 | Production hosting/data region | Open |
