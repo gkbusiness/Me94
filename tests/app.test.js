@@ -165,10 +165,10 @@ test("Experience Center exposes a dedicated Special Features library", () => {
   assert.match(specialPage, /sfGrid/);
   assert.match(specialPage, /sfGuideContent/);
   assert.match(specialPage, /sfPlayControls/);
-  assert.match(specialJs, /Overview/);
-  assert.match(specialJs, /Configuration/);
-  assert.match(specialJs, /Readiness/);
-  assert.match(specialJs, /Interactive workspace/);
+  assert.match(specialPage, /Overview/);
+  assert.match(specialPage, /Configuration/);
+  assert.match(specialPage, /Readiness/);
+  assert.match(specialPage, /INTERACTIVE WORKSPACE/);
   assert.match(specialJs, /Virtual Business World/);
   assert.match(specialJs, /Website Comparison Studio/);
   assert.match(specialJs, /Smart Feature Recommendation/);
