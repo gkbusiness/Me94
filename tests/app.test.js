@@ -169,7 +169,10 @@ test("Experience Center exposes a dedicated Special Features library", () => {
   assert.match(specialJs, /Configuration/);
   assert.match(specialJs, /Readiness/);
   assert.match(specialJs, /Interactive workspace/);
-  assert.ok((specialJs.match(/\\["][^\\n]+\\",\\s*"[^\\n]+\\",\\s*"[^\\n]+\\",\\s*"[^\\n]+\\",\\s*\\[/g) || []).length >= 8);
+  assert.match(specialJs, /Virtual Business World/);
+  assert.match(specialJs, /Website Comparison Studio/);
+  assert.match(specialJs, /Smart Feature Recommendation/);
+  assert.match(specialJs, /Design, Content & Productivity/);
   assert.match(specialCss, /@media\\(max-width:650px\\)/);
   assert.match(specialCss, /prefers-reduced-motion/);
 });
