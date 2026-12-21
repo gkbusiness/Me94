@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f8fb">
 <meta name="description" content="BusinessOS workspace prototype"><title>BusinessOS — Workspace</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/workspace-premium-v2.css"><script src="assets/app.js" defer></script><script src="assets/account.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/workspace-premium-v3.css"><script src="assets/app.js" defer></script><script src="assets/account.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -26,7 +26,7 @@
   <div class="notice" role="note"><span class="notice-dot"></span><span><strong data-i18n="prototypeNotice">Local prototype:</strong> <span data-i18n="prototypeText">Sample records are stored only in this browser. This is not a secure multi-user service.</span></span></div>
   <section class="view active" id="view-overview" aria-labelledby="pageTitle">
     <div class="workspace-context"><div class="breadcrumb"><span>Workspace</span><span class="crumb-separator">/</span><strong>Overview</strong></div><div class="context-actions"><span class="sync-state"><i></i> All changes saved</span><button class="secondary-button" type="button" data-go="customers">＋ New customer</button><button class="primary-button" type="button" data-go="tasks">＋ Create task</button></div></div>
-    <div class="page-heading dashboard-heading"><div><p class="eyebrow">MONDAY, YOUR BUSINESS AT A GLANCE</p><h1 id="pageTitle">Good morning, Gangaram.</h1><p class="muted">Here’s what’s happening across your workspace today.</p></div><div class="heading-meta"><span class="date-chip" id="todayLabel"></span></div></div>
+    <div class="page-heading dashboard-heading"><div><p class="eyebrow" id="dashboardEyebrow">YOUR BUSINESS, AT A GLANCE</p><h1 id="pageTitle">Good morning, Gangaram.</h1><p class="muted">Here’s what’s happening across your workspace today.</p></div><div class="heading-meta"><span class="date-chip" id="todayLabel"></span></div></div>
     <div class="metric-grid dashboard-metrics">
       <article class="metric-card revenue-card"><div class="metric-top"><span class="metric-label">Total revenue</span><span class="metric-icon revenue-icon">₹</span></div><strong>₹4,82,500</strong><div class="metric-bottom"><span class="metric-change positive">↗ 12.8%</span><span class="metric-foot">vs. last month</span></div><div class="metric-accent"></div></article>
       <article class="metric-card"><div class="metric-top"><span class="metric-label" data-i18n="totalCustomers">Total customers</span><span class="metric-icon customers-icon">◎</span></div><strong id="customerMetric">0</strong><div class="metric-bottom"><span class="metric-change positive">Active relationships</span><span class="metric-foot">in this workspace</span></div></article>
@@ -45,6 +45,55 @@
       <article class="panel customers-panel"><div class="panel-heading"><div><p class="eyebrow">RELATIONSHIPS</p><h2>Recent customers</h2><p class="panel-subtitle">Stay close to the people you work with.</p></div><button class="text-button" data-go="customers">All customers ↗</button></div><div class="overview-customer-list" id="overviewCustomers"></div></article>
       <article class="panel getting-started-panel"><div class="getting-started-icon">✳</div><p class="eyebrow">MAKE IT YOURS</p><h2>Your workspace, your way.</h2><p>Bring customer relationships and daily work together in one calm, focused place.</p><div class="getting-started-links"><button type="button" data-go="customers">Manage customers <span>↗</span></button><button type="button" data-go="modules">Explore modules <span>↗</span></button></div></article>
     </div>
+
+    <section class="dashboard-intelligence" aria-labelledby="operationsTitle">
+      <div class="section-heading operations-heading"><div><p class="eyebrow">OPERATIONS · CONTROL CENTRE</p><h2 id="operationsTitle">The details behind the day.</h2><p>Understand momentum across sales, delivery and customer relationships.</p></div><span class="sample-data-label"><i></i> Illustrative workspace data</span></div>
+      <div class="operations-grid">
+        <article class="panel pipeline-panel">
+          <div class="panel-heading"><div><p class="eyebrow">SALES · PIPELINE</p><h2>Opportunity flow</h2><p class="panel-subtitle">A clear view from first contact to close.</p></div><span class="panel-icon">↗</span></div>
+          <div class="pipeline-total"><strong>₹12.8L</strong><span>Potential pipeline value</span></div>
+          <div class="pipeline-stages">
+            <div class="pipeline-stage"><div class="stage-meta"><span>New enquiries</span><strong>42 <small>₹4.2L</small></strong></div><div class="stage-track"><i style="width:100%"></i></div></div>
+            <div class="pipeline-stage"><div class="stage-meta"><span>Qualified</span><strong>28 <small>₹3.6L</small></strong></div><div class="stage-track"><i style="width:68%"></i></div></div>
+            <div class="pipeline-stage"><div class="stage-meta"><span>Proposal sent</span><strong>16 <small>₹2.9L</small></strong></div><div class="stage-track"><i style="width:43%"></i></div></div>
+            <div class="pipeline-stage"><div class="stage-meta"><span>Negotiation</span><strong>8 <small>₹2.1L</small></strong></div><div class="stage-track"><i style="width:24%"></i></div></div>
+          </div>
+          <p class="panel-footnote">Sample pipeline stages and values · not connected to a live CRM.</p>
+        </article>
+        <article class="panel delivery-panel">
+          <div class="panel-heading"><div><p class="eyebrow">DELIVERY · PROJECTS</p><h2>Execution health</h2><p class="panel-subtitle">Progress across active workstreams.</p></div><span class="panel-icon">◎</span></div>
+          <div class="delivery-score"><div><strong>78<span>%</span></strong><small>Portfolio progress</small></div><div class="score-ring"><span>On track</span></div></div>
+          <div class="delivery-workstreams">
+            <div><span><b>Website redesign</b><small>Due 24 Dec</small></span><strong>92%</strong><i><em style="width:92%"></em></i></div>
+            <div><span><b>Customer onboarding</b><small>Due 27 Dec</small></span><strong>74%</strong><i><em style="width:74%"></em></i></div>
+            <div><span><b>Q1 growth plan</b><small>Due 04 Jan</small></span><strong>48%</strong><i><em style="width:48%"></em></i></div>
+          </div>
+          <p class="panel-footnote">Sample project progress · connect Projects to show live delivery.</p>
+        </article>
+        <article class="panel activity-panel">
+          <div class="panel-heading"><div><p class="eyebrow">WORKSPACE · ACTIVITY</p><h2>Recent movement</h2><p class="panel-subtitle">A timeline of the work getting done.</p></div><span class="panel-icon">⌁</span></div>
+          <div class="activity-timeline">
+            <div class="timeline-item"><span class="timeline-avatar avatar-green">AS</span><span><b>Aarav Sharma</b><small>Added a new customer record</small><time>Today · 09:42 AM</time></span><i class="timeline-dot"></i></div>
+            <div class="timeline-item"><span class="timeline-avatar avatar-sand">MP</span><span><b>Meera Patel</b><small>Completed a project milestone</small><time>Today · 09:18 AM</time></span><i class="timeline-dot"></i></div>
+            <div class="timeline-item"><span class="timeline-avatar avatar-lilac">GS</span><span><b>Gangaram</b><small>Updated the weekly business plan</small><time>Yesterday · 05:36 PM</time></span><i class="timeline-dot"></i></div>
+            <div class="timeline-item"><span class="timeline-avatar avatar-blue">KF</span><span><b>Kabir Foods</b><small>Shared a new customer enquiry</small><time>Yesterday · 03:12 PM</time></span><i class="timeline-dot"></i></div>
+          </div>
+          <p class="panel-footnote">Illustrative activity feed · actual audit events are not yet connected.</p>
+        </article>
+        <article class="panel health-panel">
+          <div class="panel-heading"><div><p class="eyebrow">BUSINESS · PULSE</p><h2>Business health</h2><p class="panel-subtitle">A balanced view of operating fundamentals.</p></div><span class="panel-icon">✳</span></div>
+          <div class="health-score"><div><strong>Good</strong><span>Overall workspace pulse</span></div><span class="health-pill">On track</span></div>
+          <div class="health-checks">
+            <div><span class="health-check-icon">✓</span><span><b>Customer relationships</b><small>Records are organised</small></span><em>Healthy</em></div>
+            <div><span class="health-check-icon">✓</span><span><b>Team execution</b><small>Priorities are visible</small></span><em>Healthy</em></div>
+            <div><span class="health-check-icon warning">!</span><span><b>Financial visibility</b><small>Connect Finance module</small></span><em class="health-pending">Setup</em></div>
+            <div><span class="health-check-icon warning">!</span><span><b>Automation coverage</b><small>Workflows not configured</small></span><em class="health-pending">Setup</em></div>
+          </div>
+          <p class="panel-footnote">Readiness checklist only · not a financial or security assessment.</p>
+        </article>
+      </div>
+    </section>
+    <section class="dashboard-focus-strip"><div><span class="focus-icon">✦</span><span><b>Build a more complete operating picture</b><small>Connect your live data sources to replace sample indicators with real business intelligence.</small></span></div><button class="secondary-button" type="button" data-go="experience">Explore the platform ↗</button></section>
     <section class="quick-row dashboard-quick-row"><div><span class="quick-icon">＋</span><span><strong>Ready for your next move?</strong><small>Create a task or add a customer in seconds.</small></span></div><button class="secondary-button" data-go="customers" data-i18n="manageCustomers">Manage customers</button><button class="primary-button" data-go="tasks">Open task list <span>↗</span></button></section>
   </section>
   <section class="view" id="view-customers" aria-labelledby="customersTitle"><div class="page-heading"><div><p class="eyebrow" data-i18n="relationships">RELATIONSHIPS</p><h1 id="customersTitle" data-i18n="customers">Customers</h1><p class="muted" data-i18n="customersSubtitle">Keep important customer details close at hand.</p></div><button class="primary-button" id="addCustomerButton" data-i18n="addCustomer">＋ Add customer</button></div><article class="panel table-panel"><div class="table-toolbar"><div><h2>All customers</h2><p class="panel-subtitle">Your customer relationships in one place.</p></div><div class="table-tools"><input id="customerSearch" type="search" data-i18n-placeholder="searchCustomers" placeholder="Search customers…" aria-label="Search customers"><span class="muted" id="customerCount"></span></div></div><div class="table-wrap"><table><thead><tr><th data-i18n="name">Name</th><th data-i18n="company">Company</th><th data-i18n="email">Email</th><th data-i18n="status">Status</th></tr></thead><tbody id="customerRows"></tbody></table></div><p class="empty-state hidden" id="customerEmpty" data-i18n="noCustomers">No customers yet. Add your first customer.</p></article></section>

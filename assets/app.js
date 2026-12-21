@@ -163,6 +163,10 @@
   function render(){
     renderMetrics(); renderCustomers(); renderOverviewCustomers(); renderTasks(); renderModules();
     $("#todayLabel").textContent=new Intl.DateTimeFormat(language==="hi"?"hi-IN":"en-IN",{dateStyle:"medium"}).format(new Date());
+    const hour=new Date().getHours();
+    const greeting=hour<12?(language==="hi"?"सुप्रभात":"Good morning"):hour<17?(language==="hi"?"नमस्कार":"Good afternoon"):(language==="hi"?"शुभ संध्या":"Good evening");
+    const heading=$("#pageTitle"); if(heading) heading.textContent=greeting+", Gangaram."; 
+    const eyebrow=$("#dashboardEyebrow"); if(eyebrow) eyebrow.textContent=(language==="hi"?"आपका व्यवसाय · एक नज़र में":"YOUR BUSINESS · AT A GLANCE");
   }
   async function addCustomer(form){
     const data=new FormData(form); const name=String(data.get("name")||"").trim();
