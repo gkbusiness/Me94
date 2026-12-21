@@ -77,7 +77,8 @@
       {id:"t1",title:"Review new customer enquiries",due:"",done:false},
       {id:"t2",title:"Prepare weekly business update",due:"",done:false},
       {id:"t3",title:"Organise project documents",due:"",done:true}
-    ]
+    ],
+    projects:[]
   };
   let state = loadState();
   let language = localStorage.getItem("businessos.language") === "hi" ? "hi" : "en";
@@ -92,16 +93,17 @@
   }
   async function loadRemoteData() {
     const root = `/api/v1/organizations/${encodeURIComponent(organizationId())}`;
-    const [customers, tasks] = await Promise.all([api(root + "/customers"), api(root + "/tasks")]);
+    const [customers, tasks, projects] = await Promise.all([api(root + "/customers"), api(root + "/tasks"), api(root + "/projects")]);
     state.customers = customers.customers.map(c => ({ id:c.id, name:c.name, company:c.company, email:c.email, status:c.status }));
     state.tasks = tasks.tasks.map(t => ({ id:t.id, title:t.title, due:t.due_date || "", done:t.status === "done" }));
+    state.projects = projects.projects.map(p => ({ id:p.id, name:p.name, description:p.description || "", status:p.status, due:p.due_date || "" }));
     remoteMode = true;
     render();
   }
   function loadState(){
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      if(saved && Array.isArray(saved.customers) && Array.isArray(saved.tasks)) return saved;
+      if(saved && Array.isArray(saved.customers) && Array.isArray(saved.tasks)) return { ...seed, ...saved, projects:Array.isArray(saved.projects)?saved.projects:[] };
     } catch (_) {}
     return structuredClone(seed);
   }
@@ -151,6 +153,13 @@
     $("#taskEmpty").classList.toggle("hidden",state.tasks.length!==0);
     renderMetrics();
   }
+  function renderProjects(){
+    const node=$("#projectRows"); if(!node)return;
+    const labels={planned:"Planned",active:"Active",on_hold:"On hold",completed:"Completed",archived:"Archived"};
+    node.innerHTML=state.projects.map(project=>"<article class=\"panel project-record\"><div class=\"panel-heading\"><div><p class=\"eyebrow\">PROJECT</p><h2>"+safe(project.name)+"</h2></div><label><span class=\"sr-only\">Project status</span><select data-project-status=\""+safe(project.id)+"\" aria-label=\"Status for "+safe(project.name)+"\">"+Object.entries(labels).map(([value,label])=>"<option value=\""+value+"\" "+(project.status===value?"selected":"")+">"+label+"</option>").join("")+"</select></label></div><p class=\"muted\">"+safe(project.description||"No project description added.")+"</p><p class=\"project-meta\">"+(project.due?"Due "+safe(project.due):"No due date")+"</p></article>").join("");
+    $("#projectCount").textContent=state.projects.length;
+    $("#projectEmpty").classList.toggle("hidden",state.projects.length!==0);
+  }
   function renderModules(){
     $("#moduleGrid").innerHTML=moduleData.map(([icon,title,desc])=>`<article class="module-card"><div class="module-icon">${icon}</div><h3>${t(title)}</h3><p>${t(desc)}</p><span class="planned">${t("planned")}</span></article>`).join("");
   }
@@ -161,7 +170,7 @@
     if(!items.length)node.innerHTML='<p class="customer-empty">Your recent customer list will appear here.</p>';
   }
   function render(){
-    renderMetrics(); renderCustomers(); renderOverviewCustomers(); renderTasks(); renderModules();
+    renderMetrics(); renderCustomers(); renderOverviewCustomers(); renderTasks(); renderProjects(); renderModules();
     $("#todayLabel").textContent=new Intl.DateTimeFormat(language==="hi"?"hi-IN":"en-IN",{dateStyle:"medium"}).format(new Date());
     const hour=new Date().getHours();
     const greeting=hour<12?(language==="hi"?"सुप्रभात":"Good morning"):hour<17?(language==="hi"?"नमस्कार":"Good afternoon"):(language==="hi"?"शुभ संध्या":"Good evening");
@@ -194,6 +203,22 @@
       persist();form.reset();$("#taskDialog").close();render();showToast(remoteMode?"Task saved to workspace.":t("savedTask"));
     } catch(error){showToast(error.message);}
   }
+  async function addProject(form){
+    const data=new FormData(form); const name=String(data.get("name")||"").trim();
+    if(!name){showToast("Please enter a project name.");return;}
+    const project={name,description:String(data.get("description")||"").trim(),status:"active",startDate:String(data.get("startDate")||"")||null,dueDate:String(data.get("dueDate")||"")||null};
+    try{
+      if(remoteMode){const root="/api/v1/organizations/"+encodeURIComponent(organizationId());const result=await api(root+"/projects",{method:"POST",body:JSON.stringify(project)});state.projects.unshift({id:result.project.id,name:result.project.name,description:result.project.description,status:result.project.status,due:result.project.due_date||""});}
+      else state.projects.unshift({id:crypto.randomUUID(),name,description:project.description,status:"active",due:project.dueDate||""});
+      persist();form.reset();$("#projectDialog").close();renderProjects();showToast(remoteMode?"Project saved to workspace.":"Project saved in this browser.");
+    }catch(error){showToast(error.message);}
+  }
+  async function updateProjectStatus(id,status){
+    const project=state.projects.find(item=>item.id===id);if(!project)return;const previous=project.status;project.status=status;
+    try{if(remoteMode){const root="/api/v1/organizations/"+encodeURIComponent(organizationId());await api(root+"/projects/"+encodeURIComponent(id),{method:"PATCH",body:JSON.stringify({status})});}persist();renderProjects();showToast("Project status updated.");}
+    catch(error){project.status=previous;renderProjects();showToast(error.message);}
+  }
+  document.addEventListener("change",event=>{const select=event.target.closest("[data-project-status]");if(select)updateProjectStatus(select.dataset.projectStatus,select.value);});
   document.addEventListener("click",event=>{
     const nav=event.target.closest("[data-view]");if(nav)navigate(nav.dataset.view);
     const go=event.target.closest("[data-go]");if(go)navigate(go.dataset.go);
@@ -204,8 +229,10 @@
   $("#languageButton").addEventListener("click",()=>{language=language==="en"?"hi":"en";localStorage.setItem("businessos.language",language);applyLanguage();showToast(t("languageChanged"));});
   $("#addCustomerButton").addEventListener("click",()=>$("#customerDialog").showModal());
   $("#addTaskButton").addEventListener("click",()=>$("#taskDialog").showModal());
+  $("#addProjectButton").addEventListener("click",()=>$("#projectDialog").showModal());
   $("#customerForm").addEventListener("submit",event=>{event.preventDefault();addCustomer(event.currentTarget);});
   $("#taskForm").addEventListener("submit",event=>{event.preventDefault();addTask(event.currentTarget);});
+  $("#projectForm").addEventListener("submit",event=>{event.preventDefault();addProject(event.currentTarget);});
   $("#customerSearch").addEventListener("input",renderCustomers);
 
   const experienceDomains = [
