@@ -80,7 +80,7 @@ tbody tr:hover{background:#fbfcfe}
 .module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
 .module-card{padding:18px;border:1px solid var(--line);border-radius:9px;background:#fff;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
 .module-card:hover{border-color:#c9d5e4;transform:translateY(-1px)}
-.module-icon{display:grid;place-items:center;width:33px;height:33px;border-radius:7px;background:#edf3fb;color:var(--brand);font-size:15px;font-weight:650;margin-bottom:13px}
+.module-icon{display:grid;place-items:center;width:33px;height:33px;border-radius:7px;background:#edf3fb;color:var(--brand);margin-bottom:13px}.module-icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .module-card h3{font-size:13px;line-height:1.35;font-weight:680;color:#243246;margin:0 0 6px}
 .module-card p{font-size:11px;line-height:1.55;color:#6f7b8c;margin:0 0 13px;min-height:34px}
 .planned{display:inline-flex;font-size:9px;letter-spacing:.04em;font-weight:700;color:#68778b;background:#f2f4f7;border:1px solid #e9edf2;padding:4px 7px;border-radius:4px}
