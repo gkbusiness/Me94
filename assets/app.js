@@ -82,6 +82,22 @@
   let state = loadState();
   let language = localStorage.getItem("businessos.language") === "hi" ? "hi" : "en";
   let toastTimer;
+  let remoteMode = false;
+  const apiBase = () => (localStorage.getItem("businessos.apiBase") || "").replace(/\\/$/, "");
+  const organizationId = () => localStorage.getItem("businessos.organizationId") || "";
+  async function api(path, options = {}) {
+    const response = await fetch(apiBase() + path, { ...options, credentials: "include", headers: { "Content-Type": "application/json", ...(options.headers || {}) } });
+    if (!response.ok) { const body = await response.json().catch(() => ({})); throw new Error(body.error || `API error ${response.status}`); }
+    return response.status === 204 ? null : response.json();
+  }
+  async function loadRemoteData() {
+    const root = `/api/v1/organizations/${encodeURIComponent(organizationId())}`;
+    const [customers, tasks] = await Promise.all([api(root + "/customers"), api(root + "/tasks")]);
+    state.customers = customers.customers.map(c => ({ id:c.id, name:c.name, company:c.company, email:c.email, status:c.status }));
+    state.tasks = tasks.tasks.map(t => ({ id:t.id, title:t.title, due:t.due_date || "", done:t.status === "done" }));
+    remoteMode = true;
+    render();
+  }
   function loadState(){
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -89,7 +105,7 @@
     } catch (_) {}
     return structuredClone(seed);
   }
-  function persist(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  function persist(){ if (!remoteMode) localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
   function t(key){ return copy[language][key] || copy.en[key] || key; }
   function safe(value){ return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch])); }
   function showToast(message){
@@ -142,24 +158,38 @@
     renderMetrics(); renderCustomers(); renderTasks(); renderModules();
     $("#todayLabel").textContent=new Intl.DateTimeFormat(language==="hi"?"hi-IN":"en-IN",{dateStyle:"medium"}).format(new Date());
   }
-  function addCustomer(form){
+  async function addCustomer(form){
     const data=new FormData(form); const name=String(data.get("name")||"").trim();
     if(!name){showToast(t("customerRequired"));return;}
-    state.customers.unshift({id:crypto.randomUUID(),name,company:String(data.get("company")||"").trim(),email:String(data.get("email")||"").trim()});
-    persist();form.reset();$("#customerDialog").close();render();showToast(t("savedCustomer"));
+    const customer={name,company:String(data.get("company")||"").trim(),email:String(data.get("email")||"").trim()};
+    try {
+      if(remoteMode){
+        const root=`/api/v1/organizations/${encodeURIComponent(organizationId())}`;
+        const result=await api(root+"/customers",{method:"POST",body:JSON.stringify(customer)});
+        state.customers.unshift({id:result.customer.id,...customer});
+      } else state.customers.unshift({id:crypto.randomUUID(),...customer});
+      persist();form.reset();$("#customerDialog").close();render();showToast(remoteMode?"Customer saved to workspace.":t("savedCustomer"));
+    } catch(error){showToast(error.message);}
   }
-  function addTask(form){
+  async function addTask(form){
     const data=new FormData(form);const title=String(data.get("title")||"").trim();
     if(!title){showToast(t("taskRequired"));return;}
-    state.tasks.unshift({id:crypto.randomUUID(),title,due:String(data.get("due")||""),done:false});
-    persist();form.reset();$("#taskDialog").close();render();showToast(t("savedTask"));
+    const due=String(data.get("due")||"");
+    try {
+      if(remoteMode){
+        const root=`/api/v1/organizations/${encodeURIComponent(organizationId())}`;
+        const result=await api(root+"/tasks",{method:"POST",body:JSON.stringify({title,dueDate:due||null})});
+        state.tasks.unshift({id:result.task.id,title,due,done:false});
+      } else state.tasks.unshift({id:crypto.randomUUID(),title,due,done:false});
+      persist();form.reset();$("#taskDialog").close();render();showToast(remoteMode?"Task saved to workspace.":t("savedTask"));
+    } catch(error){showToast(error.message);}
   }
   document.addEventListener("click",event=>{
     const nav=event.target.closest("[data-view]");if(nav)navigate(nav.dataset.view);
     const go=event.target.closest("[data-go]");if(go)navigate(go.dataset.go);
     const close=event.target.closest("[data-close]");if(close)$("#"+close.dataset.close).close();
     const check=event.target.closest("[data-task-id]");
-    if(check){const task=state.tasks.find(x=>x.id===check.dataset.taskId);if(task){task.done=check.checked;persist();render();showToast(task.done?t("taskDone"):t("taskReopened"));}}
+    if(check){const task=state.tasks.find(x=>x.id===check.dataset.taskId);if(task){task.done=check.checked;if(remoteMode){const root=`/api/v1/organizations/${encodeURIComponent(organizationId())}`;api(root+`/tasks/${encodeURIComponent(task.id)}`,{method:"PATCH",body:JSON.stringify({status:task.done?"done":"open"})}).catch(error=>showToast(error.message));}persist();render();showToast(task.done?t("taskDone"):t("taskReopened"));}}
   });
   $("#languageButton").addEventListener("click",()=>{language=language==="en"?"hi":"en";localStorage.setItem("businessos.language",language);applyLanguage();showToast(t("languageChanged"));});
   $("#addCustomerButton").addEventListener("click",()=>$("#customerDialog").showModal());
@@ -174,5 +204,9 @@
       });
     });
   }
+  window.addEventListener("businessos:authenticated", async () => {
+    try { await loadRemoteData(); showToast("Live workspace data connected."); }
+    catch(error) { showToast("Could not load workspace data: "+error.message); }
+  });
   applyLanguage();
 })();
