@@ -6,8 +6,9 @@ const uuid=z.string().uuid();
 const inviteSchema=z.object({customerId:uuid}).strict();
 const activateSchema=z.object({token:z.string().min(32).max(200),name:z.string().trim().min(2).max(100),password:z.string().min(12).max(128)}).strict();
 const portalLoginSchema=z.object({email:z.string().trim().email().max(254),password:z.string().min(1).max(128),portal:z.enum(["owner","admin","customer"])}).strict();
+const customerTicketSchema=z.object({customerId:uuid,subject:z.string().trim().min(4).max(200),description:z.string().trim().min(10).max(4000),priority:z.enum(["low","normal","high"]).default("normal")}).strict();
 const hashToken=token=>createHash("sha256").update(token).digest("hex");
-function portalGuard(portal){return (req,res,next)=>{if(!req.session.userId)return res.status(401).json({error:"authentication_required"});if(req.session.portal!==portal)return res.status(403).json({error:"portal_access_required"});next();};}
+function portalGuard(portal,pool){return async(req,res,next)=>{if(!req.session.userId)return res.status(401).json({error:"authentication_required"});if(req.session.portal!==portal)return res.status(403).json({error:"portal_access_required"});try{const active=await pool.query("SELECT 1 FROM users WHERE id=$1 AND is_active=true",[req.session.userId]);if(!active.rowCount)return res.status(401).json({error:"authentication_required"});next();}catch(error){next(error);}};}
 function platformAdminGuard(pool){return async(req,res,next)=>{
   if(!req.session.userId||req.session.portal!=="admin")return res.status(403).json({error:"admin_portal_required"});
   const allowlist=new Set((process.env.PLATFORM_OPERATOR_EMAILS||"").split(",").map(v=>v.trim().toLowerCase()).filter(Boolean));
@@ -82,7 +83,7 @@ export function registerPortalRoutes(app,{pool,requireAuth,requireMembership,lim
     }catch(error){next(error);}
   });
 
-  app.get("/api/v1/customer/portal",requireAuth,portalGuard("customer"),async(req,res,next)=>{
+  app.get("/api/v1/customer/portal",requireAuth,portalGuard("customer",pool),async(req,res,next)=>{
     try{
       const rows=await pool.query("SELECT c.id,c.name,c.company,c.organization_id,o.name AS organization_name FROM customers c JOIN organizations o ON o.id=c.organization_id WHERE c.portal_user_id=$1 ORDER BY c.created_at",[req.session.userId]);
       const accounts=[];
@@ -97,6 +98,23 @@ export function registerPortalRoutes(app,{pool,requireAuth,requireMembership,lim
         accounts.push({customer:{id:c.id,name:c.name,company:c.company,organizationName:c.organization_name},projects:projects.rows,tasks:tasks.rows,invoices:invoices.rows,tickets:tickets.rows,orders:orders.rows});
       }
       res.json({accounts});
+    }catch(error){next(error);}
+  });
+
+  app.post("/api/v1/customer/portal/tickets",requireAuth,portalGuard("customer",pool),async(req,res,next)=>{
+    const parsed=customerTicketSchema.safeParse(req.body);
+    if(!parsed.success)return res.status(400).json({error:"invalid_input",details:parsed.error.flatten()});
+    try{
+      const v=parsed.data;
+      const result=await pool.query(
+        "INSERT INTO support_tickets(organization_id,customer_id,subject,description,priority,created_by) SELECT organization_id,id,$2,$3,$4,$5 FROM customers WHERE id=$1 AND portal_user_id=$5 RETURNING id,subject,priority,status,created_at",
+        [v.customerId,v.subject,v.description,v.priority,req.session.userId]
+      );
+      if(!result.rowCount)return res.status(404).json({error:"customer_account_not_found"});
+      const ticket=result.rows[0];
+      await pool.query("INSERT INTO audit_events(organization_id,actor_user_id,action,entity_type,entity_id) SELECT organization_id,$2,'customer.support_ticket_created','support_ticket',$3 FROM customers WHERE id=$4 AND portal_user_id=$2",
+        [null,req.session.userId,ticket.id,v.customerId]);
+      res.status(201).json({ticket});
     }catch(error){next(error);}
   });
 
