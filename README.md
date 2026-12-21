@@ -133,3 +133,12 @@ A server-side Razorpay adapter is included. It creates provider orders only from
 - Public landing and Experience Center Support hubs link to current FAQs, website request portal, domain terms and product feedback. A staffed support-ticket inbox or response SLA is not active.
 - `terms.html` is a detailed draft template only. It contains placeholders and must be completed by the responsible adult/business owner and reviewed by a qualified Indian legal professional before it is used as a customer contract.
 - Domain guidance distinguishes registration from renewal, records the customer as registrant where possible, discloses registrar costs and does not promise expiry grace periods or recovery.
+
+## Website development Experience Center
+
+- 43 industry categories and 12,900 calculated category/style/layout/page-architecture directions (not 12,900 separately built websites).
+- Six visual systems, five layout systems, ten page architectures, category-specific imagery and a 50-item add-on capability library.
+- Responsive demo editor with feature guides, local customization and sample interactions.
+- New Interactive Experience Lab with 26 browser-side planning tools: business discovery, moodboards, homepage structure, sitemap, typography, gallery, cart/booking samples, language/theme/motion/accessibility previews, SEO, lead/chat samples, comparison, feedback, indicative timeline, domain ideas, hosting, maintenance, proposal and saved favorites.
+- Local simulations are not production integrations. AI recommendations are rule-based, domain availability is not checked, performance is not measured, and WhatsApp/chat/payment/booking/lead workflows are not live unless separately connected and verified.
+- Experience Center entry: https://gkbusiness.github.io/Me94/experience-center.html
