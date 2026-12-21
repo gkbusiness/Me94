@@ -5,6 +5,7 @@ CREATE TABLE IF NOT EXISTS products (
  unit_price numeric(14,2) NOT NULL DEFAULT 0 CHECK(unit_price>=0),
  quantity_on_hand integer NOT NULL DEFAULT 0 CHECK(quantity_on_hand>=0),
  reorder_level integer NOT NULL DEFAULT 0 CHECK(reorder_level>=0),
+ created_by uuid REFERENCES users(id) ON DELETE SET NULL,
  is_active boolean NOT NULL DEFAULT true,
  created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now(),
  UNIQUE(organization_id,sku), UNIQUE(id,organization_id)
