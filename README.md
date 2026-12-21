@@ -1,54 +1,65 @@
 # BusinessOS
 
-A bilingual (Hindi + English), mobile-first business operations workspace. The current public release is an early browser-based prototype, not a production SaaS platform.
+A bilingual (Hindi + English), mobile-first business operations workspace. The public GitHub Pages site remains a static browser prototype; the repository now also contains the first separately runnable API and PostgreSQL platform foundation.
 
-## Live demo
+## Live frontend
 
-When the GitHub Pages deployment workflow succeeds, the static prototype is available at:
+https://gkbusiness.github.io/Me94/
 
-**https://gkbusiness.github.io/Me94/**
+GitHub Pages serves static assets only. It does not host the API or database.
 
-Deployment is automated by [Deploy BusinessOS to GitHub Pages](.github/workflows/deploy-pages.yml). Check [GitHub Actions](https://github.com/gkbusiness/Me94/actions) for the latest deployment result.
+## Backend foundation
 
-## Current release scope
+- Node.js 20+ and Express 5 API.
+- Argon2id password hashing and PostgreSQL-backed server sessions.
+- Registration creates a user, organization and owner membership in one transaction.
+- Login, logout, authenticated profile and organization membership endpoints.
+- Membership check before returning organization members.
+- Parameterized SQL, Zod validation, Helmet, configured CORS/origin checks and auth rate limit.
+- Initial audit event, PostgreSQL migration and local Docker Compose database.
 
-- Responsive light-first interface with no sidebar.
-- English and Hindi interface switching.
-- Browser-local customer demo: create and search.
-- Browser-local task demo: create and complete/reopen.
-- Module catalogue preview.
-- Installable Progressive Web App (PWA) manifest and app icon.
-- Offline app-shell caching through a versioned service worker; browser-local records remain on that device.
-- Node syntax and basic behavior checks in GitHub Actions.
+### Run locally
 
-## Important limitations
+1. Install Node.js 20+ and Docker Compose.
+2. Copy .env.example to .env and set unique strong POSTGRES_PASSWORD and SESSION_SECRET values. SESSION_SECRET must be at least 32 characters.
+3. Start database: docker compose up -d db
+4. Install dependencies: npm install
+5. Apply schema: npm run migrate
+6. Start API: npm run api
 
-This is a **demo prototype**. Customer and task data are stored in the current browser only. They are not synchronized across devices or users and should not be used for sensitive or production business records.
+The API listens on port 4000 by default. Set APP_ORIGIN to the exact frontend origin. Never commit .env.
 
-Not yet implemented or production-verified: server API, persistent database, authentication, organization and tenant isolation, role-based authorization, billing, backups, AI execution, audit service, and production operations. Do not interpret the interface or roadmap as proof that these capabilities are available.
+### Initial API endpoints
+
+- GET /health
+- POST /api/v1/auth/register
+- POST /api/v1/auth/login
+- POST /api/v1/auth/logout
+- GET /api/v1/me
+- GET /api/v1/organizations/:organizationId/members
+
+Registration fields: name, email, password (minimum 12 characters), organizationName. Browser requests must include credentials for cookie sessions.
+
+## Production limitations
+
+This is an initial platform foundation, not a production SaaS release. The API has not been deployed or connected to the live Pages frontend. Password reset, email verification, MFA, invitation flows, complete RBAC, PostgreSQL row-level security, distributed rate limiting, backups/restore drills, observability and independent security review remain outstanding. The current in-memory auth rate limiter is single-process development only. Configure TLS, managed PostgreSQL, secret storage and a shared rate-limit store before production.
+
+The frontend customer/task data remains browser-local and is not synchronized with this API.
 
 ## Product principles
 
 - Hindi + English.
 - Mobile-first, accessible, responsive UI; optional dark mode.
-- **No sidebar anywhere** — use top navigation, tabs, breadcrumbs and contextual panels.
-- Free/open-source-first dependencies; document paid services and alternatives.
+- No sidebar anywhere — use top navigation, tabs, breadcrumbs and contextual panels.
+- Free/open-source-first dependencies.
 - Security, privacy, tenant isolation, auditability and backups before production data.
 - Preserve working code and data; make incremental, reversible changes.
 
-## Product scope
-
-Planned modular workspace covering CRM, customers, staff, projects, tasks, orders, invoices, expenses, inventory, websites, marketing, learning, support, analytics, AI and automation.
-
 ## Project documents
 
-- [Phase 0 audit](docs/PHASE-0-AUDIT.md)
-- [Architecture](ARCHITECTURE.md)
-- [Master blueprint](MASTER-BLUEPRINT.md)
-- [Requirements](REQUIREMENTS-REGISTER.md)
-- [Feature status](FEATURE-STATUS.md)
-- [Roadmap](IMPLEMENTATION-ROADMAP.md)
-- [Security](SECURITY-AND-PRIVACY.md)
-- [Contributing](CONTRIBUTING.md)
-
-Documentation describes plans and status; it is not itself a delivered feature.
+- Architecture: ARCHITECTURE.md
+- Blueprint: MASTER-BLUEPRINT.md
+- Requirements: REQUIREMENTS-REGISTER.md
+- Feature status: FEATURE-STATUS.md
+- Roadmap: IMPLEMENTATION-ROADMAP.md
+- Security: SECURITY-AND-PRIVACY.md
