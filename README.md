@@ -162,3 +162,13 @@ The 26 concept tools now have a separate responsive workspace with searchable an
 - For a cross-site frontend/API deployment, configure HTTPS and `COOKIE_SAME_SITE=none`; cookies must remain Secure in production. The API and PostgreSQL database must be hosted separately; GitHub Pages hosts only static frontend files.
 - The Admin workspace currently provides platform account/organisation/request overview. It is not a full support, billing or governance console yet.
 - Customer portal shows linked projects (where tasks connect a customer to a project), tasks, invoices, website requests linked to that customer, and support tickets. Customers can submit a support request that is automatically scoped to their own linked CRM customer; inactive accounts are blocked on customer portal API routes. Owners can link website requests to a CRM customer using `PATCH /api/v1/organizations/:organizationId/website-orders/:id/customer`. Records without an explicit customer link are intentionally not exposed.
+
+
+### Customer invitation URL configuration
+
+When the public frontend is GitHub Pages and the API is hosted separately, set these server-only API variables so copied invitation links open the correct page and know which API to contact:
+
+- `PUBLIC_APP_URL=https://gkbusiness.github.io/Me94`
+- `PUBLIC_API_URL=https://YOUR-API-HOST` (the real HTTPS API origin; no trailing slash)
+
+The invitation URL contains a short-lived, single-use activation token and the public API origin. Do not put database credentials or session secrets in that URL. For cross-site cookie sessions, configure `APP_ORIGIN=https://gkbusiness.github.io`, `COOKIE_SAME_SITE=none`, HTTPS and secure cookies. Browser third-party-cookie restrictions can still affect cross-site sessions; a same-site custom domain/reverse proxy is preferable for production.
