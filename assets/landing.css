@@ -548,3 +548,19 @@ body{overflow-x:hidden}
     top:calc(78px + var(--suite-stack-index,0) * 68px);
   }
 }
+
+/* Suite card titles: stronger hierarchy and slightly higher alignment */
+.modules-section .capability-head h3{
+  font-size:clamp(20px,2vw,25px);
+  line-height:1.18;
+  margin-top:5px;
+  transform:translateY(-3px);
+}
+@media(max-width:760px){
+  .modules-section .capability-head h3{
+    font-size:19px;
+    line-height:1.2;
+    margin-top:4px;
+    transform:translateY(-2px);
+  }
+}
