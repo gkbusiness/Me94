@@ -144,7 +144,7 @@
     button.disabled=true;
     try{
       const result=await api("/api/v1/organizations/"+encodeURIComponent(organizationId())+"/customer-invitations",{method:"POST",body:JSON.stringify({customerId})});
-      window.prompt("Share this single-use customer activation link (expires in 48 hours):",result.activationUrl);
+      const link=new URL(result.activationUrl);link.searchParams.set("api",apiBase());window.prompt("Share this single-use customer activation link (expires in 48 hours):",link.toString());
       showToast("Customer invitation created. Share the link securely.");
     }catch(error){showToast(error.message);}
     finally{button.disabled=false;}
