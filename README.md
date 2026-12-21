@@ -18,7 +18,7 @@ GitHub Pages serves static files only. It does not host the API or database.
 - Integrated business workspace with overview, customers, projects, tasks, finance, inventory, team, support, marketing and reports, all reached through the existing horizontal navigation.
 - Project creation and status updates, using the existing organization-scoped Projects API when an authenticated API is configured; browser-local demo mode remains clearly separate.
 - Browser-local customer and task sample records when no hosted API is configured.
-- Workspace account dialog with API URL configuration, registration, login, logout and organization selection; it calls the existing session API when a backend is deployed.
+- Separate Owner, Admin and Customer sign-in entry pages; Owner access is checked against owner membership and Admin access against the server-side platform-operator allowlist. Customer identity/invitation services and dedicated role workspaces remain pending.
 - Installable PWA manifest, app icon and versioned offline app shell.
 - Responsive motion design with reduced-motion support.
 
