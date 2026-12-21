@@ -59,7 +59,7 @@ async function markCaptured(pool,{razorpayOrderId,razorpayPaymentId,amount,curre
     const attempt=await client.query("SELECT * FROM website_order_payment_attempts WHERE razorpay_order_id=$1 FOR UPDATE",[razorpayOrderId]);
     if(!attempt.rowCount){await client.query("ROLLBACK");return false;}
     const a=attempt.rows[0];
-    if(a.amount_paise!==Number(amount)||a.currency!==currency){await client.query("ROLLBACK");return false;}
+    if(Number(a.amount_paise)!==Number(amount)||a.currency!==currency){await client.query("ROLLBACK");return false;}
     const order=await client.query("SELECT * FROM website_orders WHERE id=$1 FOR UPDATE",[a.order_id]);
     if(!order.rowCount){await client.query("ROLLBACK");return false;}
     await client.query("UPDATE website_order_payment_attempts SET status='captured',razorpay_payment_id=$2,updated_at=now() WHERE id=$1",[a.id,razorpayPaymentId]);
