@@ -5,7 +5,7 @@
   const STORAGE_KEY = "businessos.prototype.v1";
   const copy = {
     en: {
-      demoMode:"DEMO MODE",overview:"Overview",customers:"Customers",tasks:"Tasks",modules:"Modules",
+      demoMode:"DEMO MODE",overview:"Overview",customers:"Customers",tasks:"Tasks",modules:"Modules",experience:"Experience Center",experienceTitle:"Explore what your business can become.",experienceSubtitle:"Discover, compare and preview business experiences before you build.",
       prototypeNotice:"Local prototype:",prototypeText:"Sample records are stored only in this browser. This is not a secure multi-user service.",
       workspace:"WORKSPACE",goodMorning:"Good morning",overviewSubtitle:"A clear view of what's happening in your business.",
       totalCustomers:"Total customers",openTasks:"Open tasks",completedTasks:"Completed tasks",demoMetric:"Demo workspace data",
@@ -30,7 +30,7 @@
       searchEmpty:"No matching customers.",taskDone:"Task marked complete.",taskReopened:"Task reopened."
     },
     hi: {
-      demoMode:"डेमो मोड",overview:"अवलोकन",customers:"ग्राहक",tasks:"कार्य",modules:"मॉड्यूल",
+      demoMode:"डेमो मोड",overview:"अवलोकन",customers:"ग्राहक",tasks:"कार्य",modules:"मॉड्यूल",experience:"अनुभव केंद्र",experienceTitle:"अपने व्यवसाय की संभावनाएँ खोजें।",experienceSubtitle:"बनाने से पहले अनुभवों को खोजें, तुलना करें और प्रीव्यू देखें।",
       prototypeNotice:"स्थानीय प्रोटोटाइप:",prototypeText:"नमूना रिकॉर्ड केवल इसी ब्राउज़र में सेव होते हैं। यह सुरक्षित मल्टी-यूज़र सेवा नहीं है।",
       workspace:"कार्यस्थल",goodMorning:"सुप्रभात",overviewSubtitle:"आपके व्यवसाय में क्या हो रहा है, उसकी एक साफ़ झलक।",
       totalCustomers:"कुल ग्राहक",openTasks:"बाकी कार्य",completedTasks:"पूरे हुए कार्य",demoMetric:"डेमो वर्कस्पेस डेटा",
