@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_NAME = "businessos-shell-v9";
+const CACHE_NAME = "businessos-shell-v10";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -7,6 +7,17 @@ const APP_SHELL = [
   "./assets/styles.css",
   "./assets/workspace-premium-v3.css",
   "./assets/landing.css",
+  "./assets/platform-detail.css",
+  "./platform/customer-relationships.html",
+  "./platform/projects-and-productivity.html",
+  "./platform/finance-and-billing.html",
+  "./platform/inventory-and-commerce.html",
+  "./platform/team-and-organisation.html",
+  "./platform/website-and-digital-studio.html",
+  "./platform/marketing-and-growth.html",
+  "./platform/support-and-customer-service.html",
+  "./platform/ai-automation-and-intelligence.html",
+  "./platform/administration-and-governance.html",
   "./assets/app.js",
   "./assets/account.js",
   "./assets/landing.js",
