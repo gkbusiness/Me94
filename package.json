@@ -5,7 +5,7 @@
   "description": "BusinessOS premium bilingual frontend and secure API foundation",
   "scripts": {
     "test": "node --test",
-    "check": "node --check assets/app.js && node --check assets/landing.js && node --check assets/experience-center.js && node --check assets/experience-lab.js && node --check assets/experience-lab-page.js && node --check assets/experience-conversion.js && node --check assets/experience-enterprise.js && node --check assets/portal-auth.js && node --check assets/portal-workspace.js && node --check assets/customer-activate.js && node --check backend/src/portal-routes.js && node --check backend/src/server.js && node --check backend/src/business-routes.js && node --check backend/src/migrate.js && node --check backend/src/website-orders.js",
+    "check": "node --check assets/app.js && node --check assets/landing.js && node --check assets/experience-center.js && node --check assets/experience-lab.js && node --check assets/experience-lab-page.js && node --check assets/experience-conversion.js && node --check assets/experience-enterprise.js && node --check assets/experience-live-studio.js && node --check assets/portal-auth.js && node --check assets/portal-workspace.js && node --check assets/customer-activate.js && node --check backend/src/portal-routes.js && node --check backend/src/server.js && node --check backend/src/business-routes.js && node --check backend/src/migrate.js && node --check backend/src/website-orders.js",
     "api": "node backend/src/server.js",
     "migrate": "node backend/src/migrate.js"
   },
