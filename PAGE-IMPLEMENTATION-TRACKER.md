@@ -267,8 +267,8 @@ Updated: 2026-12-21
 | 255 | Project Reports | `/project-reports` | 08 Project & Delivery Operations | Planned | Planned — not implemented |
 | 256 | Project Archive | `/project-archive` | 08 Project & Delivery Operations | Planned | Planned — not implemented |
 | 257 | Studio Home | `/studio-home` | 09 Website & Digital Experience Studio | Planned | Planned — not implemented |
-| 258 | Website Projects | `/website-projects` | 09 Website & Digital Experience Studio | Planned | Planned — not implemented |
-| 259 | Website Project Detail | `/website-project-detail` | 09 Website & Digital Experience Studio | Planned | Planned — not implemented |
+| 258 | Website Projects | `/website-projects` | 09 Website & Digital Experience Studio | Code Present | Implemented as website-orders.html request portal; hosted API setup required |
+| 259 | Website Project Detail | `/website-project-detail` | 09 Website & Digital Experience Studio | Code Present | Consolidated into website-orders.html order detail/timeline |
 | 260 | Site Structure | `/site-structure` | 09 Website & Digital Experience Studio | Planned | Planned — not implemented |
 | 261 | Page Builder | `/page-builder` | 09 Website & Digital Experience Studio | Planned | Planned — not implemented |
 | 262 | Page Editor | `/page-editor` | 09 Website & Digital Experience Studio | Planned | Planned — not implemented |
@@ -392,7 +392,7 @@ Updated: 2026-12-21
 | 380 | Asset Checklist | `/asset-checklist` | 14 Smart Order & Customer Guidance Center | Planned | Planned — not implemented |
 | 381 | Order Summary | `/order-summary` | 14 Smart Order & Customer Guidance Center | Planned | Planned — not implemented |
 | 382 | Order Submission | `/order-submission` | 14 Smart Order & Customer Guidance Center | Planned | Planned — not implemented |
-| 383 | Order Status | `/order-status` | 14 Smart Order & Customer Guidance Center | Planned | Planned — not implemented |
+| 383 | Order Status | `/order-status` | 14 Smart Order & Customer Guidance Center | Code Present | Customer order status timeline in website-orders.html; API setup required |
 | 384 | Order Help | `/order-help` | 14 Smart Order & Customer Guidance Center | Planned | Planned — not implemented |
 | 385 | Academy Home | `/academy-home` | 15 Academies & Learning Platform | Planned | Planned — not implemented |
 | 386 | Course Catalog | `/course-catalog` | 15 Academies & Learning Platform | Planned | Planned — not implemented |
