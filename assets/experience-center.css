@@ -74,3 +74,7 @@
 .ec-custom-feature-add input{min-width:0;flex:1;border:1px solid #dfe8dd;border-radius:6px;padding:8px;font-size:9px}
 .ec-custom-feature-add button{border:0;border-radius:6px;background:#315c3a;color:white;padding:0 10px;font-size:8px;font-weight:700}
 .ec-custom-feature-add small{display:block;font-size:8px;color:#849187;margin-top:7px}
+
+.ec-about-editor{display:flex;flex-direction:column;gap:7px;font-size:9px;color:#657568}
+.ec-about-editor textarea{min-height:72px;resize:vertical;border:1px solid #dfe8dd;border-radius:7px;padding:9px;font:9px/1.5 "DM Sans",sans-serif;color:#405345}
+.ec-editor-fields input[type=text],.ec-editor-fields input:not([type]){height:34px;border:1px solid #dfe8dd;border-radius:7px;padding:6px;font-size:9px;min-width:0}
