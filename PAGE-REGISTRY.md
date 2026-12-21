@@ -315,8 +315,8 @@ Planned · Designed · In Development · Code Present · Setup Blocked · Tested
 | ID | Page | Proposed route | Status |
 |---:|---|---|---|
 | 257 | Studio Home | `/studio-home` | Planned |
-| 258 | Website Projects | `/website-projects` | Planned |
-| 259 | Website Project Detail | `/website-project-detail` | Planned |
+| 258 | Website Projects | `/website-projects` | Code Present — website-orders.html customer request portal (API setup required) |
+| 259 | Website Project Detail | `/website-project-detail` | Code Present — order detail/timeline view in website-orders.html |
 | 260 | Site Structure | `/site-structure` | Planned |
 | 261 | Page Builder | `/page-builder` | Planned |
 | 262 | Page Editor | `/page-editor` | Planned |
@@ -465,7 +465,7 @@ Planned · Designed · In Development · Code Present · Setup Blocked · Tested
 | 380 | Asset Checklist | `/asset-checklist` | Planned |
 | 381 | Order Summary | `/order-summary` | Planned |
 | 382 | Order Submission | `/order-submission` | Planned |
-| 383 | Order Status | `/order-status` | Planned |
+| 383 | Order Status | `/order-status` | Code Present — customer status timeline in website-orders.html |
 | 384 | Order Help | `/order-help` | Planned |
 
 ### 15 Academies & Learning Platform — pages 385–402 (18)
