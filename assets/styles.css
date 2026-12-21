@@ -112,3 +112,99 @@ tbody tr:hover{background:#fbfcfe}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* BusinessOS product experience — editorial, calm and premium */
+:root{
+  --canvas:#f7f8fb;--surface:#fff;--surface-2:#f2f4f8;--ink:#111827;--muted:#687386;
+  --muted-2:#8993a3;--line:#e8ebf1;--line-strong:#d9deea;--brand:#315cf5;--brand-hover:#2448d8;
+  --brand-soft:#eef2ff;--shadow:0 2px 4px rgba(16,24,40,.025),0 14px 38px rgba(16,24,40,.045);
+}
+body{font-size:14px;letter-spacing:-.012em;background:var(--canvas)}
+.topbar{height:76px;padding-left:max(34px,calc((100% - 1240px)/2));padding-right:max(34px,calc((100% - 1240px)/2));background:rgba(255,255,255,.94);backdrop-filter:blur(16px)}
+.brand{font-size:18px;letter-spacing:-.7px;font-weight:760;gap:12px}
+.brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#4168ff,#2448d8);box-shadow:0 5px 12px rgba(49,92,245,.22);font-size:18px}
+.primary-nav{height:55px;padding-left:max(34px,calc((100% - 1240px)/2));padding-right:max(34px,calc((100% - 1240px)/2));gap:31px;background:#fff}
+.nav-link{font-size:13px;font-weight:620;color:#7b8494}
+.nav-link.active{color:#2448d8;border-bottom-color:#315cf5}
+.page-shell{width:min(1240px,100%);padding:48px 34px 76px}
+.notice{border-radius:10px;background:#fff9eb;border-color:#f3e8cc;padding:12px 15px;margin-bottom:37px}
+.page-heading{margin-bottom:31px;align-items:center}
+.page-heading h1{font-size:clamp(30px,4vw,42px);line-height:1.08;letter-spacing:-1.7px;font-weight:740;color:#111827;margin-bottom:10px}
+.page-heading .muted{font-size:14px;color:#778194}
+.eyebrow{font-size:10px;letter-spacing:.14em;color:#8993a3;margin-bottom:11px}
+.date-chip{padding:9px 13px;border-radius:9px;background:#fff;color:#596579;font-weight:560}
+.metric-grid{gap:16px;margin-bottom:18px}
+.metric-card{min-height:148px;padding:23px 24px;border-radius:13px;box-shadow:0 1px 2px rgba(16,24,40,.025),0 8px 24px rgba(16,24,40,.025);transition:transform .18s,border-color .18s,box-shadow .18s}
+.metric-card:hover{transform:translateY(-2px);border-color:#d7deed;box-shadow:0 12px 30px rgba(16,24,40,.055)}
+.metric-label{font-size:12px;color:#707b8d;font-weight:620}
+.metric-card strong{font-size:36px;letter-spacing:-1.5px;margin:17px 0 5px;color:#151d2c}
+.metric-foot{font-size:11px;color:#929bad}
+.content-grid{grid-template-columns:minmax(0,1.55fr) minmax(280px,.9fr);gap:18px}
+.panel{border-radius:14px;padding:24px;box-shadow:var(--shadow)}
+.panel-heading,.table-toolbar{margin-bottom:20px}
+.panel h2{font-size:17px;letter-spacing:-.45px;font-weight:700}
+.welcome-panel{position:relative;overflow:hidden;min-height:300px;padding:27px;background:linear-gradient(145deg,#fff 0%,#f7f8ff 58%,#eef2ff 100%);border-color:#e2e7f5}
+.welcome-panel:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;right:-92px;top:-94px;background:radial-gradient(circle at 35% 40%,rgba(83,116,255,.22),rgba(83,116,255,0) 70%);pointer-events:none}
+.welcome-icon{width:39px;height:39px;border-radius:12px;background:#e9eeff;color:#315cf5;font-size:19px}
+.welcome-panel h2{font-size:26px;line-height:1.18;letter-spacing:-1px;font-weight:740}
+.welcome-panel .muted{font-size:13px;line-height:1.7;max-width:30ch}
+.primary-button,.secondary-button{min-height:40px;border-radius:8px;padding:9px 15px;font-size:12px;font-weight:680}
+.primary-button{background:#315cf5;border-color:#315cf5;box-shadow:0 4px 10px rgba(49,92,245,.14)}
+.primary-button:hover{background:#2448d8;border-color:#2448d8}
+.secondary-button{background:#fff;border-color:#e1e5ed}
+.text-button{font-size:12px;font-weight:700}
+.table-toolbar input{min-height:40px;border-radius:9px;padding:9px 13px}
+table{min-width:560px}
+th{background:#f8f9fc;padding:13px 12px;font-size:10px;letter-spacing:.09em}
+td{padding:15px 12px;font-size:12px}
+.status-tag{border-radius:999px;padding:5px 9px;background:#eaf8f0;color:#17734b}
+.task-row{padding:15px 0;gap:13px}
+.task-check{width:17px;height:17px;accent-color:#315cf5}
+.task-copy strong{font-size:13px;font-weight:620}
+.task-copy small{font-size:11px}
+.module-grid{gap:16px}
+.module-card{border-radius:13px;padding:22px;box-shadow:0 2px 5px rgba(16,24,40,.025),0 10px 26px rgba(16,24,40,.035)}
+.module-card:hover{border-color:#cbd5ef;transform:translateY(-2px);box-shadow:0 14px 30px rgba(16,24,40,.065)}
+.module-icon{width:39px;height:39px;border-radius:11px;background:#eef2ff;color:#315cf5;margin-bottom:17px}
+.module-icon svg{width:19px;height:19px}
+.module-card h3{font-size:14px;letter-spacing:-.25px}
+.module-card p{font-size:12px;line-height:1.65;min-height:40px;color:#748095}
+.planned{border:0;border-radius:5px;background:#f1f3f7;color:#727e91;font-size:9px;padding:5px 8px}
+.footer{width:min(1240px,100%);padding:20px 34px;color:#929bad}
+.modal{border-radius:15px;padding:25px;box-shadow:0 28px 80px rgba(17,24,39,.2)}
+.modal input{border-radius:9px;min-height:42px}
+.toast{border-radius:10px;background:#172033;padding:12px 17px}
+@media(min-width:1100px){
+ .metric-card{min-height:155px}
+ .content-grid{margin-top:2px}
+ .module-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .topbar{height:66px;padding:0 19px}
+ .primary-nav{height:53px;padding:0 19px;gap:25px}
+ .page-shell{padding:30px 19px 52px}
+ .page-heading{margin-bottom:24px}
+ .page-heading h1{font-size:32px}
+ .metric-grid{gap:11px}
+ .metric-card{min-height:130px;padding:18px}
+ .metric-card strong{font-size:31px;margin-top:14px}
+ .panel{padding:19px;border-radius:12px}
+ .welcome-panel{min-height:255px}
+ .module-grid{gap:12px}
+ .module-card{padding:17px}
+ .footer{padding:17px 19px}
+}
+@media(max-width:430px){
+ .topbar{padding:0 15px}
+ .primary-nav{padding:0 15px;gap:21px}
+ .page-shell{padding:25px 15px 44px}
+ .page-heading h1{font-size:30px}
+ .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .metric-card{padding:15px;min-height:121px}
+ .metric-card:last-child{grid-column:span 2}
+ .module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .module-card{padding:14px}
+ .module-card p{min-height:58px}
+ .footer{padding:15px}
+}
