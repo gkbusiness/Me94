@@ -34,7 +34,7 @@
       message("Signed in as "+me.user.email+". "+orgs.length+" workspace(s) available.");
     }catch(error){button.textContent="Sign in";message("Not signed in. "+error.message);}
   }
-  button.addEventListener("click",()=>{dialog.showModal();$("input[name=apiBase]").value=base();sync();});
+  button.addEventListener("click",()=>{dialog.showModal();$("input[name=apiBase]").value=base() || location.origin;sync();});
   $("#accountClose").addEventListener("click",()=>dialog.close());
   $("select[name=organizationId]").addEventListener("change",e=>{localStorage.setItem(orgKey,e.target.value);message("Workspace changed. Reloading workspace data…");location.reload();});
   $("#accountForm").addEventListener("submit",async e=>{
