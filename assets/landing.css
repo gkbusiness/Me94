@@ -477,3 +477,32 @@ body{overflow-x:hidden}
   transition:none!important;transform:none!important;
  }
 }
+
+
+/* Suite discovery motion system — smooth, layered and touch-friendly */
+.modules-section .capability-group{will-change:transform,opacity;transition:transform .72s cubic-bezier(.2,.82,.2,1),box-shadow .72s cubic-bezier(.2,.82,.2,1),border-color .42s ease}
+.modules-section .capability-group::before{background:radial-gradient(430px circle at var(--suite-pointer-x,50%) var(--suite-pointer-y,0%),rgba(174,215,145,.29),transparent 64%)}
+.modules-section .capability-head::after{transform-origin:center;animation:suite-orbit-drift 24s linear infinite}
+.modules-section .capability-icon{animation:suite-icon-float 5.8s ease-in-out infinite}
+.modules-section .capability-group:nth-child(2n) .capability-icon{animation-delay:-2.1s}
+.modules-section .capability-group:nth-child(3n) .capability-icon{animation-delay:-3.7s}
+.modules-section .capability-group:hover .capability-icon,.modules-section .capability-group:focus-within .capability-icon{animation-play-state:paused}
+.modules-section .capability-links>a{transition:background .34s cubic-bezier(.2,.75,.25,1),transform .42s cubic-bezier(.2,.75,.25,1),color .28s ease}
+.modules-section .capability-links>a:hover{transform:translateX(5px)}
+.modules-section .capability-head>a:last-child{transition:gap .42s cubic-bezier(.2,.75,.25,1),color .3s,border-color .3s}
+@keyframes suite-orbit-drift{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes suite-icon-float{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@media(prefers-reduced-motion:no-preference){
+ .suite-motion-ready .modules-section .capability-group{opacity:0;transform:translate3d(0,34px,0) scale(.985);transition:opacity .78s cubic-bezier(.2,.75,.25,1),transform .86s cubic-bezier(.2,.75,.25,1),box-shadow .72s cubic-bezier(.2,.82,.2,1),border-color .42s ease;transition-delay:calc(var(--suite-index,0) * 75ms)}
+ .suite-motion-ready .modules-section .capability-group.suite-visible{opacity:1;transform:translate3d(0,0,0) scale(1)}
+ .suite-motion-ready .modules-section .capability-group.suite-visible:hover,.suite-motion-ready .modules-section .capability-group.suite-visible:focus-within{transform:translate3d(0,-7px,0) scale(1)}
+}
+@media(max-width:760px){
+ .modules-section .capability-head::after{animation-duration:32s}
+ .modules-section .capability-icon{animation-duration:7s}
+ .modules-section .capability-links>a:hover{transform:translateX(2px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .modules-section .capability-head::after,.modules-section .capability-icon{animation:none!important}
+ .modules-section .capability-group{will-change:auto}
+}
