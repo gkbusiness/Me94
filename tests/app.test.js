@@ -200,7 +200,7 @@ test("Website Project Studio provides a guided, secure project request journey",
   const script = read("assets/website-orders.js");
   const styles = read("assets/website-orders.css");
   assert.match(page, /STEP 01 OF 04/);
-  assert.match(page, /Website goals &amp; pages/);
+  assert.match(script, /Website goals & pages/);
   assert.match(page, /PROJECT SCOPE CHECKLIST/);
   assert.match(page, /id="briefReviewContent"/);
   assert.match(page, /id="myProjects"/);
