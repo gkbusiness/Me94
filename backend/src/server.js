@@ -11,6 +11,7 @@ import rateLimit from "express-rate-limit";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { registerBusinessRoutes } from "./business-routes.js";
+import { registerWebsiteOrderRoutes, registerRazorpayWebhook } from "./website-orders.js";
 
 const { Pool } = pg;
 const app = express();
@@ -36,6 +37,8 @@ app.use(cors({
   methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type"]
 }));
+// Verify payment webhook signatures against the original request bytes.
+registerRazorpayWebhook(app, { pool });
 app.use(express.json({ limit: "16kb" }));
 
 const PgStore = connectPgSimple(session);
@@ -92,6 +95,7 @@ async function requireMembership(req, res, next) {
 }
 
 registerBusinessRoutes(app, { pool, requireAuth, requireMembership });
+registerWebsiteOrderRoutes(app, { pool, requireAuth, requireMembership });
 // Serve the product UI and API from one origin in production.
 app.use("/assets", express.static(path.join(REPOSITORY_ROOT, "assets"), {
   fallthrough: false,
