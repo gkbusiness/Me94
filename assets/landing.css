@@ -738,3 +738,30 @@ body{overflow-x:hidden}
 .support-hub-note{font-size:10px;line-height:1.7;color:#879389;margin-top:20px}
 @media(max-width:1000px){.support-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.support-hub{padding:68px 0}.support-hub-head{grid-template-columns:1fr;gap:18px;margin:22px 0 26px}.support-hub-grid{grid-template-columns:1fr}.support-hub-card{min-height:220px;padding:20px}}
+
+
+/* BUSINESSOS — five consolidated platform pillars */
+.pillar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.pillar-card{display:flex;flex-direction:column;min-height:310px;padding:25px 24px 22px;border:1px solid #e2e9df;border-radius:18px;background:linear-gradient(155deg,#fff 0%,#f8faf6 100%);box-shadow:0 12px 35px rgba(28,55,36,.045);transition:transform .28s,border-color .28s,box-shadow .28s;position:relative;overflow:hidden}
+.pillar-card:before{content:'';position:absolute;width:190px;height:190px;border-radius:50%;background:#eaf2e5;right:-100px;top:-110px;transition:transform .35s}
+.pillar-card:hover{transform:translateY(-6px);border-color:#c7d8c2;box-shadow:0 22px 50px rgba(28,55,36,.1)}
+.pillar-card:hover:before{transform:scale(1.5)}
+.pillar-card-top{display:flex;align-items:center;gap:12px;margin-bottom:28px;position:relative}
+.pillar-card-icon{width:44px;height:44px;border-radius:13px;background:#edf4e9;display:grid;place-items:center;color:#365e3d;font-size:22px}
+.pillar-card-index{font-size:9px;letter-spacing:.12em;color:#829184;font-weight:800}
+.pillar-card-arrow{margin-left:auto;font-size:18px;color:#547557}
+.pillar-card>small{font-size:9px;letter-spacing:.12em;color:#718675;font-weight:800;position:relative}
+.pillar-card h3{font:700 clamp(21px,2vw,27px)/1.15 Manrope,sans-serif;letter-spacing:-.045em;margin:12px 0 10px;position:relative}
+.pillar-card p{font-size:12px;line-height:1.8;color:#748076;margin:0 0 24px;position:relative}
+.pillar-card-bottom{margin-top:auto;padding-top:16px;border-top:1px solid #e9eee7;display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative}
+.pillar-card-bottom span{font-size:10px;color:#829184}.pillar-card-bottom b{font-size:10px;color:#31583a}
+.pillar-page .pillar-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:26px}
+.pillar-page .pillar-meta span{padding:9px 11px;border:1px solid #dfe8dc;border-radius:30px;background:#fff;color:#64796a;font-size:8px;font-weight:800;letter-spacing:.1em}
+.pillar-page .pillar-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pillar-page .suite-feature{min-height:230px}
+.pillar-page .pillar-source-links{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pillar-page .pillar-source-links a{display:flex;align-items:center;text-transform:capitalize}
+.pillar-page .pillar-cta-note{margin-top:22px}.pillar-page .pillar-cta-note a{color:#dcebd8;text-decoration:underline}
+@media(max-width:900px){.pillar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pillar-page .pillar-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.pillar-grid{grid-template-columns:1fr;gap:13px}.pillar-card{min-height:0;padding:22px}.pillar-card-top{margin-bottom:20px}.pillar-page .pillar-feature-grid{grid-template-columns:1fr 1fr}.pillar-page .suite-feature{min-height:230px}.pillar-page .pillar-source-links{grid-template-columns:1fr}.pillar-page .pillar-meta span{font-size:7px}}
+@media(max-width:380px){.pillar-page .pillar-feature-grid{grid-template-columns:1fr}.pillar-page .suite-feature{min-height:0}}
