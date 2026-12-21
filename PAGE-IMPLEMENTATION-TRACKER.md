@@ -23,8 +23,8 @@ Updated: 2026-12-21
 | 11 | Portfolio Detail | `/portfolio-detail` | 01 Public BusinessOS Website | Code Present | Planned — not implemented |
 | 12 | Case Studies | `/case-studies` | 01 Public BusinessOS Website | Code Present | Planned — not implemented |
 | 13 | Case Study Detail | `/case-study-detail` | 01 Public BusinessOS Website | Code Present | Planned — not implemented |
-| 14 | Experience Center | `/experience-center` | 01 Public BusinessOS Website | Code Present | Planned — not implemented |
-| 15 | Demo Gallery | `/demo-gallery` | 01 Public BusinessOS Website | Code Present | Planned — not implemented |
+| 14 | Experience Center | `/experience-center` | 01 Public BusinessOS Website | Code Present | Implemented as experience-center.html; public catalogue starter scope |
+| 15 | Demo Gallery | `/demo-gallery` | 01 Public BusinessOS Website | Code Present | Consolidated into experience-center.html; separate route not built |
 | 16 | Feature Explorer | `/feature-explorer` | 01 Public BusinessOS Website | Code Present | Planned — not implemented |
 | 17 | Compare Plans | `/compare-plans` | 01 Public BusinessOS Website | Code Present | Planned — not implemented |
 | 18 | Request a Website | `/request-a-website` | 01 Public BusinessOS Website | Code Present | Planned — not implemented |
