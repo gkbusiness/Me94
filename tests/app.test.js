@@ -99,7 +99,7 @@ test("core operations modules are integrated into the main workspace", () => {
   assert.match(workspaceJs, /function saveResource/);
 });
 
-test("public navigation opens the workspace rather than a page directory", () => {
+test("public navigation links to dedicated suite pages and the workspace", () => {
   assert.match(landing, /href="app\.html">Workspace/);
   assert.doesNotMatch(landing, /All 561 pages/);
 });
