@@ -103,3 +103,12 @@ WhatsApp click-to-chat; lead capture & CRM sync; smart contact routing; callback
 - Each selected tool now has a detailed guide describing its purpose, what to enter, expected output and explicit limitations, alongside its existing interactive browser-side controls.
 - Existing 26 tool behaviours remain in `assets/experience-lab.js`; the new page presentation and guide layer are in `assets/experience-lab-page.js` and `assets/experience-lab-page.css`.
 - Tool outputs remain concept previews/local browser interactions. No new live AI, third-party integrations, domain checks, server-side saves, booking, payments or support service is implied.
+
+
+## Special Features experience — 21 December 2026
+- Added a dedicated **Special Features** destination at `special-features.html`, linked directly from the Experience Center navigation and a colourful feature-discovery banner.
+- The catalogue contains **95 feature concepts across 10 collections**: Business Worlds; Website & Design Studio; Customer & Growth; Finance & Commerce; Team & Operations; AI & Automation; Mobile & Customer Experience; Governance & Enterprise; Learning & Conversion; Design, Content & Productivity.
+- Each feature has a dedicated dynamic detail workspace with Overview, Workflow, Configuration and Readiness guides; purpose, benefit, experience type, capabilities, example, outputs, settings, dependencies and limitations are explained.
+- Each detail workspace includes editable sample scenario/role/mode fields, a local concept-run action, reset, related capabilities and local save/favorite behavior. It does not call external services or mutate real business records.
+- Added responsive, multi-accent styling (blue, violet, teal, pink and orange families), searchable cards, collection filters, alphabetical sorting and reduced-motion support.
+- Added the page and assets to the service-worker shell. The new catalogue remains an experience/discovery layer; feature cards are not claims of production implementation. Production readiness requires approved requirements, secure backend/integration work where applicable, permissions, tests, accessibility and release verification.
