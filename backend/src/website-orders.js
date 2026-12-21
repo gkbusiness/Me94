@@ -38,6 +38,7 @@ function safeEqualHex(expected,actual){
 }
 function platformOperator(pool){
   return async(req,res,next)=>{
+    if(req.session.portal!=="admin")return res.status(403).json({error:"admin_portal_required"});
     const allowlist=new Set((process.env.PLATFORM_OPERATOR_EMAILS||"").split(",").map(x=>x.trim().toLowerCase()).filter(Boolean));
     if(!allowlist.size)return res.status(503).json({error:"platform_operator_access_not_configured"});
     try{
