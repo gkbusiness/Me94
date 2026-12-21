@@ -191,7 +191,7 @@ export function registerBusinessRoutes(app, { pool, requireAuth, requireMembersh
       try{
         const v=parsed.data;
         const names=columns.map(x=>x[0]);
-        const vals=columns.map(x=>v[x[1]]);
+        const vals=columns.map(x=>v[x[1]] ?? (["issueDate","expenseDate"].includes(x[1]) ? new Date().toISOString().slice(0,10) : null));
         const params=vals.map((_,i)=>`$${i+3}`);
         const result=await pool.query(`INSERT INTO ${table} (organization_id,${names.join(",")},created_by) VALUES ($1,${params.join(",")},$2) RETURNING *`,[req.organizationId,req.session.userId,...vals]);
         await audit(pool,req,`${path}.created`,path,result.rows[0].id);
@@ -235,7 +235,7 @@ export function registerBusinessRoutes(app, { pool, requireAuth, requireMembersh
       const paid=await client.query("SELECT COALESCE(sum(amount),0) AS amount FROM invoice_payments WHERE invoice_id=$1 AND organization_id=$2",[req.params.id,req.organizationId]);
       const remaining=Number(invoice.rows[0].total)-Number(paid.rows[0].amount);
       if(parsed.data.amount>remaining){await client.query("ROLLBACK");return res.status(409).json({error:"payment_exceeds_balance",remaining});}
-      const payment=await client.query("INSERT INTO invoice_payments (organization_id,invoice_id,amount,payment_date,method,reference,created_by) VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING *",[req.organizationId,req.params.id,parsed.data.amount,parsed.data.paymentDate||null,parsed.data.method,parsed.data.reference,req.session.userId]);
+      const payment=await client.query("INSERT INTO invoice_payments (organization_id,invoice_id,amount,payment_date,method,reference,created_by) VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING *",[req.organizationId,req.params.id,parsed.data.amount,parsed.data.paymentDate||new Date().toISOString().slice(0,10),parsed.data.method,parsed.data.reference,req.session.userId]);
       const newPaid=Number(paid.rows[0].amount)+parsed.data.amount;
       const status=newPaid>=Number(invoice.rows[0].total)?"paid":"partially_paid";
       await client.query("UPDATE invoices SET status=$3,updated_at=now() WHERE id=$1 AND organization_id=$2",[req.params.id,req.organizationId,status]);
