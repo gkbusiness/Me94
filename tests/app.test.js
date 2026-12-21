@@ -180,3 +180,16 @@ test("Experience Center exposes a dedicated Special Features library", () => {
 test("PWA offline shell includes Special Features route and assets", () => {
   for (const asset of ["./special-features.html","./assets/special-features.css","./assets/special-features.js"]) assert.ok(serviceWorker.includes(asset), "Missing offline asset: " + asset);
 });
+
+
+test("Website Experience Editor exposes live editing, media, section controls and local export", () => {
+  const studio = read("assets/experience-live-studio.js");
+  const styles = read("assets/experience-live-studio.css");
+  const experience = read("experience-center.html");
+  for (const feature of ["data-editor-tab","serviceTitles","heroImage","showServices","showAbout","showCta","data-action=\\\"save\\\"","data-action=\\\"export\\\"","businessos-experience-draft","ecHeroUpload","FileReader","data-device","data-page"]) assert.ok(studio.includes(feature), "Missing editor capability: " + feature);
+  assert.match(styles, /\.ec-editor-panel/);
+  assert.match(styles, /@media\(max-width:760px\)/);
+  assert.match(styles, /prefers-reduced-motion/);
+  assert.match(experience, /experience-live-studio\.css\?v=live-3/);
+  assert.match(experience, /experience-live-studio\.js\?v=live-3/);
+});
