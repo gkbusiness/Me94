@@ -18,12 +18,12 @@ const styles=[["editorial","Editorial & Story-led","Expressive type, large image
 const categoryIcons={restaurant:"✳",decor:"✿",salon:"✦",retail:"◇",coaching:"▤",photo:"▣",property:"⌂",agency:"✳",local:"⌁",events:"◈"};
 const photoSets={
 restaurant:{hero:"photo-1517248135467-4c7edcad34c4",home:"photo-1414235077428-338989a2e8c0",campaign:"photo-1559339352-11d035aa65de",gallery:"photo-1515003197210-e0cd7184f8b5"},
-decor:{hero:"photo-1519741497674-611481863552",home:"photo-1519225421980-888cb",campaign:"photo-1464366400600-7168b8af9bc3",gallery:"photo-1465495976277-4387d4b0e4a6"},
+decor:{hero:"photo-1519741497674-611481863552",home:"photo-1464366400600-7168b8af9bc3",campaign:"photo-1464366400600-7168b8af9bc3",gallery:"photo-1465495976277-4387d4b0e4a6"},
 salon:{hero:"photo-1560066984-138dadb4c035",home:"photo-1522337360788-8b13dee7a37e",campaign:"photo-1600948836101-f9ffda59d250",gallery:"photo-1521590832167-7bcbfaa6381f"},
 retail:{hero:"photo-1441986300917-64674bd600d8",home:"photo-1490481651871-ab68de25d43d",campaign:"photo-1542291026-7eec264c27ff",gallery:"photo-1523275335684-37898b6baf30"},
 coaching:{hero:"photo-1523050854058-8df90110c9f1",home:"photo-1509062522246-3755977927d7",campaign:"photo-1434030216411-0b793f4b4173",gallery:"photo-1503676260728-1c00da094a0b"},
 photo:{hero:"photo-1516035069371-29a1b244cc32",home:"photo-1492691527719-9d1e07e534b4",campaign:"photo-1452587925148-ce544e77e70d",gallery:"photo-1500530855697-b586d89ba3ee"},
-property:{hero:"photo-1600598632811-8c",home:"photo-1600607687939-ce8a6c25118c",campaign:"photo-1600566753086-00f18fb6b3ea",gallery:"photo-1600210492486-724fe5c67fb0"},
+property:{hero:"photo-1600607687939-ce8a6c25118c",home:"photo-1600607687939-ce8a6c25118c",campaign:"photo-1600566753086-00f18fb6b3ea",gallery:"photo-1600210492486-724fe5c67fb0"},
 agency:{hero:"photo-1497366754035-f200968a6e72",home:"photo-1497366811353-6870744d04b2",campaign:"photo-1552664730-d307ca884978",gallery:"photo-1524758631624-e2822e304c36"},
 local:{hero:"photo-1621905251918-48416bd8575a",home:"photo-1581578731548-c64695cc6952",campaign:"photo-1504307651254-35680f356dfd",gallery:"photo-1581092921461-eab62e97a780"},
 events:{hero:"photo-1519167758481-83f550bb49b3",home:"photo-1507504031003-b417219a0a33",campaign:"photo-1511795409834-ef04bbd61622",gallery:"photo-1464366400600-7168b8af9bc3"}
