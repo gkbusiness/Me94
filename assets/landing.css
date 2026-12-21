@@ -685,3 +685,31 @@ body{overflow-x:hidden}
  .faq-bottom-cta .button{width:100%;justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){.faq-aside-link,.faq-list details,.faq-list summary{transition:none}}
+
+
+/* Parallel scroll-linked suite-card motion */
+.modules-section .capability-group{
+  --suite-scroll-progress:0;
+  translate:0 calc((1 - var(--suite-scroll-progress)) * 13px);
+  scale:calc(1 - (var(--suite-scroll-progress) * .012));
+  transform-origin:center top;
+  backface-visibility:hidden;
+}
+.modules-section .capability-head h3{
+  font-size:clamp(22px,2.15vw,27px);
+  line-height:1.16;
+  letter-spacing:-.65px;
+}
+@media(max-width:760px){
+  .modules-section .capability-head h3{
+    font-size:20px;
+    line-height:1.18;
+  }
+  .modules-section .capability-group{
+    scale:calc(1 - (var(--suite-scroll-progress) * .008));
+    translate:0 calc((1 - var(--suite-scroll-progress)) * 8px);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .modules-section .capability-group{translate:none;scale:1}
+}
