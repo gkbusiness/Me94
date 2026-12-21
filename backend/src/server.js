@@ -98,6 +98,7 @@ async function requireMembership(req, res, next) {
       [req.params.organizationId, req.session.userId]
     );
     if (!result.rowCount) return res.status(404).json({ error: "organization_not_found" });
+    if (!["owner", "admin"].includes(result.rows[0].role)) return res.status(403).json({ error: "owner_permission_required" });
     req.organizationId = req.params.organizationId;
     req.organizationRole = result.rows[0].role;
     next();
