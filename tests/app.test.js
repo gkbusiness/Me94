@@ -79,3 +79,10 @@ test("public navigation opens the workspace rather than a page directory", () =>
   assert.match(landing, /href="app\.html">Workspace/);
   assert.doesNotMatch(landing, /All 561 pages/);
 });
+
+
+test("dashboard never presents hard-coded revenue as real workspace data", () => {
+  assert.match(workspace, /id="revenueMetric"/);
+  assert.doesNotMatch(workspace, /₹4,82,500|12\.8%/);
+  assert.match(workspaceJs, /state\.report\?money\(state\.report\.invoiced\)/);
+});
