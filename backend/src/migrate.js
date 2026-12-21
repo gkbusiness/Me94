@@ -13,7 +13,7 @@ try {
     applied_at timestamptz NOT NULL DEFAULT now()
   )`);
   const directory = new URL("../migrations/", import.meta.url);
-  const files = (await readdir(directory)).filter(name => /^\\d+_[a-z0-9_-]+\\.sql$/.test(name)).sort();
+  const files = (await readdir(directory)).filter(name => /^\d+_[a-z0-9_-]+\.sql$/.test(name)).sort();
   for (const filename of files) {
     const already = await pool.query("SELECT 1 FROM schema_migrations WHERE filename=$1", [filename]);
     if (already.rowCount) continue;
