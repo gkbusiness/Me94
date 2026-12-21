@@ -1,0 +1,146 @@
+/* BusinessOS Unified Premium UI System
+   Shared visual layer for public pages, Experience Center, portals and platform pages.
+   Intent: preserve existing markup and workflows while aligning visual quality. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root{
+  color-scheme:light;
+  --bos-ink:#17251e;
+  --bos-ink-soft:#30443a;
+  --bos-muted:#718077;
+  --bos-subtle:#96a198;
+  --bos-line:#e5ebe3;
+  --bos-line-strong:#d6e1d3;
+  --bos-canvas:#f6f8f4;
+  --bos-surface:#ffffff;
+  --bos-surface-soft:#f8faf7;
+  --bos-brand:#315f43;
+  --bos-brand-dark:#1f4932;
+  --bos-brand-deep:#173b32;
+  --bos-brand-soft:#edf4e9;
+  --bos-accent:#c8e69a;
+  --bos-radius-sm:10px;
+  --bos-radius-md:16px;
+  --bos-radius-lg:22px;
+  --bos-shadow-sm:0 2px 8px rgba(24,48,31,.035);
+  --bos-shadow-md:0 14px 36px rgba(24,48,31,.075);
+  --bos-shadow-lg:0 28px 70px rgba(24,48,31,.12);
+  --bos-ease:cubic-bezier(.2,.75,.25,1);
+}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{font-family:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--bos-ink);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6,.brand,.button,.primary-button,.secondary-button,.nav-link{font-family:'Manrope','DM Sans',sans-serif}
+::selection{background:#dceecf;color:#173b32}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #9bc875!important;outline-offset:3px!important}
+a{transition:color .2s ease}
+button{font-family:inherit}
+img{max-width:100%}
+hr{border:0;border-top:1px solid var(--bos-line)}
+/* Shared navigation: horizontal, calm and compact; never introduces a sidebar. */
+.site-header,.topbar{border-bottom:1px solid rgba(220,230,218,.85);box-shadow:0 5px 24px rgba(24,48,31,.035);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.site-header{background:rgba(255,255,255,.94)}
+.topbar{background:rgba(255,255,255,.96)}
+.brand,.brand-mark,.brand-symbol{transition:transform .25s var(--bos-ease)}
+.brand:hover .brand-symbol,.brand:hover .brand-mark{transform:rotate(-5deg) scale(1.04)}
+.desktop-nav a,.primary-nav a,.nav-link{transition:color .2s ease,border-color .2s ease,background .2s ease}
+.desktop-nav a:hover,.primary-nav a:hover,.nav-link:hover{color:var(--bos-brand)!important}
+.menu-toggle,.language,.header-login,.icon-button,.workspace-switch{transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.menu-toggle:hover,.language:hover,.icon-button:hover,.workspace-switch:hover{transform:translateY(-1px)}
+.mobile-menu{box-shadow:var(--bos-shadow-lg);border:1px solid var(--bos-line);border-radius:0 0 18px 18px}
+/* Buttons and interactive controls. */
+.button,.primary-button,.secondary-button,.header-login,.action-button,.cta-button{
+  transition:transform .22s var(--bos-ease),box-shadow .22s ease,background .22s ease,border-color .22s ease,color .22s ease;
+}
+.button:hover,.primary-button:hover,.secondary-button:hover,.action-button:hover,.cta-button:hover{transform:translateY(-2px)}
+.button-dark,.primary-button{box-shadow:0 7px 18px rgba(31,73,50,.13)}
+.button-dark:hover,.primary-button:hover{box-shadow:0 12px 26px rgba(31,73,50,.19)}
+input,select,textarea{font:inherit;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+input:focus,select:focus,textarea:focus{border-color:#86ad76!important;box-shadow:0 0 0 4px rgba(134,173,118,.13)!important;outline:none}
+input::placeholder,textarea::placeholder{color:#a1aaa2}
+/* Public marketing site section rhythm and editorial hierarchy. */
+.section-wrap{width:min(1240px,calc(100% - 64px));margin-inline:auto}
+.section-kicker{color:#78877c;letter-spacing:.14em}
+.section-kicker span:first-child{color:var(--bos-brand);font-weight:800}
+.hero{isolation:isolate}
+.hero h1,.modules-heading h2,.intro-grid h2,.workflow-grid h2,.experience-grid h2,.principles-grid h2,.support-hub-head h2,.faq-intro h2{
+  text-wrap:balance;letter-spacing:-.065em;
+}
+.hero-lede,.intro-grid>div>p,.workflow-grid>div>p,.modules-heading>p,.experience-grid>div>p,.support-hub-head>p,.faq-intro>p{
+  text-wrap:pretty;line-height:1.85;
+}
+.hero-actions .button{min-height:48px}
+.hero-art{transform:translateZ(0)}
+.preview-window,.flow-card,.pillar-card,.support-hub-card,.solution-grid>a,.feature-band article,.experience-cards article{
+  transition:transform .32s var(--bos-ease),box-shadow .32s ease,border-color .32s ease,background .32s ease;
+}
+.pillar-card,.support-hub-card,.solution-grid>a,.feature-band article{
+  border-color:var(--bos-line);
+}
+.pillar-card:hover,.support-hub-card:hover,.solution-grid>a:hover,.feature-band article:hover{
+  transform:translateY(-5px);box-shadow:var(--bos-shadow-md);border-color:#cbdcc5;
+}
+.pillar-card:focus-visible,.support-hub-card:focus-visible,.solution-grid>a:focus-visible{outline-offset:5px}
+.pillar-card h3,.support-hub-card b,.solution-grid>a b{letter-spacing:-.035em}
+.experience-section{overflow:hidden}
+.experience-cards article:hover{transform:translateX(5px);border-color:#cbdcc5}
+.faq-item,.faq-list details{transition:border-color .2s ease,background .2s ease}
+.faq-item:hover,.faq-list details:hover{border-color:#cfddca}
+.site-footer,.footer{border-top:1px solid var(--bos-line)}
+/* Experience Center and special feature cards. */
+.experience-intro,.experience-controls,.experience-preview-wrap,.demo-card,.feature-card,.special-feature-card{
+  border-color:var(--bos-line);
+  box-shadow:var(--bos-shadow-sm);
+}
+.experience-controls,.experience-preview-wrap{border-radius:var(--bos-radius-md)}
+.demo-card,.feature-card,.special-feature-card{transition:transform .28s var(--bos-ease),box-shadow .28s ease,border-color .28s ease}
+.demo-card:hover,.feature-card:hover,.special-feature-card:hover{transform:translateY(-4px);box-shadow:var(--bos-shadow-md);border-color:#cfddca}
+.modal{border:1px solid var(--bos-line);border-radius:20px;box-shadow:var(--bos-shadow-lg)}
+.toast{box-shadow:var(--bos-shadow-md)}
+/* Platform detail pages: consistent premium content cards and readable text. */
+.page-hero,.platform-hero,.detail-hero{position:relative}
+.page-hero h1,.platform-hero h1,.detail-hero h1{letter-spacing:-.06em;text-wrap:balance}
+.feature-grid,.platform-grid,.detail-grid{gap:16px}
+.feature-card,.platform-card,.detail-card{border:1px solid var(--bos-line);border-radius:var(--bos-radius-md);background:#fff;box-shadow:var(--bos-shadow-sm)}
+/* Owner, admin and customer workspaces. */
+.page-shell{max-width:1440px}
+.metric-card,.panel,.module-card,.resource-card,.project-record,.dashboard-quick-row{
+  border-color:var(--bos-line)!important;
+  box-shadow:var(--bos-shadow-sm);
+  transition:transform .25s var(--bos-ease),box-shadow .25s ease,border-color .25s ease;
+}
+.metric-card:hover,.resource-card:hover,.project-record:hover{border-color:#cfddca!important;box-shadow:var(--bos-shadow-md)}
+.panel{border-radius:var(--bos-radius-md)}
+.module-card{border-radius:var(--bos-radius-md)}
+.module-card:hover{box-shadow:var(--bos-shadow-md)}
+.dashboard-heading h1,.page-heading h1{letter-spacing:-.06em}
+.table-toolbar input,table th,table td{font-family:'DM Sans',sans-serif}
+table{border-collapse:separate;border-spacing:0}
+thead th:first-child{border-radius:9px 0 0 0}
+thead th:last-child{border-radius:0 9px 0 0}
+tbody tr{transition:background .16s ease}
+tbody tr:hover{background:#f8faf6}
+.status-tag,.customer-status,.health-pill{font-weight:700;letter-spacing:.01em}
+.empty-state{border:1px dashed var(--bos-line-strong);border-radius:var(--bos-radius-md);background:var(--bos-surface-soft)}
+/* Sign-in, activation and customer-facing forms. */
+.auth-card,.sign-in-card,.login-card,.portal-card{border:1px solid var(--bos-line);border-radius:22px;box-shadow:var(--bos-shadow-md)}
+/* Mobile polish: preserve content, improve tap targets and prevent overflow. */
+@media(max-width:760px){
+  html{scroll-padding-top:78px}
+  .section-wrap{width:calc(100% - 38px)}
+  .hero-actions{gap:10px}
+  .hero-actions .button{min-height:46px}
+  .desktop-nav{display:none}
+  .mobile-menu a{min-height:46px;display:flex;align-items:center}
+  .page-shell{overflow-x:clip}
+  .panel,.metric-card,.module-card{min-width:0}
+}
+@media(max-width:420px){
+  .section-wrap{width:calc(100% - 30px)}
+  .hero-actions{align-items:stretch}
+  .hero-actions .button{justify-content:center}
+  .section-kicker{gap:10px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
