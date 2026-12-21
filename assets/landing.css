@@ -537,3 +537,14 @@ body{overflow-x:hidden}
 @media(prefers-reduced-motion:reduce){
   .modules-section .capability-group{position:relative;top:auto;z-index:auto}
 }
+
+
+/* Refined layered stack: preserve a visible slice of every preceding suite card */
+.modules-section .capability-group{
+  top:calc(96px + var(--suite-stack-index,0) * 24px);
+}
+@media(max-width:760px){
+  .modules-section .capability-group{
+    top:calc(78px + var(--suite-stack-index,0) * 18px);
+  }
+}
