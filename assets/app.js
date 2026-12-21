@@ -197,6 +197,58 @@
   $("#customerForm").addEventListener("submit",event=>{event.preventDefault();addCustomer(event.currentTarget);});
   $("#taskForm").addEventListener("submit",event=>{event.preventDefault();addTask(event.currentTarget);});
   $("#customerSearch").addEventListener("input",renderCustomers);
+
+  const experienceDomains = [
+    ["Platform & identity","Accounts, organizations, branches, teams, roles, permissions and audit","Foundation"],
+    ["CRM & sales","Leads, contacts, accounts, pipelines, activities, quotes and orders","API foundation"],
+    ["Projects & delivery","Projects, milestones, tasks, assignments, comments and files","API foundation"],
+    ["Finance & billing","Invoices, payments, expenses, subscriptions, taxes and reconciliation","API foundation"],
+    ["Commerce & inventory","Catalogues, products, stock, vendors, fulfillment and returns","API foundation"],
+    ["Customer experience","Customer portal, service requests, feedback and communication","Planned"],
+    ["People & HR","Staff lifecycle, attendance, onboarding, payroll and performance","API foundation"],
+    ["Support & success","Tickets, SLA, knowledge base, help center and retention","API foundation"],
+    ["Website & digital studio","Visual site builder, pages, forms, assets, SEO and publishing","Planned"],
+    ["Domains & hosting","Domain connect, DNS, SSL, hosting, deployments and rollback","Planned"],
+    ["Marketing & growth","Campaigns, social calendar, lead capture, referrals and offers","API foundation"],
+    ["Analytics & intelligence","Dashboards, funnels, attribution, reports and exports","API foundation"],
+    ["AI platform","Provider-neutral AI, local models, assistants and guarded tools","Planned"],
+    ["Automation engine","Triggers, schedules, approvals, retries and run history","Planned"],
+    ["Academy & learning","Courses, lessons, quizzes, SOPs and certifications","Planned"],
+    ["Experience Center","Discovery, design previews, comparisons and impact labs","Interactive preview"],
+    ["Motion & design system","Design tokens, components, motion presets and accessibility","Planned"],
+    ["Enterprise governance","Policies, audit exports, retention, legal hold and SSO","Planned"],
+    ["Developer platform","API keys, webhooks, SDKs, OpenAPI and sandbox","Planned"],
+    ["Infrastructure & security","Backups, restore, observability, incident and security controls","Planned"]
+  ];
+  const experienceLabs = [
+    ["Discover","Industry, category, business goals and opportunities"],
+    ["Experience","Owner, admin, staff, customer and public journeys"],
+    ["Design","Layouts, components, spacing and visual systems"],
+    ["Feature","Modules, workflows, roles and integrations"],
+    ["Impact","KPIs, outcomes, adoption and business value"],
+    ["Compare","Compare industries, designs, plans and experiences"],
+    ["Quality","Accessibility, responsiveness and usability checks"],
+    ["Project","Scope, delivery phases and implementation map"],
+    ["Motion","Transitions, feedback, animation and reduced motion"],
+    ["Opportunity","Gaps, recommendations and next-best capabilities"]
+  ];
+  function renderExperience(){
+    $("#ecosystemGrid").innerHTML=experienceDomains.map(([name,desc,status])=>`<article class="ecosystem-card"><span class="ecosystem-status">${status}</span><h3>${name}</h3><p>${desc}</p></article>`).join("");
+    $("#experienceLabs").innerHTML=experienceLabs.map(([name,desc],i)=>`<article class="lab-card"><span>0${i+1}</span><h3>${name}</h3><p>${desc}</p></article>`).join("");
+  }
+  function updateExperience(){
+    const industry=$("#expIndustry").value,audience=$("#expAudience").value,device=$("#expDevice").value,style=$("#expStyle").value;
+    const preview=$("#experiencePreview");preview.dataset.device=device;preview.dataset.style=style;
+    $("#expPreviewLabel").textContent=audience+" · "+device[0].toUpperCase()+device.slice(1);
+    const titles={"Owner dashboard":"Good morning, Gangaram.","Admin workspace":"Your organisation, in control.","Staff workspace":"Your work for today.","Customer portal":"Welcome back.","Public website":"A better way to run your business.","Industry dashboard":industry+" at a glance."};
+    $("#previewHeading").textContent=titles[audience]||"Your business, in one clear view.";
+    preview.dataset.industry=industry;
+  }
+  ["expIndustry","expAudience","expDevice","expStyle","expLanguage"].forEach(id=>$("#"+id).addEventListener("change",updateExperience));
+  $("[data-exp-color]").forEach(button=>button.addEventListener("click",()=>{$("[data-exp-color]").forEach(x=>x.classList.toggle("selected",x===button));$("#experiencePreview").dataset.color=button.dataset.expColor;}));
+  $("#expReset").addEventListener("click",()=>{$("#expIndustry").selectedIndex=0;$("#expAudience").selectedIndex=0;$("#expDevice").value="desktop";$("#expStyle").value="editorial";$("#expLanguage").selectedIndex=0;$("[data-exp-color]").forEach(x=>x.classList.toggle("selected",x.dataset.expColor==="forest"));$("#experiencePreview").dataset.color="forest";updateExperience();});
+  renderExperience();updateExperience();
+
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("./service-worker.js").catch(() => {
