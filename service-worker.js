@@ -1,10 +1,11 @@
 "use strict";
-const CACHE_NAME = "businessos-shell-v3";
+const CACHE_NAME = "businessos-shell-v4";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./app.html",
   "./assets/styles.css",
+  "./assets/workspace-premium-v3.css",
   "./assets/landing.css",
   "./assets/app.js",
   "./assets/landing.js",
@@ -44,6 +45,20 @@ self.addEventListener("fetch", event => {
           return response;
         })
         .catch(() => caches.match(request).then(cached => cached || caches.match("./index.html")))
+    );
+    return;
+  }
+
+  const isVersionedAppAsset = /\\.(css|js)$/.test(url.pathname);
+  if (isVersionedAppAsset) {
+    event.respondWith(
+      fetch(request).then(response => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+        }
+        return response;
+      }).catch(() => caches.match(request))
     );
     return;
   }
