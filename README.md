@@ -125,3 +125,11 @@ The restricted team queue is available on the same portal to authenticated users
 A server-side Razorpay adapter is included. It creates provider orders only from the quotation stored by the server, verifies the checkout signature, checks that the provider reports the payment as captured, and verifies raw-body webhook signatures while deduplicating provider event IDs. Required server-only variables are `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, and `RAZORPAY_WEBHOOK_SECRET`. Configure them only in the API host's secret manager. Leave them empty to keep online checkout disabled. A responsible adult/business account holder must own and approve the merchant account, provider agreement and any live financial activity. No provider account or live payment setup is performed by this repository change.
 
 **Deployment boundary:** GitHub Pages hosts the static UI only. The order database, authenticated API, operator allowlist and payment webhook must be deployed on the separate Node/PostgreSQL host before customer requests or payments can work end-to-end. The repository code has not been tested with live merchant credentials; do not accept real customer payments until supervised test-mode, webhook, reconciliation, refund and security checks are completed.
+
+
+## Industry Experience Center and customer terms
+- Experience Center industry directory: 43 starter categories, each with category-specific content and four illustrative external photo placements.
+- Selectable direction count: 43 categories × 6 styles × 5 layouts × 10 page architectures = 12,900. This is a selection matrix, not a count of independently built production websites.
+- Public landing and Experience Center Support hubs link to current FAQs, website request portal, domain terms and product feedback. A staffed support-ticket inbox or response SLA is not active.
+- `terms.html` is a detailed draft template only. It contains placeholders and must be completed by the responsible adult/business owner and reviewed by a qualified Indian legal professional before it is used as a customer contract.
+- Domain guidance distinguishes registration from renewal, records the customer as registrant where possible, discloses registrar costs and does not promise expiry grace periods or recovery.
