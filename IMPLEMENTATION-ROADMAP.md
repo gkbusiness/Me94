@@ -3,31 +3,39 @@
 Dependency-driven delivery; do not skip security foundations.
 
 ## Phase 0 — Repository and product foundation
-Repository baseline, blueprint, architecture, requirements, security baseline, feature status and contribution workflow. Exit: documents align and owner reviews scope/open decisions.
+Initial baseline committed.
 
 ## Phase 1 — Technical proof-of-concept
-Compare frontend/API approaches; prove local Windows development and Android responsiveness; demonstrate Hindi/English switching, no-sidebar navigation, accessible forms/tables, migrations, API contract, CI and tests. Exit: stack/hosting decision recorded in ADR.
+Responsive bilingual no-sidebar web prototype, PWA and CI delivered. API stack selected as Node.js/Express with PostgreSQL.
 
 ## Phase 2 — Secure platform core
-PostgreSQL migrations; identity, sessions, recovery and MFA path; organizations/memberships; server-side RBAC and tenant context; audit, rate limits, secrets and backup/restore. Exit: auth and cross-tenant tests plus restore drill pass.
+- [x] Initial PostgreSQL schema for users, organizations, memberships, audit events and sessions.
+- [x] Argon2id password hashing and server-side PostgreSQL sessions.
+- [x] Register/login/logout and authenticated identity endpoints.
+- [x] Organization membership check on initial members endpoint.
+- [x] Initial auth validation, security headers, CORS/origin checks and rate limiting.
+- [ ] Email verification, password reset and MFA.
+- [ ] Invitations and complete role/permission management.
+- [ ] PostgreSQL row-level security and comprehensive cross-tenant denial tests.
+- [ ] Shared rate limiting, complete audit coverage, backup/restore drill.
+- [ ] API deployment, TLS, secret management and monitoring.
+
+Exit: auth, authorization and cross-tenant tests plus restore drill pass; production hosting is verified.
 
 ## Phase 3 — First useful workspace
-Owner/admin and staff workspaces; customers/leads/contacts; projects/tasks/comments; tenant-isolated files; search, notifications and export. Exit: bilingual mobile/desktop E2E passes.
+Owner/admin and staff workspaces; customers/leads/contacts; projects/tasks/comments; tenant-isolated files; search, notifications and export. Connect frontend to authenticated API only after the secure core passes.
 
 ## Phase 4 — Commercial operations
-Products/services, quotes, orders, invoices, expenses, hosted checkout, plan entitlements, verified webhooks, inventory and fulfillment. Exit: idempotency/reconciliation tests and tax/legal review.
+Products/services, quotes, orders, invoices, expenses, checkout, plan entitlements, webhooks, inventory and fulfillment.
 
 ## Phase 5 — Customer, content and growth
-Customer portal/support, website/content studio, forms/publishing, campaigns, communications, analytics, knowledge base and academy. Exit: permission/privacy/publishing rollback checks pass.
+Customer portal/support, website/content studio, forms/publishing, campaigns, communications, analytics, knowledge base and academy.
 
 ## Phase 6 — AI and automation
-Provider-neutral gateway, permission-scoped retrieval, tool allowlists, approvals, durable workflows, retries and monitoring. Exit: no unapproved consequential action; abuse and data-boundary tests pass.
+Provider-neutral gateway, permission-scoped retrieval, tool allowlists, approvals, durable workflows, retries and monitoring.
 
 ## Phase 7 — Enterprise readiness
-Multiple entities, advanced policies, SSO/SCIM where justified, retention/export, observability, incident response, disaster recovery, capacity and independent security assessment. Exit: operational readiness and owner release approval.
+Multiple entities, advanced policies, SSO/SCIM where justified, retention/export, observability, incident response, disaster recovery, capacity and independent security assessment.
 
-Work in small branches and reviewable commits. Keep a working release at each milestone. No production launch while P0 requirements remain open.
-
-
-## Current execution checkpoint — 2026-12-21
-Phase 0 documentation baseline is committed. Phase 1 has started with a responsive, light-first bilingual browser prototype, horizontal no-sidebar navigation, demo customer/task interactions and an initial Node/GitHub Actions check suite. This is a local prototype only: authentication, server persistence, tenant isolation and production hosting remain unimplemented. Automated checks have been authored but are not yet reported as passing until a workflow run confirms them.
+## Execution checkpoint — 2026-12-21
+The public GitHub Pages site remains a static prototype. The first backend foundation has been added on a separate branch: PostgreSQL schema, session-based authentication, organization creation/membership and local Docker Compose setup. It is not deployed or connected to the public frontend. Do not treat it as production-ready SaaS.

@@ -1,34 +1,29 @@
 # BusinessOS — Security and Privacy Baseline
 
-**Status:** required controls; this document does not prove they are implemented.
+**Status:** initial API controls implemented; production security gates remain open.
 
-## Identity and access
-Use a proven password hash (Argon2id preferred); never store plaintext/reversible passwords. Use Secure, HttpOnly, SameSite browser cookies; rotate sessions after login/privilege changes and revoke on logout/recovery. Support MFA and safe recovery. Enforce authorization on every request and job; default deny and least privilege.
+## Implemented in the initial API foundation
+- Argon2id password hashing; plaintext passwords are never stored.
+- Server-side PostgreSQL sessions; HttpOnly, SameSite cookies and session rotation on login.
+- Parameterized SQL and Zod validation on initial auth inputs.
+- Helmet security headers, configured CORS and mutation Origin checks.
+- Authentication rate limit for a single-process development server.
+- Membership verification before the initial organization-members listing endpoint.
+- Initial audit event for organization creation.
+
+## Required before production
+- Email verification, password reset, MFA and secure recovery.
+- Complete default-deny RBAC on every route, job and data operation.
+- PostgreSQL row-level security and comprehensive cross-tenant tests.
+- CSRF defense reviewed for deployment topology and all cookie-authenticated mutations.
+- Shared/distributed rate limiting; current in-memory limiter is not multi-instance safe.
+- Audit events for all sensitive changes and privileged access.
+- TLS, secret manager, dependency/secret scans, monitoring and incident response.
+- Private object storage, retention/export/deletion controls and tested encrypted backups.
+- Independent security review and remediation of critical/high findings.
 
 ## Tenant isolation
-Derive tenant context from verified membership. Scope every query, write, export, file, cache, notification and queued job. Never trust a client tenant ID without membership validation. Add cross-tenant denial tests for every resource. Audit platform support access.
 
-## Application and API
-Validate untrusted input; use CSRF protection where cookie-authenticated mutations require it; apply rate/request limits, secure headers and restrictive CORS. Use parameterized SQL, contextual output encoding and safe sanitization. Verify webhook signatures and make processing idempotent. Never expose stack traces or secrets.
-
-## Data and files
-TLS in transit; encryption at rest through platform/database/storage controls. Private object storage, short-lived signed links and tenant-scoped authorization. Define retention/export/correction/deletion. Keep production data out of fixtures/logs. Encrypt, restrict and restore-test backups.
-
-## AI and automation
-Treat prompts, retrieved documents and tool outputs as untrusted. Check user/tenant permissions before retrieval and tool execution. Use allowlists and least-privilege credentials. Require human approval for financial, external communication, deletion, publishing or permission changes. Avoid logging secrets or unnecessary personal data.
-
-## Supply chain and operations
-Pin/review dependencies; automate vulnerability alerts; run secret and dependency scans in CI. Store secrets in deployment secret stores and rotate exposures. Maintain audit logs, monitoring, incident response, rollback and tested recovery.
-
-## Release gates
-- [ ] Authentication/session tests pass.
-- [ ] Authorization covers each role/action.
-- [ ] Cross-tenant tests cover APIs, files, jobs, exports and caches.
-- [ ] Input validation, CSRF, XSS and rate limits reviewed.
-- [ ] Dependency/secret scans pass and findings triaged.
-- [ ] Backup restore drill complete.
-- [ ] AI tools have permission checks and approval gates.
-- [ ] Privacy, retention and deletion documented.
-- [ ] No unresolved critical/high issue without explicit risk sign-off.
+Derive tenant context from verified authenticated membership. Never trust a client tenant ID without membership validation. Scope every query, write, export, file, cache, notification and queued job. The initial members endpoint is only a first implementation example; it does not establish complete isolation.
 
 Do not claim penetration testing or compliance certification without a scoped assessment.
