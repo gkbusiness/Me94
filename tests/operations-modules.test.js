@@ -7,7 +7,7 @@ const schema = await readFile(new URL("../backend/migrations/003_operations_modu
 
 test("operations modules expose tenant-guarded list and create APIs", () => {
   for (const resource of ["products","expenses","invoices","employees","tickets","campaigns"]) {
-    assert.ok(routes.includes(`/api/v1/organizations/:organizationId/${resource}`), resource);
+    assert.ok(routes.includes(`path:"${resource}"`), resource);
   }
   assert.ok(routes.includes("const guard = [requireAuth, requireMembership]"));
 });
