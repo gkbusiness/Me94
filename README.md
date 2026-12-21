@@ -1,22 +1,45 @@
 # BusinessOS
 
-A planned modular, bilingual business operating system for small businesses through enterprise teams.
+A bilingual (Hindi + English), mobile-first business operations workspace. The current public release is an early browser-based prototype, not a production SaaS platform.
 
-**Current milestone: Phase 0 — project foundation.** This new repository does not yet contain a working application, backend, database, authentication, billing, AI integrations or production deployment.
+## Live demo
 
-## Non-negotiable product principles
-- Hindi + English through locale resources.
-- Premium light-first, responsive UI; optional dark mode.
-- **No sidebar anywhere** — use top navigation, tabs, breadcrumbs, command search, contextual panels and mobile bottom navigation.
-- Mobile-first for Android and polished on desktop.
+When the GitHub Pages deployment workflow succeeds, the static prototype is available at:
+
+**https://gkbusiness.github.io/Me94/**
+
+Deployment is automated by [Deploy BusinessOS to GitHub Pages](.github/workflows/deploy-pages.yml). Check [GitHub Actions](https://github.com/gkbusiness/Me94/actions) for the latest deployment result.
+
+## Current release scope
+
+- Responsive light-first interface with no sidebar.
+- English and Hindi interface switching.
+- Browser-local customer demo: create and search.
+- Browser-local task demo: create and complete/reopen.
+- Module catalogue preview.
+- Node syntax and basic behavior checks in GitHub Actions.
+
+## Important limitations
+
+This is a **demo prototype**. Customer and task data are stored in the current browser only. They are not synchronized across devices or users and should not be used for sensitive or production business records.
+
+Not yet implemented or production-verified: server API, persistent database, authentication, organization and tenant isolation, role-based authorization, billing, backups, AI execution, audit service, and production operations. Do not interpret the interface or roadmap as proof that these capabilities are available.
+
+## Product principles
+
+- Hindi + English.
+- Mobile-first, accessible, responsive UI; optional dark mode.
+- **No sidebar anywhere** — use top navigation, tabs, breadcrumbs and contextual panels.
 - Free/open-source-first dependencies; document paid services and alternatives.
-- Security, privacy, tenant isolation, accessibility and auditability from the beginning.
+- Security, privacy, tenant isolation, auditability and backups before production data.
 - Preserve working code and data; make incremental, reversible changes.
 
 ## Product scope
-Unified business workspace covering CRM, customers, staff, projects, tasks, orders, invoices, expenses, inventory, websites, marketing, learning, support, analytics, AI and automation. Enterprise scope includes organizations, teams, roles, permissions, audit, exports and backup/restore.
+
+Planned modular workspace covering CRM, customers, staff, projects, tasks, orders, invoices, expenses, inventory, websites, marketing, learning, support, analytics, AI and automation.
 
 ## Project documents
+
 - [Phase 0 audit](docs/PHASE-0-AUDIT.md)
 - [Architecture](ARCHITECTURE.md)
 - [Master blueprint](MASTER-BLUEPRINT.md)
@@ -26,4 +49,4 @@ Unified business workspace covering CRM, customers, staff, projects, tasks, orde
 - [Security](SECURITY-AND-PRIVACY.md)
 - [Contributing](CONTRIBUTING.md)
 
-Documentation is not a delivered feature. No runtime, security, dependency or deployment verification is claimed yet.
+Documentation describes plans and status; it is not itself a delivered feature.
