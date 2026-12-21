@@ -62,3 +62,6 @@ Last reviewed: 2026-12-21. Status refers only to code in this repository.
 - Existing 43 categories, 12,900 calculated selectable directions, 50 capability ideas, 26 local Experience Lab tools, demo editor, planner, terms and support routes are retained.
 - This is an original BusinessOS interface, not a pixel-identical Salesforce copy. Motion is original and intentionally restrained; it does not claim to reproduce every proprietary Salesforce animation.
 - CI syntax checks and unit tests are required before release. Visual verification on real desktop and mobile browsers remains a separate QA gate.
+
+
+| Dedicated Experience Lab workspace | DEMO | experience-lab.html, assets/experience-lab-page.css, assets/experience-lab-page.js — searchable/filterable 26-tool directory and detailed per-tool guides; existing browser-local simulations retained. No live integrations implied. |
