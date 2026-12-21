@@ -3,7 +3,7 @@
   const $ = (s, r=document) => r.querySelector(s);
   const baseKey = "businessos.apiBase";
   const orgKey = "businessos.organizationId";
-  const base = () => (localStorage.getItem(baseKey) || "").replace(/\\/$/, "");
+  const base = () => (localStorage.getItem(baseKey) || "").replace(/\/$/, "");
   const request = async (path, options={}) => {
     if (!base()) throw new Error("Enter your hosted API URL first.");
     const response = await fetch(base()+path,{...options,credentials:"include",headers:{"Content-Type":"application/json",...(options.headers||{})}});
@@ -40,8 +40,8 @@
   $("#accountForm").addEventListener("submit",async e=>{
     e.preventDefault();
     const form=new FormData(e.currentTarget), mode=e.submitter?.value||"login";
-    const apiBase=String(form.get("apiBase")||"").trim().replace(/\\/$/,"");
-    if(!/^https?:\\/\\//i.test(apiBase)){message("Enter a valid HTTPS API URL.");return;}
+    const apiBase=String(form.get("apiBase")||"").trim().replace(/\/$/,"");
+    if(!/^https?:\/\//i.test(apiBase)){message("Enter a valid HTTPS API URL.");return;}
     localStorage.setItem(baseKey,apiBase);
     const body=mode==="register"
       ? {name:String(form.get("name")||""),email:String(form.get("email")||""),password:String(form.get("password")||""),organizationName:String(form.get("organizationName")||"")}
