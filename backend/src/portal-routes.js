@@ -112,8 +112,8 @@ export function registerPortalRoutes(app,{pool,requireAuth,requireMembership,lim
       );
       if(!result.rowCount)return res.status(404).json({error:"customer_account_not_found"});
       const ticket=result.rows[0];
-      await pool.query("INSERT INTO audit_events(organization_id,actor_user_id,action,entity_type,entity_id) SELECT organization_id,$2,'customer.support_ticket_created','support_ticket',$3 FROM customers WHERE id=$4 AND portal_user_id=$2",
-        [null,req.session.userId,ticket.id,v.customerId]);
+      await pool.query("INSERT INTO audit_events(organization_id,actor_user_id,action,entity_type,entity_id) SELECT organization_id,$1,'customer.support_ticket_created','support_ticket',$2 FROM customers WHERE id=$3 AND portal_user_id=$1",
+        [req.session.userId,ticket.id,v.customerId]);
       res.status(201).json({ticket});
     }catch(error){next(error);}
   });
