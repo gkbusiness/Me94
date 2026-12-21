@@ -541,10 +541,10 @@ body{overflow-x:hidden}
 
 /* Layered sticky stack: keep each card title visible as the next card stacks */
 .modules-section .capability-group{
-  top:calc(96px + var(--suite-stack-index,0) * 56px);
+  top:calc(96px + var(--suite-stack-index,0) * 76px);
 }
 @media(max-width:760px){
   .modules-section .capability-group{
-    top:calc(78px + var(--suite-stack-index,0) * 50px);
+    top:calc(78px + var(--suite-stack-index,0) * 68px);
   }
 }
