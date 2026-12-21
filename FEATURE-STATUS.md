@@ -35,4 +35,7 @@ Last reviewed: 2026-12-21. Status refers only to code in this repository.
 
 **Important:** frontend customer/task records use browser localStorage for demonstration only. This is not secure storage, not shared between users/devices and not suitable for real business data. A feature is marked implemented only for the exact scope described in its row.
 
-| Industry website Experience Center | DEMO | experience-center.html, assets/experience-center.css, assets/experience-center.js — 10 starter concepts; search, industry filters, responsive preview and feature-by-feature guidance. Sample enquiry is local-only. |
+| Industry website Experience Center | DEMO | experience-center.html, assets/experience-center.css, assets/experience-center.js — 10 separate business categories, six selectable UI style systems per concept, four photography/marketing placements per concept, search, industry-family filters, responsive preview and feature-by-feature guidance. Illustrative external stock imagery; sample enquiry is local-only. |
+
+| Website visual style combinations | DEMO | Six selectable design systems (editorial, luxury, minimal, corporate, bold, playful) applied to each of the 10 starter business concepts; not 60 independently completed production sites. |
+| Website photography & marketing visual showcase | DEMO | Four image placements per concept: landing-page hero, homepage feature, marketing campaign, service/portfolio; illustrative stock imagery pending asset licensing and customer-approved replacement. |
