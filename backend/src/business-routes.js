@@ -192,10 +192,26 @@ export function registerBusinessRoutes(app, { pool, requireAuth, requireMembersh
         const v=parsed.data;
         const names=columns.map(x=>x[0]);
         const vals=columns.map(x=>v[x[1]] ?? (["issueDate","expenseDate"].includes(x[1]) ? new Date().toISOString().slice(0,10) : null));
-        const params=vals.map((_,i)=>`$${i+3}`);
+        const params=vals.map((_,i)=>`${i+3}`);
         const result=await pool.query(`INSERT INTO ${table} (organization_id,${names.join(",")},created_by) VALUES ($1,${params.join(",")},$2) RETURNING *`,[req.organizationId,req.session.userId,...vals]);
         await audit(pool,req,`${path}.created`,path,result.rows[0].id);
         res.status(201).json({[key.slice(0,-1)]:result.rows[0]});
+      }catch(error){if(error.code==="23505")return res.status(409).json({error:"duplicate_record"});next(error);}
+    });
+
+    app.patch(`/api/v1/organizations/:organizationId/${path}/:id`, ...guard, parseId, async(req,res,next)=>{
+      const parsed=schema.partial().strict().safeParse(req.body);
+      if(validation(res,parsed))return;
+      const entries=columns.filter(([,field])=>Object.hasOwn(parsed.data,field));
+      if(!entries.length)return res.status(400).json({error:"empty_update"});
+      try{
+        const values=entries.map(([,field])=>parsed.data[field]);
+        const set=entries.map(([column],i)=>`${column}=${i+3}`);
+        if(table!=="expenses" && table!=="support_tickets" || table==="support_tickets") set.push("updated_at=now()");
+        const result=await pool.query(`UPDATE ${table} SET ${set.join(",")} WHERE organization_id=$1 AND id=$2 RETURNING *`,[req.organizationId,req.params.id,...values]);
+        if(!result.rowCount)return res.status(404).json({error:"record_not_found"});
+        await audit(pool,req,`${path}.updated`,path,req.params.id);
+        res.json({[key.slice(0,-1)]:result.rows[0]});
       }catch(error){if(error.code==="23505")return res.status(409).json({error:"duplicate_record"});next(error);}
     });
   }
