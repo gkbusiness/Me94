@@ -67,3 +67,10 @@
 .ec-faq-assistant button{border:0;border-radius:6px;background:#315c3a;color:white;padding:0 12px;font-size:8px}
 .ec-faq-assistant>p{font-size:8px;line-height:1.5;color:#7b887e;margin:8px 0 0}
 @media(max-width:620px){.ec-customizer-panel{padding:13px}.ec-editor-fields{grid-template-columns:1fr 1fr}.ec-price-estimate{align-items:flex-start;flex-direction:column}.ec-price-estimate p{max-width:none}.ec-feature-checks{grid-template-columns:1fr 1fr}.ec-preview-about,.ec-preview-faq{padding:16px}.ec-site-preview[data-layout=immersive] .ec-site-hero-photo{height:185px}}
+
+.ec-custom-feature-add{margin-top:11px;padding:11px;border:1px dashed #cbdcc8;border-radius:8px;background:#f8fbf7}
+.ec-custom-feature-add label{display:block;font-size:9px;font-weight:800;color:#4c654f;margin-bottom:7px}
+.ec-custom-feature-add>div{display:flex;gap:6px}
+.ec-custom-feature-add input{min-width:0;flex:1;border:1px solid #dfe8dd;border-radius:6px;padding:8px;font-size:9px}
+.ec-custom-feature-add button{border:0;border-radius:6px;background:#315c3a;color:white;padding:0 10px;font-size:8px;font-weight:700}
+.ec-custom-feature-add small{display:block;font-size:8px;color:#849187;margin-top:7px}
