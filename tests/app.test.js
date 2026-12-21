@@ -210,7 +210,7 @@ test("Website Project Studio provides a guided, secure project request journey",
   assert.match(script, /verify-payment/);
   assert.match(styles, /wo-feature-grid/);
   assert.match(styles, /prefers-reduced-motion/);
-  assert.match(page, /orders-3/);
+  assert.match(page, /orders-4/);
   assert.match(page, /not a paid order or binding contract/);
 });
 
@@ -227,7 +227,7 @@ test("Website Project Studio supports detailed direct WhatsApp and email enquiri
   assert.match(script, /mailto:gkbusiness94@gmail\.com/);
   assert.match(styles, /wo-contact-strip/);
   assert.match(styles, /wo-direct-send/);
-  assert.ok(page.includes("orders-3"));
+  assert.ok(page.includes("orders-4"));
 });
 
 
