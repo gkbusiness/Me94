@@ -193,3 +193,23 @@ test("Website Experience Editor exposes live editing, media, section controls an
   assert.match(experience, /experience-live-studio\.css\?v=live-3/);
   assert.match(experience, /experience-live-studio\.js\?v=live-3/);
 });
+
+ 
+test("Website Project Studio provides a guided, secure project request journey", () => {
+  const page = read("website-orders.html");
+  const script = read("assets/website-orders.js");
+  const styles = read("assets/website-orders.css");
+  assert.match(page, /STEP 01 OF 04/);
+  assert.match(page, /Website goals &amp; pages/);
+  assert.match(page, /PROJECT SCOPE CHECKLIST/);
+  assert.match(page, /id="briefReviewContent"/);
+  assert.match(page, /id="myProjects"/);
+  assert.match(script, /function setStep/);
+  assert.match(script, /websiteGoal/);
+  assert.match(script, /renderOrdersFromApi/);
+  assert.match(script, /verify-payment/);
+  assert.match(styles, /wo-feature-grid/);
+  assert.match(styles, /prefers-reduced-motion/);
+  assert.match(page, /orders-2/);
+  assert.match(page, /not a paid order or binding contract/);
+});
