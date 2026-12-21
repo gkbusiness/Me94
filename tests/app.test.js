@@ -229,3 +229,30 @@ test("Website Project Studio supports detailed direct WhatsApp and email enquiri
   assert.match(styles, /wo-direct-send/);
   assert.ok(page.includes("orders-3"));
 });
+
+
+test("Experience Center demo enquiries show a clear thank-you confirmation", () => {
+  const script = read("assets/experience-center.js");
+  const helper = read("assets/enquiry-thankyou.js");
+  const page = read("experience-center.html");
+  assert.match(script, /Thank you for exploring!/);
+  assert.match(script, /no message was sent and no customer request was stored/);
+  assert.match(page, /enquiry-thankyou\.css/);
+  assert.match(page, /enquiry-thankyou\.js/);
+  assert.match(helper, /role="dialog"/);
+  assert.match(helper, /aria-modal="true"/);
+});
+
+test("Website Project Studio confirms real API submissions and prepares direct enquiries honestly", () => {
+  const script = read("assets/website-orders.js");
+  const page = read("website-orders.html");
+  const helper = read("assets/enquiry-thankyou.js");
+  assert.match(script, /Your request is in/);
+  assert.match(script, /Request reference:/);
+  assert.match(script, /not received until you send it/);
+  assert.match(script, /Continue to WhatsApp/);
+  assert.match(script, /Continue to Email/);
+  assert.match(page, /enquiry-thankyou\.css/);
+  assert.match(page, /enquiry-thankyou\.js/);
+  assert.match(helper, /prefers-reduced-motion/);
+});
