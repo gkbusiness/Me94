@@ -135,6 +135,7 @@
   }
   function renderMetrics(){
     $("#customerMetric").textContent=state.customers.length;
+    const revenue=$("#revenueMetric");if(revenue)revenue.textContent=state.report?money(state.report.invoiced):"—";
     $("#taskMetric").textContent=state.tasks.filter(x=>!x.done).length;
     $("#doneMetric").textContent=state.tasks.filter(x=>x.done).length;
   }
