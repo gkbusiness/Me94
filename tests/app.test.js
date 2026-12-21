@@ -86,3 +86,11 @@ test("dashboard never presents hard-coded revenue as real workspace data", () =>
   assert.doesNotMatch(workspace, /₹4,82,500|12\.8%/);
   assert.match(workspaceJs, /state\.report\?money\(state\.report\.invoiced\)/);
 });
+
+
+test("operation records render both API and browser-demo field formats", () => {
+  assert.match(workspaceJs, /record\.fullName/);
+  assert.match(workspaceJs, /record\.invoiceNumber/);
+  assert.match(workspaceJs, /record\.quantityOnHand/);
+  assert.match(workspaceJs, /record\.unitPrice/);
+});
