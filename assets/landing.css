@@ -713,3 +713,9 @@ body{overflow-x:hidden}
 @media(prefers-reduced-motion:reduce){
   .modules-section .capability-group{translate:none;scale:1}
 }
+
+/* Experience Center entry point */
+.experience-section{position:relative}.experience-section .experience-grid{align-items:center}
+.experience-section .experience-cards article{transition:transform .35s ease,border-color .35s ease,background .35s ease}
+.experience-section .experience-cards article:hover{transform:translateX(5px);border-color:#cbdacb;background:#fff}
+@media(prefers-reduced-motion:reduce){.experience-section .experience-cards article{transition:none}}
