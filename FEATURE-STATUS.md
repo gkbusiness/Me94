@@ -10,7 +10,7 @@ Last reviewed: 2026-12-21. Status refers only to code in this repository.
 | Separate workspace demo route | IMPLEMENTED | app.html |
 | Workspace horizontal navigation; no sidebar | IMPLEMENTED | app.html, assets/styles.css |
 | Hindi/English workspace switching | IMPLEMENTED | Locale dictionaries in assets/app.js |
-| Customer directory demo create/search | DEMO | Browser-local flow in assets/app.js |
+| Customer directory demo create/search | DEMO | Browser-local flow in assets/app.js |\n| Tenant-scoped CRM customer CRUD API | IMPLEMENTED (API only) | backend/src/business-routes.js, migration 002 |\n| Tenant-scoped projects create/read/update API | IMPLEMENTED (API only) | backend/src/business-routes.js, migration 002 |\n| Tenant-scoped tasks CRUD API | IMPLEMENTED (API only) | backend/src/business-routes.js, migration 002 |\n| CRM leads schema | SCHEMA ONLY | backend/migrations/002_business_data.sql |
 | Task demo create/complete/reopen | DEMO | Browser-local flow in assets/app.js |
 | Dashboard metrics and module catalogue | DEMO | app.html, assets/app.js |
 | PWA manifest and app icon | IMPLEMENTED | manifest.webmanifest, assets/icon.svg |

@@ -8,6 +8,7 @@ import argon2 from "argon2";
 import pg from "pg";
 import { z } from "zod";
 import rateLimit from "express-rate-limit";
+import { registerBusinessRoutes } from "./business-routes.js";
 
 const { Pool } = pg;
 const app = express();
@@ -86,6 +87,8 @@ async function requireMembership(req, res, next) {
     next();
   } catch (error) { next(error); }
 }
+
+registerBusinessRoutes(app, { pool, requireAuth, requireMembership });
 
 app.get("/health", async (_req, res, next) => {
   try {
