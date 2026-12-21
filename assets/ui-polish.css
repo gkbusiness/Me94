@@ -144,3 +144,75 @@ tbody tr:hover{background:#f8faf6}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Page-family refinement: Experience Center (ec-*). */
+.ec-header,.wo-header,.suite-nav,.portal-top{background:rgba(255,255,255,.96);border-bottom:1px solid var(--bos-line);box-shadow:0 5px 24px rgba(24,48,31,.035)}
+.ec-shell,.wo-shell{max-width:1240px}
+.ec-hero,.wo-hero,.suite-hero{isolation:isolate}
+.ec-hero h1,.wo-hero h1,.suite-hero h1{font-family:'Manrope','DM Sans',sans-serif;letter-spacing:-.065em;text-wrap:balance}
+.ec-section,.wo-workspace,.suite-section{scroll-margin-top:100px}
+.ec-toolbar,.ec-filters,.ec-style-library,.ec-detail,.ec-preview-panel,.ec-info-panel,.ec-customizer-panel,.ec-lab-workbench,.ec-decision-panel,.ec-support-card,.wo-panel,.wo-side-card,.wo-scope-card,.wo-help-card,.wo-orders-panel,.suite-feature,.suite-visual-card,.suite-outcome,.suite-step,.suite-role{
+  border-color:var(--bos-line);
+  box-shadow:var(--bos-shadow-sm);
+}
+.ec-filter,.ec-device,.ec-photo-tabs button,.ec-detail-actions a,.wo-button,.suite-button{transition:transform .2s var(--bos-ease),box-shadow .2s ease,background .2s ease,border-color .2s ease}
+.ec-filter:hover,.ec-device:hover,.ec-photo-tabs button:hover{transform:translateY(-1px)}
+.ec-grid,.ec-category-grid,.ec-style-grid,.ec-feature-grid,.ec-support-grid,.suite-feature-grid{align-items:stretch}
+.ec-grid>* ,.ec-category-grid>* ,.ec-feature-grid>* ,.suite-feature-grid>*{min-width:0}
+.ec-style-card,.ec-support-card,.ec-decision-item,.ec-feature-detail,.wo-feature,.wo-process,.wo-admin-list>*{
+  border:1px solid var(--bos-line);
+  border-radius:var(--bos-radius-md);
+  background:#fff;
+}
+.ec-style-card:hover,.ec-support-card:hover,.wo-feature:hover,.suite-feature:hover,.suite-outcome:hover{
+  border-color:#cbdcc5;
+  box-shadow:var(--bos-shadow-md);
+  transform:translateY(-3px);
+}
+.ec-search input,.ec-toolbar input,.wo-field input,.wo-field select,.wo-field textarea,.ec-decision-form input,.ec-decision-form select,.ec-decision-form textarea{
+  min-height:44px;
+  border:1px solid var(--bos-line-strong);
+  border-radius:10px;
+  background:#fff;
+}
+.ec-preview-stage,.ec-site-preview{min-width:0;max-width:100%;overflow:hidden}
+.ec-preview-stage iframe,.ec-site-preview iframe{max-width:100%}
+.ec-detail-layout{align-items:start}
+.wo-field label{font-weight:700;color:var(--bos-ink-soft)}
+.wo-field textarea{min-height:112px;resize:vertical}
+.wo-button,.suite-button{min-height:44px}
+.wo-button-dark,.suite-button:not(.secondary){box-shadow:0 7px 18px rgba(31,73,50,.13)}
+.wo-step-track{overflow:hidden;border-radius:999px}
+.wo-step-track>*{transition:width .25s ease,background .25s ease}
+.wo-contact-strip,.wo-callout,.wo-security{border-radius:var(--bos-radius-md)}
+.wo-toast{box-shadow:var(--bos-shadow-lg)}
+.suite-page{color:var(--bos-ink)}
+.suite-nav-links a{transition:color .2s ease,background .2s ease}
+.suite-feature h3,.suite-outcome h3,.suite-role h3{letter-spacing:-.035em}
+.suite-faq details{border-bottom:1px solid var(--bos-line)}
+.portal-top{position:sticky;top:0;z-index:20}
+.workspace{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+.workspace .heading{margin-bottom:24px}
+.workspace .metrics,.workspace .account-stack{gap:14px}
+.workspace .notice{border:1px solid var(--bos-line);border-radius:12px}
+.workspace button,.workspace a{min-height:40px}
+@media(max-width:760px){
+  .ec-header,.wo-header,.suite-nav{padding-inline:16px}
+  .ec-shell,.wo-shell{width:calc(100% - 30px)}
+  .ec-detail-layout{grid-template-columns:minmax(0,1fr)}
+  .ec-preview-panel,.ec-info-panel,.ec-customizer-panel{min-width:0}
+  .ec-preview-stage{overflow-x:auto}
+  .ec-preview-stage iframe{max-width:100%}
+  .wo-field-grid{grid-template-columns:minmax(0,1fr)}
+  .wo-span-2{grid-column:auto}
+  .wo-side-column{min-width:0}
+  .suite-nav-links{gap:12px;overflow-x:auto;max-width:100%;scrollbar-width:thin}
+  .suite-hero-actions{flex-wrap:wrap}
+  .workspace{width:calc(100% - 28px)}
+  .workspace .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .workspace .table-wrap{max-width:100%;overflow-x:auto}
+}
+@media(max-width:420px){
+  .workspace .metrics{grid-template-columns:minmax(0,1fr)}
+  .wo-button,.suite-button{width:100%;justify-content:center}
+}
