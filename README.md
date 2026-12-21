@@ -1,40 +1,62 @@
 # BusinessOS
 
-A premium, bilingual (Hindi + English) business platform concept with a responsive product landing page and a separate browser-based workspace prototype.
+A premium, bilingual (Hindi + English) business platform with a responsive product landing page, a browser-based workspace prototype and an initial Node.js/PostgreSQL API foundation.
 
-## Live website
+## Live frontend
 
 - Product landing page: https://gkbusiness.github.io/Me94/
 - Workspace demo: https://gkbusiness.github.io/Me94/app.html
 
-GitHub Pages deployment is automated by [Deploy BusinessOS to GitHub Pages](.github/workflows/deploy-pages.yml). Check [GitHub Actions](https://github.com/gkbusiness/Me94/actions) for the latest deployment result.
+GitHub Pages serves static files only. It does not host the API or database.
 
-## Current release
+## Frontend release
 
 - Premium responsive product landing page with top navigation and no sidebar.
 - English/Hindi language switch and mobile navigation.
-- Product preview, platform overview, workflow explanation, module catalogue and product principles.
 - Separate interactive workspace demo with overview, customer directory, tasks and module catalogue.
 - Browser-local customer and task sample records.
 - Installable PWA manifest, app icon and versioned offline app shell.
-- Automated JavaScript syntax checks and Node test suite.
+- Responsive motion design with reduced-motion support.
 
-## Important limitations
+## Backend foundation (development only)
 
-This is a **static prototype**, not a production SaaS service. Customer and task data are stored in the current browser only. They are not synchronized between users or devices and are not suitable for sensitive or production business records.
+The repository includes an initial Express 5 API and PostgreSQL schema:
 
-Not yet implemented or production-verified: deployed server API, managed PostgreSQL database, production authentication and account recovery, organization and tenant isolation, server-side role-based authorization, audit service, billing, backups, AI execution, monitoring and incident response. The interface and product roadmap do not imply that these capabilities are live.
+- Argon2id password hashing and PostgreSQL-backed server sessions.
+- Registration creates a user, organization and owner membership transactionally.
+- Login, logout, authenticated profile and organization-member read endpoints.
+- Zod input validation, Helmet, configured CORS, mutation Origin checks and authentication rate limiting.
+- Initial audit event and local Docker Compose database.
 
-## Local development
+### Run locally
 
-Requires Node.js 20 or later.
+Requires Node.js 20+ and Docker Compose.
 
-```sh
-npm run check
-npm test
-```
+1. Copy `.env.example` to `.env`.
+2. Set unique strong `POSTGRES_PASSWORD` and `SESSION_SECRET` values (at least 32 characters for the session secret).
+3. Start PostgreSQL: `docker compose up -d db`.
+4. Install packages: `npm install`.
+5. Apply the schema: `npm run migrate`.
+6. Start the API: `npm run api`.
 
-Serve the repository root with any static HTTP server to preview the site. Open `index.html` for the product page and `app.html` for the workspace demo.
+The API listens on port 4000 by default. Configure `APP_ORIGIN` to the exact browser origin.
+
+### Initial API routes
+
+- `GET /health`
+- `POST /api/v1/auth/register`
+- `POST /api/v1/auth/login`
+- `POST /api/v1/auth/logout`
+- `GET /api/v1/me`
+- `GET /api/v1/organizations/:organizationId/members`
+
+Registration accepts `name`, `email`, `password` (minimum 12 characters) and `organizationName`. Browser requests use cookie sessions and must include credentials.
+
+## Production limitations
+
+**This is not a production SaaS release.** The API is not deployed or connected to the public GitHub Pages frontend. The workspace continues to store demo records in browser-local storage.
+
+Before production business data is allowed, the platform still needs email verification, password reset, MFA, invitations, complete default-deny RBAC, PostgreSQL row-level security, comprehensive cross-tenant tests, shared rate limiting, backup/restore drills, TLS, managed secrets, monitoring, deployment hardening and an independent security review. The current authentication rate limiter is in-memory and suitable only for a single-process development instance. Production cross-site cookie deployment also requires deliberate `SameSite=None; Secure` and trusted-origin configuration.
 
 ## Product principles
 

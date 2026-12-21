@@ -1,11 +1,26 @@
 {
   "name": "businessos",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
-  "description": "BusinessOS premium landing page and bilingual workspace prototype",
+  "description": "BusinessOS premium bilingual frontend and secure API foundation",
   "scripts": {
     "test": "node --test",
-    "check": "node --check assets/app.js && node --check assets/landing.js"
+    "check": "node --check assets/app.js && node --check assets/landing.js && node --check backend/src/server.js && node --check backend/src/migrate.js",
+    "api": "node backend/src/server.js",
+    "migrate": "node backend/src/migrate.js"
   },
-  "engines": { "node": ">=20" }
+  "engines": { "node": ">=20" },
+  "type": "module",
+  "dependencies": {
+    "argon2": "^0.44.0",
+    "connect-pg-simple": "^10.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "express-session": "^1.18.2",
+    "helmet": "^8.1.0",
+    "pg": "^8.16.3",
+    "zod": "^4.1.12"
+  }
 }
