@@ -778,8 +778,8 @@ body{overflow-x:hidden}
 }
 .modules-section .pillar-card{
   position:sticky;
-  top:calc(94px + var(--pillar-index,0) * 19px);
-  z-index:calc(10 + var(--pillar-index,0));
+  top:94px;
+  z-index:10;
   width:100%;
   min-height:300px;
   padding:clamp(25px,4vw,42px);
@@ -800,7 +800,7 @@ body{overflow-x:hidden}
 .modules-section .pillar-card:focus-visible{outline-offset:5px}
 @media(max-width:760px){
  .modules-section .pillar-grid{gap:18px;padding:0 2%;margin-top:28px}
- .modules-section .pillar-card{top:calc(72px + var(--pillar-index,0) * 14px);min-height:255px;padding:22px 19px}
+ .modules-section .pillar-card{top:72px;min-height:255px;padding:22px 19px}
  .modules-section .pillar-card .pillar-card-top{margin-bottom:23px}
  .modules-section .pillar-card h3{font-size:24px}
  .modules-section .pillar-card p{font-size:11px;line-height:1.7}
