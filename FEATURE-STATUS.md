@@ -34,3 +34,5 @@ Last reviewed: 2026-12-21. Status refers only to code in this repository.
 | Billing, backups and operational monitoring | NOT IMPLEMENTED | Not connected or deployed |
 
 **Important:** frontend customer/task records use browser localStorage for demonstration only. This is not secure storage, not shared between users/devices and not suitable for real business data. A feature is marked implemented only for the exact scope described in its row.
+
+| Industry website Experience Center | DEMO | experience-center.html, assets/experience-center.css, assets/experience-center.js — 10 starter concepts; search, industry filters, responsive preview and feature-by-feature guidance. Sample enquiry is local-only. |
