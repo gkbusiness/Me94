@@ -30,3 +30,40 @@ function renderDemo(view){
 }
 renderDemo("overview");
 demoTabs.forEach(tab=>tab.addEventListener("click",()=>{demoTabs.forEach(item=>{const active=item===tab;item.classList.toggle("active",active);item.setAttribute("aria-selected",String(active))});renderDemo(tab.dataset.demoTab)}));
+
+
+/* Progressive motion for the BusinessOS suite discovery cards */
+(()=> {
+ "use strict";
+ const suiteCards=[...document.querySelectorAll(".modules-section .capability-group")];
+ const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(!suiteCards.length)return;
+ suiteCards.forEach((card,index)=>card.style.setProperty("--suite-index",String(index%6)));
+ if(!reduceMotion && "IntersectionObserver" in window){
+  const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add("suite-visible");observer.unobserve(entry.target)}
+   });
+  },{threshold:.14,rootMargin:"0px 0px -55px 0px"});
+  document.documentElement.classList.add("suite-motion-ready");
+  suiteCards.forEach(card=>observer.observe(card));
+ }else{suiteCards.forEach(card=>card.classList.add("suite-visible"))}
+ if(!reduceMotion && window.matchMedia("(pointer:fine)").matches){
+  suiteCards.forEach(card=>{
+   let frame=0;
+   card.addEventListener("pointermove",event=>{
+    if(frame)return;
+    frame=window.requestAnimationFrame(()=>{
+     const rect=card.getBoundingClientRect();
+     card.style.setProperty("--suite-pointer-x",((event.clientX-rect.left)/rect.width*100)+"%");
+     card.style.setProperty("--suite-pointer-y",((event.clientY-rect.top)/rect.height*100)+"%");
+     frame=0;
+    });
+   },{passive:true});
+   card.addEventListener("pointerleave",()=>{
+    card.style.setProperty("--suite-pointer-x","50%");
+    card.style.setProperty("--suite-pointer-y","0%");
+   },{passive:true});
+  });
+ }
+})();
