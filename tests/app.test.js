@@ -43,7 +43,7 @@ test("each BusinessOS feature suite has its own detailed page", () => {
 });
 
 test("workspace remains reachable and has no sidebar navigation", () => {
-  assert.match(landing, /href="app\.html"/);
+  assert.match(landing, /href="sign-in\.html"/);
   assert.match(workspace, /primary-nav/);
   assert.doesNotMatch(workspace, /sidebar|side-nav|sidenav/i);
 });
@@ -99,8 +99,8 @@ test("core operations modules are integrated into the main workspace", () => {
   assert.match(workspaceJs, /function saveResource/);
 });
 
-test("public navigation links to dedicated suite pages and the workspace", () => {
-  assert.ok(landing.includes('href="app.html"'));
+test("public navigation links to dedicated suite pages and secure role sign-in", () => {
+  assert.ok(landing.includes('href="sign-in.html"'));
   assert.doesNotMatch(landing, /All 561 pages/);
 });
 
@@ -117,4 +117,28 @@ test("operation records render both API and browser-demo field formats", () => {
   assert.match(workspaceJs, /record\.invoiceNumber/);
   assert.match(workspaceJs, /record\.quantityOnHand/);
   assert.match(workspaceJs, /record\.unitPrice/);
+});
+
+
+test("role portals have separate destinations and server-backed role boundaries", () => {
+  for (const page of ["sign-in.html","owner-sign-in.html","admin-sign-in.html","customer-sign-in.html","admin-control-center.html","customer-workspace.html","customer-activate.html"]) {
+    assert.ok(fs.existsSync(page), "Missing role portal page: " + page);
+  }
+  const portalRoutes = fs.readFileSync("backend/src/portal-routes.js", "utf8");
+  const server = fs.readFileSync("backend/src/server.js", "utf8");
+  assert.match(portalRoutes, /platform\\/overview/);
+  assert.match(portalRoutes, /customer\\/portal/);
+  assert.match(portalRoutes, /customer-invitations/);
+  assert.match(portalRoutes, /customer-activate/);
+  assert.match(server, /req\\.session\\.portal !== "owner"/);
+  assert.match(portalRoutes, /PLATFORM_OPERATOR_EMAILS/);
+});
+
+test("customer invitation tokens are hashed, single-use and expiring", () => {
+  const routes = fs.readFileSync("backend/src/portal-routes.js", "utf8");
+  const migration = fs.readFileSync("backend/migrations/005_customer_portals.sql", "utf8");
+  assert.match(routes, /createHash\\("sha256"\\)/);
+  assert.match(routes, /expires_at>now\\(\\)/);
+  assert.match(routes, /accepted_at IS NULL/);
+  assert.match(migration, /token_hash char\\(64\\) NOT NULL UNIQUE/);
 });
