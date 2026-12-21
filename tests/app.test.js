@@ -186,7 +186,7 @@ test("Website Experience Editor exposes live editing, media, section controls an
   const studio = read("assets/experience-live-studio.js");
   const styles = read("assets/experience-live-studio.css");
   const experience = read("experience-center.html");
-  for (const feature of ["data-editor-tab","serviceTitles","heroImage","showServices","showAbout","showCta","data-action=\\\"save\\\"","data-action=\\\"export\\\"","businessos-experience-draft","ecHeroUpload","FileReader","data-device","data-page"]) assert.ok(studio.includes(feature), "Missing editor capability: " + feature);
+  for (const feature of ["data-editor-tab","serviceTitles","heroImage","showServices","showAbout","showCta","Save draft","Export preview","data-action","localStorage.setItem","businessos-experience-draft","ecHeroUpload","FileReader","data-device","data-page"]) assert.ok(studio.includes(feature), "Missing editor capability: " + feature);
   assert.match(styles, /\.ec-editor-panel/);
   assert.match(styles, /@media\(max-width:760px\)/);
   assert.match(styles, /prefers-reduced-motion/);
