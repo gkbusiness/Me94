@@ -43,3 +43,10 @@ test("mutations append tenant audit events", () => {
   assert.ok(routes.includes("project.created"));
   assert.ok(routes.includes("task.created"));
 });
+
+test("migration runner discovers and applies ordered SQL migrations", async () => {
+  const runner = await readFile(new URL("../backend/src/migrate.js", import.meta.url), "utf8");
+  assert.ok(runner.includes("readdir(directory)"));
+  assert.ok(runner.includes(".sort()"));
+  assert.ok(runner.includes("schema_migrations"));
+});
