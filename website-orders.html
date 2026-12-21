@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f8f6">
 <meta name="description" content="Plan, request and track your BusinessOS website project with a clear scope, quotation and verified project updates.">
 <title>Website Project Studio — BusinessOS</title>
-<link rel="stylesheet" href="assets/website-orders.css?v=orders-2">
-<script src="assets/website-orders.js?v=orders-2" defer></script>
+<link rel="stylesheet" href="assets/website-orders.css?v=orders-3">
+<script src="assets/website-orders.js?v=orders-3" defer></script>
 </head>
 <body>
 <header class="wo-header">
@@ -28,6 +28,7 @@
 
   <section class="wo-connect" id="connectNotice"><div class="wo-connect-icon">↗</div><div><b>Connect your BusinessOS account</b><p>Sign in through your Workspace to create requests and view organisation-protected project records.</p></div><a class="wo-button wo-button-dark" href="app.html">Open Workspace <span>↗</span></a></section>
 
+  <section class="wo-contact-strip" aria-label="Direct BusinessOS contact"><article><span class="wo-contact-symbol">◉</span><div><b>WhatsApp project enquiry</b><small>916263138524 · Share your completed brief directly.</small></div><a href="https://wa.me/916263138524" target="_blank" rel="noopener noreferrer">Chat on WhatsApp ↗</a></article><article><span class="wo-contact-symbol">✉</span><div><b>Email project enquiry</b><small>gkbusiness94@gmail.com · Send your project details by email.</small></div><a href="mailto:gkbusiness94@gmail.com">Send an email ↗</a></article></section>
   <section class="wo-workspace" id="orderWorkspace">
     <div class="wo-section-heading"><div><span class="wo-eyebrow">01 / NEW WEBSITE PROJECT</span><h2>Build your project brief.</h2><p>A guided request helps the team understand the outcome you want before preparing a confirmed scope and quotation.</p></div><div class="wo-private"><span>▣</span> Private to your workspace</div></div>
     <div class="wo-grid">
@@ -78,11 +79,18 @@
               <label class="wo-field wo-span-2">Reference websites <span class="wo-optional">Optional</span><input name="referenceSites" maxlength="500" placeholder="Paste links or describe the style you like"></label>
               <label class="wo-field wo-span-2">Additional project notes <span class="wo-optional">Optional · max 1,500 characters</span><textarea name="customerNotes" maxlength="1500" rows="4" placeholder="Tell us about special workflows, must-have details, existing tools or constraints…"></textarea></label>
             </div>
+            <div class="wo-field-grid wo-contact-fields">
+              <label class="wo-field">Your name <span class="wo-required">*</span><input name="customerName" minlength="2" maxlength="120" required autocomplete="name" placeholder="Your full name"></label>
+              <label class="wo-field">Your email <span class="wo-required">*</span><input name="customerEmail" type="email" maxlength="180" required autocomplete="email" placeholder="you@example.com"></label>
+              <label class="wo-field">Your WhatsApp / phone <span class="wo-optional">Optional</span><input name="customerPhone" type="tel" maxlength="30" inputmode="tel" autocomplete="tel" placeholder="+91 …"></label>
+              <label class="wo-field">Estimated project budget <span class="wo-optional">Planning estimate</span><select name="budgetRange"><option value="">Not decided yet</option><option>Under ₹5,000</option><option>₹5,000–₹15,000</option><option>₹15,000–₹30,000</option><option>₹30,000–₹75,000</option><option>₹75,000–₹1,50,000</option><option>Above ₹1,50,000</option><option>Need guidance first</option></select></label>
+            </div>
+            <div class="wo-direct-send"><div><b>Send this completed brief directly</b><p>Choose a channel. Your filled-in project details will be added to the message automatically.</p></div><div><button class="wo-button wo-button-whatsapp" id="sendWhatsApp" type="button">Send via WhatsApp ↗</button><button class="wo-button wo-button-quiet" id="sendEmail" type="button">Send via Email ↗</button></div></div>
             <div class="wo-review" id="briefReview"><div class="wo-review-head"><span>PROJECT BRIEF</span><b>Review before submitting</b></div><div id="briefReviewContent"></div></div>
             <div class="wo-callout wo-callout-amber"><b>Scope and quotation clarity</b><p>This is a project enquiry, not a paid order or binding contract. Final deliverables, timeline, domain/hosting, third-party fees, revisions and quotation must be confirmed in writing before work or payment begins.</p></div>
           </div>
           <div class="wo-wizard-actions"><button class="wo-button wo-button-quiet" id="prevStep" type="button" disabled>← Back</button><span id="stepCounter">1 of 4</span><button class="wo-button wo-button-dark" id="nextStep" type="button">Continue <span>→</span></button><button class="wo-button wo-button-dark" id="submitOrder" type="submit" hidden>Submit project request <span>↗</span></button></div>
-          <p class="wo-form-foot">By submitting, you ask the BusinessOS team to review this brief and contact you through the details available in your workspace. Do not include passwords, OTPs, payment PINs or sensitive personal information.</p>
+          <p class="wo-form-foot">Sending by WhatsApp or email opens your selected app; it does not create a server-side project record. Account-based tracking requires the BusinessOS API to be deployed and connected. Do not include passwords, OTPs, UPI PINs, card details or sensitive personal information. Any contract, payment or domain purchase must be handled with an appropriate parent/guardian or authorised adult where required.</p>
         </form>
       </section>
 
