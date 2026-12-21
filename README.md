@@ -14,7 +14,8 @@ GitHub Pages serves static files only. It does not host the API or database.
 - Premium responsive product landing page with top navigation and no sidebar.
 - English/Hindi language switch and mobile navigation.
 - Separate interactive workspace demo with overview, customer directory, tasks and module catalogue.
-- Browser-local customer and task sample records.
+- Browser-local customer and task sample records when no hosted API is configured.
+- Workspace account dialog with API URL configuration, registration, login, logout and organization selection; it calls the existing session API when a backend is deployed.
 - Installable PWA manifest, app icon and versioned offline app shell.
 - Responsive motion design with reduced-motion support.
 
@@ -61,7 +62,7 @@ Registration accepts `name`, `email`, `password` (minimum 12 characters) and `or
 
 ## Production limitations
 
-**This is not a production SaaS release.** The API is not deployed or connected to the public GitHub Pages frontend. Operations APIs are development-only and require local database migrations. The workspace continues to store demo records in browser-local storage. The CRM, project, task, finance, inventory, HR, support, marketing and summary endpoints are development API routes only; they are not yet connected to the public frontend or hosted backend.
+**This is not a production SaaS release.** The API is not deployed. The workspace now includes an account connection UI, but it only becomes usable after a separately hosted API is configured. Customer/task screens still use browser-local demo data and are not yet wired to the remote CRUD endpoints. Operations APIs are development-only and require database migrations. The workspace continues to store demo records in browser-local storage. The CRM, project, task, finance, inventory, HR, support, marketing and summary endpoints are development API routes only; they are not yet connected to the public frontend or hosted backend.
 
 Before production business data is allowed, the platform still needs email verification, password reset, MFA, invitations, complete default-deny RBAC, PostgreSQL row-level security, comprehensive cross-tenant tests, shared rate limiting, backup/restore drills, TLS, managed secrets, monitoring, deployment hardening and an independent security review. The current authentication rate limiter is in-memory and suitable only for a single-process development instance. Production cross-site cookie deployment also requires deliberate `SameSite=None; Secure` and trusted-origin configuration.
 
@@ -71,3 +72,8 @@ Before production business data is allowed, the platform still needs email verif
 - Responsive, accessible, light-first UI.
 - No sidebar; use top navigation, tabs and contextual panels.
 - Secure-by-design architecture before production customer data.
+
+
+### Connecting a hosted API to the frontend
+
+The workspace account dialog accepts the public HTTPS base URL of a deployed BusinessOS API. The API must set `APP_ORIGIN=https://gkbusiness.github.io` (or the exact custom-domain origin), enable credentialed CORS, and use secure cross-site session cookies when frontend and API are on different sites (`COOKIE_SAME_SITE=none` with `Secure` in production). Do not put database credentials or session secrets in frontend files. This connection currently covers account/session and organization discovery only; customer/task CRUD and the other modules still need frontend data adapters and end-to-end verification.
