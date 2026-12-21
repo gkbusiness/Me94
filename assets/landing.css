@@ -539,12 +539,12 @@ body{overflow-x:hidden}
 }
 
 
-/* Restored layered sticky stack: cards scroll naturally while their top edges remain visible */
+/* Layered sticky stack: keep each card title visible as the next card stacks */
 .modules-section .capability-group{
-  top:calc(96px + var(--suite-stack-index,0) * 24px);
+  top:calc(96px + var(--suite-stack-index,0) * 56px);
 }
 @media(max-width:760px){
   .modules-section .capability-group{
-    top:calc(78px + var(--suite-stack-index,0) * 18px);
+    top:calc(78px + var(--suite-stack-index,0) * 50px);
   }
 }
