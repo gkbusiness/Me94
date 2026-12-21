@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fbfcf9">
+<meta name="description" content="View your BusinessOS website request, quotation and project progress.">
+<title>My Website Orders — BusinessOS</title>
+<link rel="stylesheet" href="assets/website-orders.css?v=orders-1">
+<script src="assets/website-orders.js?v=orders-1" defer></script>
+</head>
+<body>
+<header class="wo-header"><a class="wo-brand" href="index.html"><span class="wo-mark">b.</span><span>BusinessOS<small>WEBSITE PROJECTS</small></span></a><nav><a href="experience-center.html">Experience Center</a><a href="app.html">Workspace / Sign in</a></nav></header>
+<main class="wo-shell">
+<section class="wo-intro"><span class="wo-eyebrow">CUSTOMER PROJECT SPACE</span><h1>Your website.<br><em>Your project journey.</em></h1><p>Send your selected demo configuration, review quotations and follow verified project updates from one place.</p></section>
+<section class="wo-connect" id="connectNotice"><div><b>Connect your BusinessOS account</b><p>Sign in through your Workspace first. Your order history is private to your account and organization.</p></div><a class="wo-button" href="app.html">Open Workspace / Sign in ↗</a></section>
+<section class="wo-grid">
+<article class="wo-panel wo-request-panel"><div class="wo-panel-head"><div><span class="wo-eyebrow">01 / WEBSITE REQUEST</span><h2>Send your selected design.</h2></div><span class="wo-step">New request</span></div>
+<div id="draftSummary" class="wo-draft-summary">Choose a demo in the Experience Center and select “Discuss this design” to bring your configuration here.</div>
+<form id="orderForm">
+<label>Business name<input name="businessName" minlength="2" maxlength="160" required placeholder="Your business name"></label>
+<label>Contact phone <span class="wo-optional">optional</span><input name="contactPhone" maxlength="40" placeholder="A number where the team can reach you"></label>
+<label>Additional requirements<textarea name="customerNotes" maxlength="3000" rows="4" placeholder="Tell us about pages, content, integrations or special requirements…"></textarea></label>
+<button class="wo-button" type="submit" id="submitOrder">Submit website request</button>
+<p class="wo-hint">Submitting creates a request for discussion, not a paid order or a binding contract. Final scope and pricing are confirmed separately.</p>
+</form></article>
+<article class="wo-panel"><div class="wo-panel-head"><div><span class="wo-eyebrow">02 / PROJECT TRACKING</span><h2>Your requests.</h2></div><button class="wo-quiet" id="refreshOrders" type="button">Refresh ↻</button></div><div id="orderList" class="wo-order-list"><div class="wo-empty">Sign in to load your website requests.</div></div></article>
+</section>
+<section class="wo-panel wo-admin" id="teamQueue" hidden><div class="wo-panel-head"><div><span class="wo-eyebrow">BUSINESSOS TEAM</span><h2>Website project queue.</h2><p>Restricted team view. Only configured platform operators can access this queue.</p></div><button class="wo-quiet" id="refreshAdmin" type="button">Refresh ↻</button></div><div id="adminList" class="wo-admin-list"></div></section>
+<section class="wo-security"><b>Payments &amp; privacy</b><p>Only a quotation confirmed by the BusinessOS team can become payable. Payment status changes only after server-side provider verification. Never send card, UPI PIN, password or one-time codes in the notes field.</p></section>
+</main>
+<footer class="wo-footer"><a href="index.html">BusinessOS</a><span>Clear scope · Verified updates · Account-protected access</span><a href="experience-center.html">Explore demos ↗</a></footer>
+<div class="wo-toast" id="woToast" role="status" aria-live="polite"></div>
+</body></html>
