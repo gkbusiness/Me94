@@ -79,7 +79,9 @@ export function registerPortalRoutes(app,{pool,requireAuth,requireMembership,lim
       await pool.query("INSERT INTO customer_portal_invitations(organization_id,customer_id,email_normalized,token_hash,expires_at,created_by) VALUES($1,$2,$3,$4,$5,$6)",[req.organizationId,row.id,row.email.toLowerCase(),hashToken(token),expiresAt,req.session.userId]);
       await pool.query("INSERT INTO audit_events(organization_id,actor_user_id,action,entity_type,entity_id) VALUES($1,$2,'customer.portal_invited','customer',$3)",[req.organizationId,req.session.userId,row.id]);
       const publicUrl=(process.env.PUBLIC_APP_URL||req.get("origin")||"").replace(/\/$/,"");
-      res.status(201).json({customerName:row.name,email:row.email,expiresAt,activationUrl:publicUrl+"/customer-activate.html?token="+encodeURIComponent(token),delivery:"copy_link_manually"});
+      const apiUrl=(process.env.PUBLIC_API_URL||((req.protocol||"https")+"://"+req.get("host"))).replace(/\/$/,"");
+      const activationQuery=new URLSearchParams({token,api:apiUrl});
+      res.status(201).json({customerName:row.name,email:row.email,expiresAt,activationUrl:publicUrl+"/customer-activate.html?"+activationQuery.toString(),delivery:"copy_link_manually"});
     }catch(error){next(error);}
   });
 
