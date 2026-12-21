@@ -348,7 +348,7 @@ Planned · Designed · In Development · Code Present · Setup Blocked · Tested
 | 283 | Experience Center Home | `/experience-center-home` | Code Present — consolidated in experience-center.html |
 | 284 | Demo Catalog | `/demo-catalog` | Code Present — consolidated in experience-center.html |
 | 285 | Demo Detail | `/demo-detail` | Code Present — in-page detail within experience-center.html |
-| 286 | Industry Templates | `/industry-templates` | Code Present — 10 starter industry concepts in Experience Center |
+| 286 | Industry Templates | `/industry-templates` | Code Present — 10 starter industry concepts, each with six styles × five layouts × ten page architectures (3,000 selectable directions) |
 | 287 | Business Type Selector | `/business-type-selector` | Code Present — separate business category directory in Experience Center |
 | 288 | Use Case Explorer | `/use-case-explorer` | Planned |
 | 289 | Feature Playground | `/feature-playground` | Planned |
@@ -359,7 +359,7 @@ Planned · Designed · In Development · Code Present · Setup Blocked · Tested
 | 294 | Staff Workspace Preview | `/staff-workspace-preview` | Planned |
 | 295 | Website Preview | `/website-preview` | Planned |
 | 296 | Device Preview | `/device-preview` | Planned |
-| 297 | Theme Variations | `/theme-variations` | Code Present — six selectable UI style systems in Experience Center |
+| 297 | Theme Variations | `/theme-variations` | Code Present — six selectable UI style systems, five layouts and ten page-architecture presets in Experience Center |
 | 298 | Component Showcase | `/component-showcase` | Planned |
 | 299 | Workflow Showcase | `/workflow-showcase` | Planned |
 | 300 | Accessibility Showcase | `/accessibility-showcase` | Planned |
