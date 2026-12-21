@@ -49,12 +49,19 @@ The API listens on port 4000 by default. Configure `APP_ORIGIN` to the exact bro
 - `POST /api/v1/auth/logout`
 - `GET /api/v1/me`
 - `GET /api/v1/organizations/:organizationId/members`\n- `GET|POST /api/v1/organizations/:organizationId/customers` and `PATCH|DELETE .../customers/:id`\n- `GET|POST /api/v1/organizations/:organizationId/projects` and `PATCH .../projects/:id`\n- `GET|POST /api/v1/organizations/:organizationId/tasks` and `PATCH|DELETE .../tasks/:id`
+- `GET|POST|PATCH /api/v1/organizations/:organizationId/products` and `POST .../products/:id/stock-adjustments`
+- `GET|POST|PATCH /api/v1/organizations/:organizationId/expenses`
+- `GET|POST|PATCH /api/v1/organizations/:organizationId/invoices` and `POST .../invoices/:id/payments`
+- `GET|POST|PATCH /api/v1/organizations/:organizationId/employees`
+- `GET|POST|PATCH /api/v1/organizations/:organizationId/tickets`
+- `GET|POST|PATCH /api/v1/organizations/:organizationId/campaigns`
+- `GET /api/v1/organizations/:organizationId/reports/summary`
 
 Registration accepts `name`, `email`, `password` (minimum 12 characters) and `organizationName`. Browser requests use cookie sessions and must include credentials.
 
 ## Production limitations
 
-**This is not a production SaaS release.** The API is not deployed or connected to the public GitHub Pages frontend. The workspace continues to store demo records in browser-local storage. The new CRM, project and task endpoints are development API routes only; they are not yet connected to the public frontend or hosted backend.
+**This is not a production SaaS release.** The API is not deployed or connected to the public GitHub Pages frontend. Operations APIs are development-only and require local database migrations. The workspace continues to store demo records in browser-local storage. The CRM, project, task, finance, inventory, HR, support, marketing and summary endpoints are development API routes only; they are not yet connected to the public frontend or hosted backend.
 
 Before production business data is allowed, the platform still needs email verification, password reset, MFA, invitations, complete default-deny RBAC, PostgreSQL row-level security, comprehensive cross-tenant tests, shared rate limiting, backup/restore drills, TLS, managed secrets, monitoring, deployment hardening and an independent security review. The current authentication rate limiter is in-memory and suitable only for a single-process development instance. Production cross-site cookie deployment also requires deliberate `SameSite=None; Secure` and trusted-origin configuration.
 
