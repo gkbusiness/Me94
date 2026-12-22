@@ -69,27 +69,29 @@
   const modal = document.createElement("section");
   modal.className = "bos-search-overlay";
   modal.hidden = true;
-  modal.innerHTML = '<div class="bos-search-backdrop" data-search-close></div><div class="bos-search-dialog" role="dialog" aria-modal="true" aria-labelledby="bosSearchTitle"><div class="bos-search-top"><div><span class="bos-search-eyebrow">BUSINESSOS · UNIVERSAL SEARCH</span><h2 id="bosSearchTitle">Find anything across BusinessOS.</h2></div><button class="bos-search-close" type="button" data-search-close aria-label="Close search">×</button></div><label class="bos-search-input-wrap"><span aria-hidden="true">⌕</span><input id="bosSearchInput" type="search" autocomplete="off" placeholder="Search pages, features, tools, workflows…" aria-label="Search BusinessOS"><kbd>ESC</kbd></label><div class="bos-search-status" id="bosSearchStatus" aria-live="polite">Search across platform pages, feature guides and tools.</div><div class="bos-search-results" id="bosSearchResults" role="listbox" aria-label="Search results"></div><div class="bos-search-footer"><span>↑ ↓ Navigate <b>↵</b> Open</span><span>Searches public page content only</span></div></div>';
+  modal.innerHTML = '<div class="bos-search-backdrop" data-search-close></div><div class="bos-search-dialog" role="dialog" aria-modal="true" aria-labelledby="bosSearchTitle"><div class="bos-search-top"><div><span class="bos-search-eyebrow">BUSINESSOS · UNIVERSAL SEARCH</span><h2 id="bosSearchTitle">Find anything across BusinessOS.</h2></div><button class="bos-search-close" type="button" data-search-close aria-label="Close search">×</button></div><label class="bos-search-input-wrap"><span aria-hidden="true">⌕</span><input id="bosSearchInput" type="search" autocomplete="off" placeholder="Search pages, features, tools, workflows…" aria-label="Search BusinessOS"></label><div class="bos-search-status" id="bosSearchStatus" aria-live="polite">Search across platform pages, feature guides and tools.</div><div class="bos-search-results" id="bosSearchResults" role="listbox" aria-label="Search results"></div><div class="bos-search-footer"><span>Explore pages, features and workflows across BusinessOS</span><span>Searches public page content only</span></div></div>';
   document.body.appendChild(modal);
   const input = modal.querySelector("#bosSearchInput"), resultBox = modal.querySelector("#bosSearchResults"), status = modal.querySelector("#bosSearchStatus");
   function addTrigger(){
     if(document.querySelector(".bos-search-trigger")) return;
     const button = document.createElement("button");
-    button.type = "button"; button.className = "bos-search-trigger";
+    button.type = "button";
+    button.className = "bos-search-trigger";
     button.innerHTML = '<span class="bos-search-glass" aria-hidden="true">⌕</span><span class="bos-search-trigger-label"><b>Search BusinessOS</b><small>Find pages, features, tools and workflows</small></span><span class="bos-search-trigger-hint" aria-hidden="true">Explore <span>↗</span></span>';
     button.setAttribute("aria-label","Search all BusinessOS pages and features");
     button.addEventListener("click",openSearch);
-    const header = document.querySelector("header");
-    if(header){
-      const mobileMenu = header.nextElementSibling && header.nextElementSibling.matches(".mobile-menu") ? header.nextElementSibling : null;
-      (mobileMenu || header).insertAdjacentElement("afterend",button);
-    }else{
-      const main = document.querySelector("main");
-      const shell = document.querySelector(".auth-shell");
-      if(main) main.insertAdjacentElement("beforebegin",button);
-      else if(shell) shell.insertBefore(button,shell.firstChild);
-      else document.body.insertBefore(button,document.body.firstChild);
+
+    const main = document.querySelector("main");
+    if(main){
+      const intro = main.querySelector(":scope > .hero, :scope > .suite-hero, :scope > .ec-hero, :scope > .el-hero, :scope > .sf-hero, :scope > .wo-hero, :scope > .heading, :scope > .auth-panel, :scope > .notice, :scope > .draft");
+      if(intro) intro.insertAdjacentElement("afterend",button);
+      else if(main.firstElementChild) main.insertBefore(button,main.firstElementChild.nextElementSibling);
+      else main.appendChild(button);
+      return;
     }
+    const header = document.querySelector("header");
+    if(header) header.insertAdjacentElement("afterend",button);
+    else document.body.appendChild(button);
   }
   function openSearch(){
     modal.hidden = false; document.body.classList.add("bos-search-open");
