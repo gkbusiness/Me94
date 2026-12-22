@@ -42,7 +42,9 @@ Run this command on a trusted machine with the production database connection av
 
 Owner:
 ```sh
-PROVISION_PASSWORD='use-a-unique-strong-password' npm run provision:identity -- owner owner@example.com "Owner Name" "Business Workspace"
+read -s -p "Temporary Owner password: " PROVISION_PASSWORD; printf '\\n'; export PROVISION_PASSWORD
+npm run provision:identity -- owner owner@example.com "Owner Name" "Business Workspace"
+unset PROVISION_PASSWORD
 ```
 
 Global Admin:
@@ -50,7 +52,9 @@ Global Admin:
 2. Set `PROVISION_PASSWORD` only in the trusted terminal environment.
 3. Run:
 ```sh
-PROVISION_PASSWORD='use-a-unique-strong-password' npm run provision:identity -- admin admin@example.com "Platform Operator"
+read -s -p "Temporary Admin password: " PROVISION_PASSWORD; printf '\\n'; export PROVISION_PASSWORD
+npm run provision:identity -- admin admin@example.com "Platform Operator"
+unset PROVISION_PASSWORD
 ```
 
 The CLI writes a verified identity and, for Owner, creates the initial organization and owner membership in one transaction. It does not print the password. Rotate the temporary environment variable immediately after use. Use a secure password manager rather than reusing an existing password.
