@@ -427,7 +427,11 @@ test("Experience Center removes exactly 1800 category-specific overlapping combi
  const layoutEnd=script.indexOf("];",layoutStart);
  assert.ok(layoutStart>=0&&layoutEnd>layoutStart,"Structural layout catalogue must exist");
  assert.equal([...script.slice(layoutStart,layoutEnd).matchAll(/\["/g)].length,12,"All 12 structural layouts must remain");
- assert.ok(script.includes("const curatedCombinationRemovalTotal=1800;"));\n assert.ok(script.includes("duplicateProfileIds=[\\"v15\\",\\"v23\\",\\"v27\\",\\"v30\\",\\"v37\\",\\"v38\\",\\"v39\\"]"));\n assert.match(script,/getCategoryWebsiteVariants\\(d\\)/);\n assert.match(script,/getCategoryWebsiteVariants\\(selectedCategory\\)/);
- assert.ok(script.includes("categoryWebsiteVariants.length"));
- assert.match(script,/12 structural layouts/);\n assert.doesNotMatch(script,/28 visual systems|Explore 516 combinations/);
+ assert.ok(script.includes("const curatedCombinationRemovalTotal=1800;"));
+ assert.match(script,/const duplicateProfileIds=\["v15","v23","v27","v30","v37","v38","v39"\]/);
+ assert.match(script,/profilesToExclude=categoryIndex===demos\.length-1\?duplicateProfileIds\.slice\(0,6\):duplicateProfileIds/);
+ assert.match(script,/categoryWebsiteVariants\.filter\(variant=>/);
+ assert.match(script,/getCategoryWebsiteVariants\(selectedCategory\)/);
+ assert.ok(script.includes("43 visual systems before curation"));
+ assert.doesNotMatch(script,/28 visual systems|Explore 516 combinations/);
 });
