@@ -518,3 +518,6 @@ body.ec-standalone-studio .ec-live-frame[data-device=mobile]{width:min(390px,cal
 @media(max-width:680px){.ec-live-direction-grid,.ec-live-quote-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ec-live-direction-image{height:165px}.ec-live-quote-card{min-height:220px;padding:12px}.ec-live-direction-caption p{font-size:8px}}
 @media(max-width:390px){.ec-live-direction-grid,.ec-live-quote-grid{grid-template-columns:1fr}.ec-live-direction-image{height:190px}}
 @media(prefers-reduced-motion:reduce){.ec-live-direction-window,.ec-live-direction-image>img,.ec-live-quote-card{transition:none!important}.ec-live-direction-card:hover .ec-live-direction-window,.ec-live-quote-card:hover{transform:none}}
+
+.ec-live-release-marker{display:flex;width:max-content;max-width:100%;align-items:center;gap:7px;margin:0 auto 20px;border:1px solid #d9e7dc;background:#f2f8f3;color:#315f3d;border-radius:99px;padding:7px 11px;font:800 8px Manrope,Arial,sans-serif;letter-spacing:.07em}
+.ec-live-release-marker i{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#299b59;box-shadow:0 0 0 3px #299b591a}
