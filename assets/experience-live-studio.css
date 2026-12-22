@@ -351,3 +351,16 @@
 @media(max-width:900px){.ec-live-frame .ec-site-preview .ec-service-grid,.ec-live-frame .ec-site-preview .ec-live-capability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ec-live-frame .ec-site-preview .ec-motion-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:680px){.ec-live-frame .ec-site-preview .ec-site-nav{align-items:flex-start;flex-wrap:wrap}.ec-live-frame .ec-site-preview .ec-site-nav nav{width:100%;margin-left:0;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}.ec-live-frame .ec-site-preview .ec-service-grid,.ec-live-frame .ec-site-preview .ec-live-capability-grid,.ec-live-frame .ec-site-preview .ec-motion-grid{grid-template-columns:1fr 1fr}.ec-live-frame .ec-site-preview .ec-shared-visual{grid-template-columns:1fr}.ec-live-frame .ec-site-preview .ec-live-premium-trust{gap:10px}.ec-live-frame .ec-site-preview .ec-multipage-gallery,.ec-live-frame .ec-site-preview .ec-multipage-pricing,.ec-live-frame .ec-site-preview .ec-multipage-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.ec-live-frame .ec-site-preview .ec-site-hero-cover{animation:none!important;transform:none!important}.ec-live-frame .ec-site-preview .ec-service,.ec-live-frame .ec-site-preview .ec-live-capability-grid article,.ec-live-frame .ec-site-preview .ec-live-premium-actions button{transition:none!important}.ec-live-frame .ec-site-preview .ec-service:hover,.ec-live-frame .ec-site-preview .ec-live-capability-grid article:hover,.ec-live-frame .ec-site-preview .ec-live-premium-actions button:hover{transform:none!important}}
+
+
+/* Keep editor-controlled visibility and restore responsive design controls in standalone mode. */
+.ec-live-frame .ec-site-preview [hidden]{display:none!important}
+.ec-live-frame .ec-site-preview[data-layout="centered"] .ec-site-hero{text-align:center;margin-inline:auto;max-width:980px}
+.ec-live-frame .ec-site-preview[data-layout="centered"] .ec-site-hero>p{margin-inline:auto}
+.ec-live-frame .ec-site-preview[data-layout="centered"] .ec-site-hero .ec-live-premium-actions{justify-content:center}
+.ec-live-frame .ec-site-preview[data-layout="immersive"] .ec-site-hero{min-height:360px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,var(--site-soft),#fff)}
+.ec-live-frame .ec-site-preview[data-layout="immersive"] .ec-site-hero h3{font-size:clamp(34px,5vw,60px)}
+.ec-live-frame .ec-site-preview[data-font="editorial"]{font-family:Georgia,"Times New Roman",serif}
+.ec-live-frame .ec-site-preview[data-font="editorial"] h2,.ec-live-frame .ec-site-preview[data-font="editorial"] h3,.ec-live-frame .ec-site-preview[data-font="editorial"] h4{font-family:Georgia,"Times New Roman",serif;font-weight:500}
+.ec-live-frame .ec-site-preview[data-font="technical"]{font-family:"Trebuchet MS",Arial,sans-serif}
+.ec-live-frame .ec-site-preview[data-font="technical"] h2,.ec-live-frame .ec-site-preview[data-font="technical"] h3,.ec-live-frame .ec-site-preview[data-font="technical"] h4{font-family:"Trebuchet MS",Arial,sans-serif;font-weight:800;letter-spacing:-.055em}
