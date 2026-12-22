@@ -38,3 +38,9 @@ The repository CI syntax check and unit tests validate integration and feature p
 - Playground preview reset uses the current combination baseline; saved versions can be restored and compared side by side.
 - Review notes are anchored to the current sample page and section in this browser.
 - Exported editor HTML links to the published live-studio stylesheet; it is a styled snapshot of the current page, not a production website bundle.
+
+
+## Editor persistence
+- The standalone editor now exposes Load saved draft beside Save draft.
+- Drafts restore the editor's saved content, design, palette, typography, section visibility and image URL in this browser.
+- Large uploaded image data is excluded from the saved draft when it exceeds the local storage safety threshold; the editor explains this.
