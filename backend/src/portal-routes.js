@@ -28,7 +28,7 @@ export function registerPortalRoutes(app,{pool,requireAuth,requireMembership,lim
     const {email,password,portal}=parsed.data;
     try{
       const result=await pool.query("SELECT id,full_name,email_normalized,password_hash,is_active,email_verified_at FROM users WHERE email_normalized=$1",[email.toLowerCase()]);
-      const user=result.rows[0];const valid=user&&user.is_active&&user.email_verified_at&&await argon2.verify(user.password_hash,password);
+      const user=result.rows[0];
       if(!user||!user.is_active||!await argon2.verify(user.password_hash,password))return res.status(401).json({error:"invalid_credentials"});\n      if(!user.email_verified_at)return res.status(403).json({error:"email_not_verified"});
       let context={};
       if(portal==="owner"){
