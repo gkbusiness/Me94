@@ -192,5 +192,5 @@ function initialiseReveal(){
  if(grid)new MutationObserver(()=>grid.querySelectorAll(".ec-card:not(.ec-reveal)").forEach(el=>{el.classList.add("ec-reveal");observer.observe(el);})).observe(grid,{childList:true});
 }
 
-addEcLanguageToggle();renderCategories();renderGrid();
+window.addEventListener('businessos:language-change',e=>{ecLanguage=e.detail.language;applyEcLanguage();});renderCategories();renderGrid();
 })();
