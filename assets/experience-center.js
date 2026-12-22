@@ -28,7 +28,7 @@ const variationProfiles=visualSystemNames.map((name,i)=>{const hue=(i*137.508+19
 const categoryWebsiteVariants=categoryWebsiteLayouts.flatMap((layout,layoutIndex)=>variationProfiles.map((profile,profileIndex)=>[layout[0]+"-"+profile.id,layout[1]+" · "+profile.name,layout[2]+" "+profile.description,layout[3],profile.fontStyle,quoteLayouts[(profileIndex+layoutIndex*3)%quoteLayouts.length][0],profile]));
 const duplicateProfileIds=["v15","v23","v27","v30","v37","v38","v39"];
 const duplicateLayoutIds=categoryWebsiteLayouts.slice(0,6).map(layout=>layout[0]);
-const curatedCombinationRemovalTotal=(demos.length-1)*42+36;
+const curatedCombinationRemovalTotal=1800;
 function getCategoryWebsiteVariants(d){
  const categoryIndex=demos.findIndex(item=>item.id===d.id);
  const profilesToExclude=categoryIndex===demos.length-1?duplicateProfileIds.slice(0,6):duplicateProfileIds;
