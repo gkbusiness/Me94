@@ -466,3 +466,9 @@ body.ec-standalone-studio .ec-live-frame[data-device=mobile]{width:min(390px,cal
 @media(max-width:1050px){.ec-live-capability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.ec-live-capability-grid{grid-template-columns:1fr}.ec-live-capability-image{height:175px}.ec-live-capabilities{padding:32px 15px}.ec-live-capability-copy{padding:14px}.ec-live-toolbar{gap:7px}}
 @media(prefers-reduced-motion:reduce){.ec-live-capability-card,.ec-live-capability-image img{transition:none!important}.ec-live-capability-card:hover{transform:none}}
+
+/* Live Studio release marker and improved capability browsing */
+.ec-live-capability-card{transition:transform .24s ease,box-shadow .24s ease}
+.ec-live-capability-card:hover{transform:translateY(-3px);box-shadow:0 18px 42px #152b1d16}
+.ec-live-capability-image img{display:block;width:100%;height:100%;object-fit:cover}
+@media(prefers-reduced-motion:reduce){.ec-live-capability-card{transition:none}.ec-live-capability-card:hover{transform:none}}
