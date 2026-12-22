@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_NAME = "businessos-shell-v55";
+const CACHE_NAME = "businessos-shell-v56";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -33,9 +33,9 @@ const APP_SHELL = [
   "./assets/experience-enterprise.css",
   "./assets/experience-enterprise.js",
   "./assets/experience-live-studio.css",
-  "./assets/experience-live-studio.js?v=live-12",
+  "./assets/experience-live-studio.js?v=live-13",
   "./assets/experience-center.css?v=ec-32",
-  "./assets/experience-live-studio.css?v=live-12",
+  "./assets/experience-live-studio.css?v=live-13",
   "./assets/experience-live-studio.js",
   "./app.html",
   "./assets/styles.css",
