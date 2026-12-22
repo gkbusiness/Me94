@@ -81,9 +81,19 @@ const loginSchema = z.object({
   password: z.string().min(1).max(128)
 });
 
-function requireAuth(req, res, next) {
+async function requireAuth(req, res, next) {
   if (!req.session.userId) return res.status(401).json({ error: "authentication_required" });
-  next();
+  try {
+    const active = await pool.query(
+      "SELECT 1 FROM users WHERE id=$1 AND is_active=true AND email_verified_at IS NOT NULL",
+      [req.session.userId]
+    );
+    if (!active.rowCount) {
+      req.session.destroy(() => {});
+      return res.status(401).json({ error: "authentication_required" });
+    }
+    next();
+  } catch (error) { next(error); }
 }
 
 async function requireMembership(req, res, next) {
@@ -140,7 +150,7 @@ app.post("/api/v1/auth/login", limitAuth, async (req, res, next) => {
   if (!parsed.success) return res.status(400).json({ error: "invalid_input" });
   try {
     const result = await pool.query(
-      "SELECT id, full_name, email_normalized, password_hash, is_active FROM users WHERE email_normalized = $1",
+      "SELECT id, full_name, email_normalized, password_hash, is_active, email_verified_at FROM users WHERE email_normalized = $1",
       [parsed.data.email.toLowerCase()]
     );
     const user = result.rows[0];
