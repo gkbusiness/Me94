@@ -1306,3 +1306,6 @@ body.ec-standalone-studio .ec-live-frame[data-device=mobile]{width:min(390px,cal
  #ecLiveClone .ec-site-preview .ec10-card-copy p{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){#ecLiveClone *,#ecLiveClone *:before,#ecLiveClone *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Live quote layout controls and selected Reviews-page preview */
+.ec-editor-combination-group .ec-editor-copy{margin:8px 0 12px;color:#748176;font:500 10px/1.6 "DM Sans",sans-serif}.ec-editor-combination-grid [data-quote-layout][aria-pressed=true]{border-color:#176b45;background:#edf6ef;box-shadow:0 0 0 2px #176b4518}.ec-live-review-selected{max-width:900px;margin:18px auto 65px;padding:clamp(18px,4vw,38px);border:1px solid #e5ece6;border-radius:16px;background:#fff}.ec-live-review-selected .ec-quote-preview{margin:0 auto 18px}.ec-live-review-selected>p{color:#7a897e;font-size:10px;line-height:1.6}.ec-live-review-selected>button{border:0;border-radius:8px;background:var(--live-accent);color:#fff;padding:11px 15px;font:700 10px "DM Sans",sans-serif;cursor:pointer}
