@@ -445,10 +445,24 @@ function initialiseCombinationFlow(){
   bar.innerHTML='<div class="ec-flow-inner">'+backCategories+'<a class="ec-flow-back" href="experience-center.html?view=combinations&category='+encodeURIComponent(categoryId)+'">← Back to '+esc(selectedCategory.name)+' combinations</a><div class="ec-flow-title"><span>STEP 3 OF 3 · INDIVIDUAL WEBSITE PREVIEW</span><h1>Explore this <em>website design.</em></h1><p>Preview the selected combination on desktop, tablet and mobile. This is an individual design preview, not the combination list.</p></div></div>';
   main.querySelectorAll(":scope > section").forEach(section=>{if(section.id!=="demoDetail"&&section.id!=="ecFlowNavigation")section.hidden=true;});
   $("demoDetail").classList.add("is-open");
-  openDemo(categoryId,combinationKey);
   const selected=categoryWebsiteVariants.find(item=>item[0]===combinationKey);
-  if(!selected){$("detailTitle").textContent="Combination not found";$("detailDescription").textContent="This design combination could not be found. Return to the category list and select another combination.";}
-  else{$("detailEyebrow").textContent="03 / "+selected[1].toUpperCase();$("detailDescription").textContent=selected[2]+" · "+selected[6].description;}
+  if(!selected){
+   $("detailTitle").textContent="Combination not found";
+   $("detailDescription").textContent="This design combination could not be found. Return to the category list and select another combination.";
+  }else{
+   openDemo(categoryId,combinationKey);
+   const profile=selected[6],site=$("sitePreview");
+   const layoutMap={"editorial":"stacked","luxury":"immersive","minimal":"classic","corporate":"classic","bold":"stacked","bento":"grid","swiss":"split","glass":"immersive","commerce":"grid","portfolio":"immersive","studio":"stacked","midnight":"immersive"};
+   site.dataset.variation=profile.id;
+   site.dataset.style=selected[3];
+   site.dataset.layout=layoutMap[selected[3]]||"split";
+   site.dataset.font=selected[4];
+   site.dataset.textStyle=selected[4];
+   [["--site-accent",profile.accent],["--site-soft",profile.paper],["--site-paper",profile.paper],["--site-ink",profile.ink],["--site-muted",profile.muted],["--site-line",profile.line],["--site-radius",profile.radius],["--site-display",profile.display],["--site-body",profile.body],["--site-accent-ink",profile.accentInk]].forEach(([name,value])=>site.style.setProperty(name,value));
+   $("detailEyebrow").textContent="03 / "+selected[1].toUpperCase();
+   $("detailTitle").textContent=selected[1];
+   $("detailDescription").textContent=selected[2]+" · "+profile.description+" · Combination "+combinationKey;
+  }
   $("closeDetail").textContent="← Back to combinations";$("closeDetail").onclick=()=>{location.href="experience-center.html?view=combinations&category="+encodeURIComponent(categoryId)};
   $("demoDetail").scrollIntoView({block:"start"});
  }else{
