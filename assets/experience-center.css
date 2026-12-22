@@ -969,3 +969,5 @@ body{background:#fbfcfb;color:var(--ecx-ink);font-family:Inter,"DM Sans",system-
 .ec-card-art-variant[data-look="midnight"] .ec-browser-brand{color:#a6c5ff}
 @media(max-width:1050px){.ec-category-website-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.ec-category-website-grid{grid-template-columns:1fr;gap:12px}.ec-variant-card .ec-card-art{height:190px}.ec-variant-card .ec-card-body{padding:14px}.ec-variant-card .ec-card-foot{align-items:flex-start;flex-direction:column}.ec-variant-card .ec-card-foot small{max-width:none}}
+
+.ec-card-art-variant[data-look="editorial"] .ec-browser{border-radius:4px;background:#faf8f3;border-color:#e4ded2}.ec-card-art-variant[data-look="editorial"] .ec-browser-content strong{font-family:Georgia,serif;font-size:21px;font-weight:400;max-width:82%}
