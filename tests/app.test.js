@@ -307,7 +307,7 @@ test("Standalone studio preserves every original industry demo page and restores
  assert.match(studio,/standalonePayload\.pages\.find/);
  assert.match(studio,/item\.html\+featureSection/);
  assert.match(studio,/standalonePayload\.features/);
- assert.match(studio,/COMPLETE WEBSITE FEATURE LIBRARY/);
+ assert.match(studio,/INDUSTRY-SPECIFIC WEBSITE SYSTEM/);
  assert.match(studio,/ec-live-premium-trust/);
  assert.match(studio,/ec-live-image-caption/);
  assert.match(studio,/cover\.src=state\.heroImage/);
@@ -329,7 +329,7 @@ test("Standalone website preview restores all original editor controls and appli
  assert.match(studio,/site\.dataset\.font=state\.font/);
  assert.match(studio,/site\.dataset\.textStyle/);
  assert.match(studio,/standalonePayload\.features/);
- assert.match(studio,/COMPLETE WEBSITE FEATURE LIBRARY/);
+ assert.match(studio,/INDUSTRY-SPECIFIC WEBSITE SYSTEM/);
  assert.match(styles,/\.ec-live-frame \.ec-site-preview \[hidden\]/);
  assert.match(page,/experience-live-studio\.js\?v=live-13/);
  assert.match(center,/experience-live-studio\.js\?v=live-13/);
