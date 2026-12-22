@@ -433,16 +433,16 @@ function initialiseCombinationFlow(){
  if(!main)return;
  let bar=$("ecFlowNavigation");
  if(!bar){bar=document.createElement("section");bar.id="ecFlowNavigation";bar.className="ec-flow-navigation";main.insertAdjacentElement("afterbegin",bar);}
- const category=demos.find(item=>item.id===categoryId);
+ const selectedCategory=demos.find(item=>item.id===categoryId);
  const backCategories='<a class="ec-flow-back" href="experience-center.html">← All business categories</a>';
- if(view==="combinations"&&category){
+ if(view==="combinations"&&selectedCategory){
   businessType=categoryId;category="all";variantPage=1;
   bar.innerHTML='<div class="ec-flow-inner">'+backCategories+'<div class="ec-flow-title"><span>STEP 2 OF 3 · WEBSITE COMBINATIONS</span><h1>'+esc(demos.find(item=>item.id===categoryId).name)+' <em>website concepts</em></h1><p>Choose one of 516 combinations. Each card has its own structural layout and visual-system configuration. Open any card to see its dedicated full website preview.</p><div class="ec-flow-count"><b>516</b> combinations <i>·</i> 12 structural layouts <i>·</i> 43 visual systems</div></div></div>';
   const section=$("catalog");section.querySelector(".ec-section-head").hidden=true;section.querySelector(".ec-toolbar").hidden=true;section.querySelector(".ec-category-heading").hidden=true;$("businessCategoryGrid").hidden=true;section.querySelector(".ec-family-filter").hidden=true;section.querySelector(".ec-style-library").hidden=true;const count=$("resultCount");count.innerHTML="<b>516</b> unique website combinations · Select a design to open its preview";count.parentElement.querySelector("span:last-child").textContent="Each card opens a separate website preview";
   renderGrid();
   section.scrollIntoView({block:"start"});
- }else if(view==="preview"&&category){
-  bar.innerHTML='<div class="ec-flow-inner">'+backCategories+'<a class="ec-flow-back" href="experience-center.html?view=combinations&category='+encodeURIComponent(categoryId)+'">← Back to '+esc(category.name)+' combinations</a><div class="ec-flow-title"><span>STEP 3 OF 3 · INDIVIDUAL WEBSITE PREVIEW</span><h1>Explore this <em>website design.</em></h1><p>Preview the selected combination on desktop, tablet and mobile. This is an individual design preview, not the combination list.</p></div></div>';
+ }else if(view==="preview"&&selectedCategory){
+  bar.innerHTML='<div class="ec-flow-inner">'+backCategories+'<a class="ec-flow-back" href="experience-center.html?view=combinations&category='+encodeURIComponent(categoryId)+'">← Back to '+esc(selectedCategory.name)+' combinations</a><div class="ec-flow-title"><span>STEP 3 OF 3 · INDIVIDUAL WEBSITE PREVIEW</span><h1>Explore this <em>website design.</em></h1><p>Preview the selected combination on desktop, tablet and mobile. This is an individual design preview, not the combination list.</p></div></div>';
   main.querySelectorAll(":scope > section").forEach(section=>{if(section.id!=="demoDetail")section.hidden=true;});
   $("demoDetail").classList.add("is-open");
   openDemo(categoryId,combinationKey);
