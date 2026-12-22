@@ -67,6 +67,7 @@ export function registerIdentityRoutes(app,{pool,requireAuth,requireMembership,l
     } catch(error) {
       await client.query("ROLLBACK");
       if(userId)await pool.query("DELETE FROM users WHERE id=$1 AND email_verified_at IS NULL",[userId]).catch(()=>{});
+      if(error?.code==="EMAIL_DELIVERY_FAILED")return res.status(202).json({message:"If this address can be registered, a verification email will be sent."});
       tokenError(error,next,res);
     } finally {client.release();}
   });
@@ -98,11 +99,17 @@ export function registerIdentityRoutes(app,{pool,requireAuth,requireMembership,l
       if(found.rowCount) {
         const token=await issueAuthToken(pool,{userId:found.rows[0].id,purpose:"password_reset",minutes:30});
         const actionUrl=publicActionUrl("reset-password.html",token);
-        const delivery=await sendBusinessOSEmail({
-          to:parsed.data.email.toLowerCase(),subject:"Reset your BusinessOS password",
-          text:"A password reset was requested for your BusinessOS account. This link expires in 30 minutes.",
-          actionUrl,actionLabel:"Reset password"
-        });
+        let delivery;
+        try {
+          delivery=await sendBusinessOSEmail({
+            to:parsed.data.email.toLowerCase(),subject:"Reset your BusinessOS password",
+            text:"A password reset was requested for your BusinessOS account. This link expires in 30 minutes.",
+            actionUrl,actionLabel:"Reset password"
+          });
+        } catch(error) {
+          if(error?.code==="EMAIL_DELIVERY_FAILED")return res.status(202).json({message:"If an active account exists for this address, password reset instructions will be sent."});
+          throw error;
+        }
         return res.status(202).json({
           message:"If an active account exists for this address, password reset instructions will be sent.",
           ...(delivery.previewUrl?{developmentActionUrl:delivery.previewUrl}:{})
