@@ -71,3 +71,13 @@
 .el-tool-page .el-tool-next{margin-top:40px}
 @media(max-width:900px){.el-window-grid{grid-template-columns:1fr}.el-tool-guide-mount{min-height:0}.el-window-heading{align-items:flex-start;flex-direction:column}.el-window-mode{margin-top:0}}
 @media(max-width:760px){.el-tool-window{width:calc(100% - 30px);padding-top:34px;margin-bottom:40px}.el-window-heading h2{font-size:29px}.el-guide-window,.el-play-window{border-radius:14px}.el-tool-guide-mount{padding:15px 14px 7px}.el-window-order-link{margin:0 14px 14px}.el-play-window-body{padding:14px}.el-guide-tabs{padding:9px}.el-guide-tabs button{padding:8px 10px;font-size:8px}}
+
+/* Consistent action system across every dedicated interactive concept tool. */
+.el-tool-hero-actions .el-tool-back,.el-tool-next-links a,.el-tool-page .el-back-link,.el-tool-page .el-transparency>a{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 16px;border:1px solid #d7e4d8;border-radius:999px;background:#fff;color:#2c6240!important;text-decoration:none!important;font-size:10px;font-weight:850;line-height:1.35;box-shadow:0 4px 13px rgba(25,55,34,.055);transition:transform .2s,box-shadow .2s,border-color .2s,background .2s;
+}
+.el-tool-hero-actions .el-tool-back:hover,.el-tool-next-links a:hover,.el-tool-page .el-back-link:hover,.el-tool-page .el-transparency>a:hover{transform:translateY(-2px);border-color:#b8d0bb;background:#f7fbf7;box-shadow:0 9px 20px rgba(25,55,34,.09);}
+.el-tool-next-links a:last-child,.el-tool-page .el-transparency>a{border-color:#285e3b;background:#285e3b;color:#fff!important;box-shadow:0 7px 17px rgba(40,94,59,.15);}
+.el-tool-next-links a:last-child:hover,.el-tool-page .el-transparency>a:hover{background:#1f4c30;border-color:#1f4c30;}
+.el-tool-page .el-window-order-link{min-height:44px;align-items:center;border:1px solid #d7e8d8;box-shadow:0 5px 14px rgba(35,91,52,.07);}
+@media(max-width:760px){.el-tool-hero-actions{align-items:stretch}.el-tool-hero-actions>a{flex:1}.el-tool-next-links{width:100%;gap:9px}.el-tool-next-links a{flex:1;min-height:44px;text-align:center}.el-tool-next-links a:last-child{width:100%;}}
