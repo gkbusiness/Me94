@@ -23,7 +23,7 @@ const pool = new Pool({
   ssl: process.env.DATABASE_SSL === "true" ? { rejectUnauthorized: true } : undefined
 });
 const PORT = Number(process.env.PORT || 4000);
-const APP_ORIGIN = process.env.APP_ORIGIN || "http://localhost:5173";
+const APP_ORIGIN = process.env.APP_ORIGIN || process.env.RENDER_EXTERNAL_URL || "http://localhost:5173";
 const API_ORIGIN = process.env.PUBLIC_API_URL ? new URL(process.env.PUBLIC_API_URL).origin : APP_ORIGIN;
 const SESSION_SECRET = process.env.SESSION_SECRET;
 const isProduction = process.env.NODE_ENV === "production";
@@ -32,7 +32,7 @@ if (!SESSION_SECRET || SESSION_SECRET.length < 32) throw new Error("SESSION_SECR
 if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is required.");
 
 app.disable("x-powered-by");
-app.set("trust proxy", process.env.TRUST_PROXY === "true" ? 1 : false);
+app.set("trust proxy", process.env.TRUST_PROXY === "true" || Boolean(process.env.RENDER_EXTERNAL_URL) ? 1 : false);
 app.use(helmet({contentSecurityPolicy:{directives:{
 "script-src":["'self'","https://checkout.razorpay.com"],
 "style-src":["'self'","'unsafe-inline'","https://fonts.googleapis.com"],
@@ -122,10 +122,24 @@ app.use("/assets", express.static(path.join(REPOSITORY_ROOT, "assets"), {
   setHeaders(res) { res.setHeader("X-Content-Type-Options", "nosniff"); }
 }));
 app.get("/", (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, "index.html")));
-app.get("/app.html", (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, "app.html")));
-for (const page of ["sign-in.html","owner-sign-in.html","admin-sign-in.html","customer-sign-in.html","admin-control-center.html","customer-workspace.html","customer-activate.html","staff-sign-in.html","verify-email.html","forgot-password.html","reset-password.html","staff-activate.html","staff-workspace.html"]) {
+const publicPages = [
+  "admin-control-center.html","admin-sign-in.html","app.html","customer-activate.html",
+  "customer-sign-in.html","customer-workspace.html","experience-center.html","experience-editor.html",
+  "experience-lab.html","experience-tool.html","forgot-password.html","index.html",
+  "owner-sign-in.html","reset-password.html","sign-in.html","special-features.html",
+  "staff-activate.html","staff-sign-in.html","staff-workspace.html","terms.html",
+  "verify-email.html","website-orders.html"
+];
+for (const page of publicPages) {
   app.get("/" + page, (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, page)));
 }
+// Only the public product directories are exposed; backend source, migrations, tests and docs stay private.
+app.use("/platform", express.static(path.join(REPOSITORY_ROOT, "platform"), {
+  index: "index.html",
+  dotfiles: "deny",
+  fallthrough: false,
+  maxAge: isProduction ? "1h" : 0
+}));
 app.get("/manifest.webmanifest", (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, "manifest.webmanifest")));
 app.get("/service-worker.js", (_req, res) => {
   res.setHeader("Service-Worker-Allowed", "/");
