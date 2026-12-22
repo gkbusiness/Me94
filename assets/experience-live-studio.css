@@ -179,3 +179,32 @@
 @media(max-width:760px){.ec-live-toolbar{max-height:26vh;overflow:auto}.ec-live-workspace{display:flex!important;flex-direction:column!important;overflow:auto!important}.ec-live-stage{height:48vh;min-height:320px;flex:0 0 48vh;padding:10px!important}.ec-editor-panel{width:100%!important;max-width:none!important;flex:0 0 auto!important;height:44vh;min-height:300px;max-height:520px;border-left:0;border-top:1px solid #dfe5ee}.ec-live-capability-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding-left:18px;padding-right:18px}.ec-live-gallery-grid,.ec-live-package-grid,.ec-live-blog-grid{grid-template-columns:1fr;padding-left:18px;padding-right:18px}.ec-live-booking-form{grid-template-columns:1fr;margin-left:16px;margin-right:16px}.ec-live-booking-form button,.ec-live-booking-form p{grid-column:auto}}
 @media(max-width:420px){.ec-live-capability-grid{grid-template-columns:1fr}.ec-live-pages button{font-size:9px!important;padding:8px 9px!important}}
 @media(prefers-reduced-motion:reduce){.ec-live-overlay *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Real industry demo pages inside the separate editor */
+.ec-live-frame .ec-site-preview{width:100%!important;max-width:none!important;min-height:100%!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;background:#fff}
+.ec-live-frame .ec-site-nav{height:auto;min-height:58px;padding:10px 22px;gap:14px;flex-wrap:wrap}
+.ec-live-frame .ec-site-nav nav{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.ec-live-frame .ec-site-nav nav button{border:0;background:transparent;color:#536257;padding:8px 10px;font-size:11px;border-radius:7px}
+.ec-live-frame .ec-site-nav nav button[aria-current=true]{background:var(--site-soft);color:var(--site-accent);font-weight:800}
+.ec-live-frame .ec-site-hero-photo{height:clamp(180px,27vw,360px)!important}
+.ec-live-frame .ec-site-hero{padding:clamp(28px,5vw,72px)!important}
+.ec-live-frame .ec-site-hero h3{font-size:clamp(28px,4vw,58px)!important;max-width:850px}
+.ec-live-frame .ec-site-hero p{font-size:clamp(13px,1.2vw,17px)!important;max-width:760px}
+.ec-live-frame .ec-site-hero small,.ec-live-frame .ec-site-hero-photo span{font-size:11px!important}
+.ec-live-frame .ec-site-sections{padding:clamp(25px,4vw,58px)!important}
+.ec-live-frame .ec-site-sections h4{font-size:clamp(19px,2vw,28px)!important}
+.ec-live-frame .ec-service-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+.ec-live-frame .ec-service{padding:0 0 16px!important;border:1px solid #e6ece7;border-radius:12px;overflow:hidden;background:#fff}
+.ec-live-frame .ec-service img{width:100%;height:150px;object-fit:cover}
+.ec-live-frame .ec-service b{display:block;font-size:14px!important;padding:0 14px;margin-top:13px}
+.ec-live-frame .ec-service small{display:block;font-size:11px!important;line-height:1.6;padding:7px 14px 0}
+.ec-live-frame .ec-multipage-hero{padding:clamp(35px,6vw,80px) 8%!important}
+.ec-live-frame .ec-multipage-hero h2{font-size:clamp(28px,4vw,50px)!important}
+.ec-live-frame .ec-multipage-hero p{font-size:14px!important}
+.ec-live-frame .ec-multipage-grid,.ec-live-frame .ec-multipage-gallery,.ec-live-frame .ec-multipage-pricing{gap:16px!important;padding:clamp(22px,4vw,52px)!important}
+.ec-live-frame .ec-multipage-card img{height:180px!important}
+.ec-live-frame .ec-multipage-card b,.ec-live-frame .ec-multipage-pricing h3{font-size:16px!important}
+.ec-live-frame .ec-multipage-card p,.ec-live-frame .ec-multipage-pricing p,.ec-live-frame .ec-multipage-pricing li{font-size:12px!important}
+.ec-live-frame .ec-site-bottom{padding:18px 24px;font-size:10px}
+.ec-live-frame .ec-site-bottom button{font-size:12px}
+@media(max-width:760px){.ec-live-frame .ec-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ec-live-frame .ec-site-nav nav{justify-content:flex-start}.ec-live-frame .ec-multipage-grid,.ec-live-frame .ec-multipage-pricing{grid-template-columns:1fr}.ec-live-frame .ec-multipage-gallery{grid-template-columns:1fr}}
