@@ -35,6 +35,34 @@
     ["platform/ai-automation-and-intelligence.html","AI Automation & Intelligence","AI assistant, automation, analytics, intelligence"],
     ["platform/administration-and-governance.html","Administration & Governance","Admin, permissions, audit, security, governance"]
   ];
+  const toolIndex = [
+    ["consultant","AI Website Consultant","website planning, business brief, AI consultant concept"],
+    ["moodboard","Design Moodboard Generator","brand palette, colours, visual identity"],
+    ["structure","Homepage Structure Builder","homepage sections, content order"],
+    ["sitemap","Website Sitemap Preview","site map, page hierarchy, navigation"],
+    ["type","Typography Studio","fonts, typography, readability"],
+    ["gallery","Image & Gallery Studio","photos, image gallery, visual assets"],
+    ["shop","E-commerce Simulator","online store, cart, product quantity, subtotal"],
+    ["booking","Booking System Simulator","appointments, calendar, reservation request"],
+    ["whatsapp","WhatsApp Integration Preview","click to chat, WhatsApp message draft"],
+    ["language","Multilingual Website Preview","Hindi English, language switch, translation"],
+    ["theme","Light & Dark Mode Preview","dark theme, light theme, appearance"],
+    ["motion","Animation Playground","motion, animation, reduced motion"],
+    ["access","Accessibility Preview","accessibility, contrast, text size"],
+    ["performance","Performance Report Preview","Core Web Vitals, speed, mobile performance"],
+    ["seo","Google Search Preview","SEO, meta title, search description"],
+    ["lead","Lead Capture Demonstration","lead form, enquiry, contact capture"],
+    ["chat","Live Chat Preview","chatbot concept, customer support chat"],
+    ["compare","Multi-Design Comparison","compare website designs, visual direction"],
+    ["feedback","Design Feedback Tool","review notes, website feedback"],
+    ["timeline","Delivery Timeline Estimator","project milestones, website timeline"],
+    ["domain","Domain Name Idea Studio","domain ideas, website address"],
+    ["hosting","Hosting Requirement Calculator","hosting, infrastructure, traffic"],
+    ["maintenance","Maintenance Planner","website care, updates, backups"],
+    ["proposal","Interactive Proposal Preview","project scope, proposal, quotation"],
+    ["favorites","Save & Compare Favorites","saved concepts, shortlist, compare"],
+    ["inspiration","Competitor Inspiration Analyzer","website inspiration, competitor review"]
+  ].map(([id,title,keywords])=>({title,description:"Open this interactive concept tool and explore its settings and sample output.",keywords,path:"experience-lab.html",url:"experience-tool.html?tool="+id}));
   let index = null, loading = null, active = -1, results = [];
   const esc = value => String(value || "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const normalize = value => String(value || "").toLocaleLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();
@@ -101,7 +129,7 @@
         return entries;
       }catch{return [{title,description:keywords,keywords,path,url:path}];}
     }));
-    const all=await loading;index=all.flat();
+    const all=await loading;index=all.flat().concat(toolIndex);
     status.textContent="Search ready · "+pages.length+" website pages indexed.";
     render(input.value);
     return index;
