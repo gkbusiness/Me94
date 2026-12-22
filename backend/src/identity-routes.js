@@ -46,7 +46,31 @@ export function registerIdentityRoutes(app,{pool,requireAuth,requireMembership,l
         "INSERT INTO users(full_name,email_normalized,password_hash) VALUES($1,$2,$3) ON CONFLICT(email_normalized) DO NOTHING RETURNING id",
         [name,normalized,passwordHash]
       );
-      if(!inserted.rowCount){await client.query("ROLLBACK");return res.status(202).json({message:"If this address can be registered, a verification email will be sent."});}
+      if(!inserted.rowCount){
+        const existing=await client.query("SELECT id,email_verified_at FROM users WHERE email_normalized=$1 FOR UPDATE",[normalized]);
+        if(existing.rowCount&&!existing.rows[0].email_verified_at){
+          userId=existing.rows[0].id;
+          const retryToken=createAuthToken();
+          await client.query("UPDATE auth_action_tokens SET consumed_at=now() WHERE user_id=$1 AND purpose='verify_email' AND consumed_at IS NULL",[userId]);
+          await client.query(
+            "INSERT INTO auth_action_tokens(user_id,purpose,token_hash,expires_at) VALUES($1,'verify_email',$2,now()+interval '30 minutes')",
+            [userId,hashAuthToken(retryToken)]
+          );
+          const retryUrl=publicActionUrl("verify-email.html",retryToken);
+          const delivery=await sendBusinessOSEmail({
+            to:normalized,subject:"Verify your BusinessOS email",
+            text:"Confirm your email address to finish setting up your BusinessOS customer account.",
+            actionUrl:retryUrl,actionLabel:"Verify email"
+          });
+          await client.query("COMMIT");
+          return res.status(202).json({
+            message:"If this address can be registered, a verification email will be sent.",
+            ...(delivery.previewUrl?{developmentActionUrl:delivery.previewUrl}:{})
+          });
+        }
+        await client.query("ROLLBACK");
+        return res.status(202).json({message:"If this address can be registered, a verification email will be sent."});
+      }
       userId=inserted.rows[0].id;
       const token=createAuthToken();
       await client.query(
