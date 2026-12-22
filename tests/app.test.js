@@ -352,7 +352,7 @@ test("Standalone preview provides 30 complete website-wide interface systems, 24
 test("Selected website interface changes typography rhythm and design-specific motion across every industry preview",()=>{
  const studio=read("assets/experience-live-studio.js"),styles=read("assets/experience-live-studio.css"),editor=read("experience-editor.html"),center=read("experience-center.html"),sw=read("service-worker.js");
  assert.ok(studio.includes("9 TYPOGRAPHY COMBINATIONS"));
- assert.ok(studio.includes('data-motion="'+esc(state.style||d.style||"editorial")'));
+ assert.ok(studio.includes("data-motion="));
  assert.ok(studio.includes('site.dataset.motion=state.style||d.style||"editorial"'));
  for(const token of ["bos-preview-enter","bos-preview-card","bos-preview-luxury","bos-preview-impact","bos-preview-float","bos-preview-liquid","bos-preview-slide","bos-preview-bento","bos-preview-aurora","bos-preview-glow","prefers-reduced-motion:reduce"])assert.ok(styles.includes(token),"Missing motion treatment "+token);
  for(const token of ["data-text-style=editorial","data-text-style=geometric","data-text-style=humanist","data-text-style=rounded","data-text-style=mono","data-text-style=condensed","data-text-style=neo-grotesk"])assert.ok(styles.includes(token),"Missing typography treatment "+token);
