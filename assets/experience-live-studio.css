@@ -752,3 +752,49 @@ body.ec-standalone-studio .ec-live-frame[data-device=mobile]{width:min(390px,cal
 @media(max-width:760px){.ec-live-frame .ec-site-preview .ec-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ec-live-frame .ec-site-preview .ec-site-nav{align-items:flex-start}.ec-live-frame .ec-site-preview .ec-site-nav nav{justify-content:flex-start}}
 @media(max-width:420px){.ec-live-frame .ec-site-preview .ec-service-grid{grid-template-columns:1fr!important}}
 @media(prefers-reduced-motion:reduce){.ec-live-frame .ec-site-preview,.ec-live-frame .ec-site-preview *{transition:none!important;animation:none!important}}
+
+
+/* RELEASE 19 — 24 category-ready quote treatments and 9 selectable font families. */
+.ec-live-frame .ec-site-preview[data-font=modern],.ec-live-frame .ec-site-preview[data-text-style=modern]{font-family:Inter,Arial,sans-serif!important}
+.ec-live-frame .ec-site-preview[data-font=editorial],.ec-live-frame .ec-site-preview[data-text-style=editorial],.ec-live-frame .ec-site-preview[data-text-style=classic]{font-family:Georgia,"Times New Roman",serif!important}
+.ec-live-frame .ec-site-preview[data-font=technical],.ec-live-frame .ec-site-preview[data-text-style=geometric],.ec-live-frame .ec-site-preview[data-text-style=condensed]{font-family:"Trebuchet MS",Arial,sans-serif!important}
+.ec-live-frame .ec-site-preview[data-font=humanist],.ec-live-frame .ec-site-preview[data-text-style=humanist]{font-family:"Segoe UI",Tahoma,sans-serif!important}
+.ec-live-frame .ec-site-preview[data-font=rounded],.ec-live-frame .ec-site-preview[data-text-style=rounded]{font-family:"Arial Rounded MT Bold","Trebuchet MS",sans-serif!important}
+.ec-live-frame .ec-site-preview[data-font=mono],.ec-live-frame .ec-site-preview[data-text-style=mono]{font-family:"Courier New",monospace!important}
+.ec-live-frame .ec-site-preview[data-font=condensed],.ec-live-frame .ec-site-preview[data-text-style=condensed]{font-family:"Arial Narrow","Trebuchet MS",sans-serif!important}
+.ec-live-frame .ec-site-preview[data-font=neo-grotesk],.ec-live-frame .ec-site-preview[data-text-style=neo-grotesk]{font-family:Arial,Helvetica,sans-serif!important}
+.ec-live-frame .ec-site-preview[data-text-style=rounded] h1,.ec-live-frame .ec-site-preview[data-text-style=rounded] h2,.ec-live-frame .ec-site-preview[data-text-style=rounded] h3{font-weight:800!important;letter-spacing:-.04em!important}
+.ec-live-frame .ec-site-preview[data-text-style=mono] h1,.ec-live-frame .ec-site-preview[data-text-style=mono] h2,.ec-live-frame .ec-site-preview[data-text-style=mono] h3{font-weight:700!important;letter-spacing:-.06em!important}
+.ec-live-frame .ec-site-preview[data-text-style=condensed] h1,.ec-live-frame .ec-site-preview[data-text-style=condensed] h2,.ec-live-frame .ec-site-preview[data-text-style=condensed] h3{font-stretch:condensed;letter-spacing:-.035em!important}
+.ec-live-quote-card{position:relative;overflow:hidden}
+.ec-live-quote-card:is(.ec-quote-editorial,.ec-quote-magazine,.ec-quote-large-type){font-family:Georgia,serif;border:0;border-left:3px solid var(--site-accent,#426c4c);border-radius:0;background:#fbfaf6;box-shadow:none;padding:22px}
+.ec-live-quote-card.ec-quote-spotlight{background:linear-gradient(145deg,#f4f8f4,#fff);border:1px solid #cbdccf;border-radius:18px;box-shadow:0 18px 38px #1b35220d}
+.ec-live-quote-card.ec-quote-minimal{border:0;border-top:1px solid #dce5dd;border-radius:0;background:transparent;box-shadow:none}
+.ec-live-quote-card.ec-quote-split{background:linear-gradient(135deg,#e9f0eb 0 32%,#fff 32%);border-radius:18px}
+.ec-live-quote-card.ec-quote-carousel{border-radius:24px;background:#172b20;color:#fff;border-color:#172b20}
+.ec-live-quote-card.ec-quote-carousel h3,.ec-live-quote-card.ec-quote-carousel blockquote,.ec-live-quote-card.ec-quote-carousel .ec-live-quote-author{color:#fff}
+.ec-live-quote-card.ec-quote-metric{border:2px solid var(--site-accent,#426c4c);border-radius:6px;background:#f7fbf7}
+.ec-live-quote-card.ec-quote-video{background:#17191d;color:#fff;border:0;border-radius:16px}
+.ec-live-quote-card.ec-quote-video h3,.ec-live-quote-card.ec-quote-video blockquote,.ec-live-quote-card.ec-quote-video .ec-live-quote-author{color:#fff}
+.ec-live-quote-card.ec-quote-logo{border:1px dashed #aab9ad;background:#fff;border-radius:4px}
+.ec-live-quote-card.ec-quote-timeline{border-radius:4px;border-left:4px solid var(--site-accent,#426c4c);background:#f5f7f4}
+.ec-live-quote-card.ec-quote-masonry{border-radius:22px;box-shadow:0 12px 30px #1d34250e;background:#fff}
+.ec-live-quote-card.ec-quote-magazine{min-height:270px;padding:25px 22px;background:#f7f3eb}
+.ec-live-quote-card.ec-quote-chat{border:0;border-radius:22px 22px 22px 5px;background:#edf4ff;box-shadow:none}
+.ec-live-quote-card.ec-quote-dark{background:#171a22;border-color:#343846;border-radius:16px;color:#f7f8fc}
+.ec-live-quote-card.ec-quote-dark h3,.ec-live-quote-card.ec-quote-dark blockquote,.ec-live-quote-card.ec-quote-dark .ec-live-quote-author{color:#f7f8fc}
+.ec-live-quote-card.ec-quote-borderless{border:0;background:transparent;box-shadow:none;padding:8px}
+.ec-live-quote-card.ec-quote-outlined{border:2px solid #252b26;border-radius:0;background:#fff;box-shadow:none}
+.ec-live-quote-card.ec-quote-stacked{box-shadow:5px 5px 0 #dce5dd,10px 10px 0 #f0f3ef;border-radius:5px}
+.ec-live-quote-card.ec-quote-profile{border-radius:18px;background:#f3f5f8;border-color:#e0e5ed}
+.ec-live-quote-card.ec-quote-rating{border-top:4px solid #d8b65c;background:#fffdf5;border-radius:10px}
+.ec-live-quote-card.ec-quote-case-study{grid-row:span 1;border-radius:3px;background:#f3f1eb;border-left:5px solid #8c795d}
+.ec-live-quote-card.ec-quote-highlight blockquote{background:linear-gradient(transparent 55%,#f5e9a6 55%);color:#30352e;padding:2px 0}
+.ec-live-quote-card.ec-quote-large-type blockquote{font-size:17px;line-height:1.45;font-weight:600;color:#272e29}
+.ec-live-quote-card.ec-quote-sidebar{border:0;border-left:1px solid #d5ded6;border-radius:0;background:#f7f9f7}
+.ec-live-quote-card.ec-quote-grid{border-radius:2px;background:#eef2ed;border:1px solid #d8e0d8}
+.ec-live-quote-card.ec-quote-banner{grid-column:span 2;min-height:170px;border:0;border-radius:4px;background:linear-gradient(110deg,#173b2a,#3e7150);color:#fff}
+.ec-live-quote-card.ec-quote-banner h3,.ec-live-quote-card.ec-quote-banner blockquote,.ec-live-quote-card.ec-quote-banner .ec-live-quote-author{color:#fff}
+.ec-live-quote-card:is(.ec-quote-carousel,.ec-quote-video,.ec-quote-dark,.ec-quote-banner) .ec-live-quote-avatar{background:#ffffff24;color:inherit}
+.ec-live-quote-card:is(.ec-quote-spotlight,.ec-quote-masonry,.ec-quote-profile,.ec-quote-case-study):hover{transform:translateY(-5px) scale(1.01)}
+@media(max-width:680px){.ec-live-quote-card.ec-quote-banner{grid-column:span 1}}
