@@ -3,7 +3,7 @@ const form=document.querySelector("form[data-action]");if(!form)return;
 const message=form.querySelector(".form-message"),field=n=>form.elements.namedItem(n),params=new URLSearchParams(location.search);
 if(field("apiBase"))field("apiBase").value=params.get("api")||localStorage.getItem("businessos.apiBase")||location.origin;
 const say=t=>message.textContent=t;
-const api=()=>String(field("apiBase")?.value||"").trim().replace(/\/$/,"");
+const api=()=>String(field("apiBase")?.value||params.get("api")||localStorage.getItem("businessos.apiBase")||location.origin).trim().replace(/\/$/,"");
 form.addEventListener("submit",async e=>{
  e.preventDefault();const base=api();
  if(!/^https:\/\//i.test(base)&&!/^http:\/\/localhost(?::\d+)?$/i.test(base)){say("Enter a secure HTTPS API URL.");return;}
