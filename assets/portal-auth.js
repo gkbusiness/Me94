@@ -4,7 +4,7 @@ const portal=root.dataset.portal,form=document.querySelector("#portalForm"),mess
 let registering=false;
 const field=n=>form.elements.namedItem(n);
 const say=t=>{message.textContent=t;};
-const apiBase=()=>String(field("apiBase")?.value||"").trim().replace(/\/$/,"");
+const apiBase=()=>String(field("apiBase")?.value||localStorage.getItem("businessos.apiBase")||location.origin).trim().replace(/\/$/,"");
 if(field("apiBase"))field("apiBase").value=localStorage.getItem("businessos.apiBase")||location.origin;
 if(toggle)toggle.addEventListener("click",()=>{
  registering=!registering;root.querySelector(".register-fields").hidden=!registering;
