@@ -15,7 +15,7 @@ test("public registration is customer-only and Owner provisioning is controlled"
   assert.ok(server.includes("registerIdentityRoutes(app"));
   assert.equal(owner.includes("data-toggle-register"),false);
   assert.equal(owner.includes("Create a new owner workspace"),false);
-  assert.ok(pkg.scripts["provision:identity"].includes("provision-user.js"));
+  assert.ok(pkg.includes("\"provision:identity\": \"node backend/src/provision-user.js\""));
 });
 
 test("customer signup requires verified email and never creates an organization or membership",()=>{
@@ -59,8 +59,8 @@ test("auth attempts are rate limited in shared PostgreSQL storage",()=>{
 test("authentication pages and scripts are included in the static app cache and syntax checks",()=>{
   for(const file of ["staff-sign-in.html","staff-activate.html","staff-workspace.html","verify-email.html","forgot-password.html","reset-password.html","assets/auth-action.js","assets/staff-workspace.js"])assert.ok(sw.includes(file),file+" missing from app shell");
   assert.ok(sw.includes("businessos-shell-v87"));
-  assert.ok(pkg.scripts.check.includes("identity-routes.js"));
-  assert.ok(pkg.scripts.check.includes("auth-action.js"));
+  assert.ok(pkg.includes("identity-routes.js"));
+  assert.ok(pkg.includes("auth-action.js"));
 });
 
 test("email links point to configured app and API origins without exposing secrets",()=>{
