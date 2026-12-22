@@ -462,3 +462,6 @@ body{background:#fbfcfb;color:var(--ecx-ink);font-family:Inter,"DM Sans",system-
 .ec-site-preview[data-text-style=classic] h2,.ec-site-preview[data-text-style=classic] h3,.ec-site-preview[data-text-style=classic] h4{font-family:Georgia,'Palatino Linotype',serif;font-weight:600;letter-spacing:-.025em}
 @media(max-width:680px){.ec-live-motion-ribbon{justify-content:flex-start;padding-left:14px;gap:11px;font-size:7px}.ec-site-preview[data-text-style=editorial] .ec-site-hero h3{font-size:clamp(23px,7vw,32px)}}
 @media(prefers-reduced-motion:reduce){.ec-live-motion-ribbon span,.ec-live-motion-ribbon i,.ec-preview-page,.ec-site-hero-cover,.ec-site-hero h3,.ec-multipage-hero h2,.ec-site-hero p,.ec-multipage-hero p,.ec-service,.ec-multipage-card,.ec-gallery-grid figure{animation:none!important}.ec-site-action,.ec-site-bottom button,.ec-service,.ec-multipage-card,.ec-gallery-grid figure{transition:none!important}}
+
+/* The full website preview is intentionally opened in its own browser window. */
+.ec-preview-stage,.ec-preview-page-selector,.ec-preview-combination-bar{display:none!important}
