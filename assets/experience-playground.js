@@ -83,8 +83,8 @@
  function onClick(e){
   const tool=e.target.closest("[data-tool]");if(tool){active=tool.dataset.tool;refresh();return}
   const b=e.target.closest("[data-action]");if(!b)return;const action=b.dataset.action,s=site();if(!s)return;
-  if(action.startsWith("device:")){const v=action.split(":")[1],w={desktop:1440,laptop:1280,tablet:820,mobile:390}[v];s.style.width=w+"px";s.style.maxWidth="100%";s.style.margin="0 auto";s.dataset.device=v;$(".ec-preview-stage").style.overflowX="auto";refresh()}
-  else if(action==="custom-device"){const w=Math.max(280,Math.min(2400,Number($("#epgWidth",root).value)||390));s.style.width=w+"px";s.style.maxWidth="100%";s.style.margin="0 auto";refresh()}
+  if(action.startsWith("device:")){const v=action.split(":")[1],w={desktop:1440,laptop:1280,tablet:820,mobile:390}[v];s.style.width=w+"px";s.style.maxWidth="none";s.style.margin="0 auto";s.dataset.device=v;$(".ec-preview-stage").style.overflowX="auto";refresh()}
+  else if(action==="custom-device"){const w=Math.max(280,Math.min(2400,Number($("#epgWidth",root).value)||390));s.style.width=w+"px";s.style.maxWidth="none";s.style.margin="0 auto";refresh()}
   else if(action.startsWith("page:")){$$("#previewPageBar [data-preview-page]").find(x=>x.dataset.previewPage===action.slice(5))?.click()}
   else if(action.startsWith("theme:")){applyTheme(action.split(":")[1]);refresh()}
   else if(action.startsWith("up:")||action.startsWith("down:")){const [dir,n]=action.split(":");moveSection(Number(n),Number(n)+(dir==="up"?-1:1))}
@@ -102,12 +102,12 @@
   else if(action==="mood-add"){const items=safeLoad("businessos-epg-moodboard",[]);items.unshift({note:$("#epgMoodNote",root).value,color:$("#epgMoodColor",root).value});safeStore("businessos-epg-moodboard",items.slice(0,30));refresh()}
   else if(action.startsWith("mood-remove:")){const items=safeLoad("businessos-epg-moodboard",[]);items.splice(Number(action.split(":")[1]),1);safeStore("businessos-epg-moodboard",items);refresh()}
   else if(action==="history-save"){const items=safeLoad("businessos-epg-history",[]);items.unshift({label:s.dataset.combination||s.dataset.style||"Website preview",time:new Date().toLocaleString(),html:s.innerHTML,dataset:{...s.dataset},style:s.getAttribute("style")||""});safeStore("businessos-epg-history",items.slice(0,10));refresh()}
-  else if(action.startsWith("history-restore:")){const x=safeLoad("businessos-epg-history",[])[Number(action.split(":")[1])];if(x){s.innerHTML=x.html;s.dataset={...x.dataset};s.setAttribute("style",x.style);refresh()}}
+  else if(action.startsWith("history-restore:")){const x=safeLoad("businessos-epg-history",[])[Number(action.split(":")[1])];if(x){s.innerHTML=x.html;Object.keys(s.dataset).forEach(k=>delete s.dataset[k]);Object.entries(x.dataset||{}).forEach(([k,v])=>s.dataset[k]=v);s.setAttribute("style",x.style);refresh()}}
   else if(action.startsWith("history-compare:")){const x=safeLoad("businessos-epg-history",[])[Number(action.split(":")[1])];if(x)alert("Saved version: "+x.label+"\nSaved: "+x.time+"\nThis local snapshot is available to restore.")}
   else if(action==="review-add"){const items=safeLoad("businessos-epg-reviews",[]);items.unshift({note:$("#epgReviewNote",root).value,anchor:s.querySelector("h1")?.textContent||"Current preview",status:"Open",time:new Date().toLocaleString()});safeStore("businessos-epg-reviews",items.slice(0,50));refresh()}
   else if(action.startsWith("review-status:")){const items=safeLoad("businessos-epg-reviews",[]),x=items[Number(action.split(":")[1])];if(x)x.status=x.status==="Open"?"Reviewed":"Open";safeStore("businessos-epg-reviews",items);refresh()}
   else if(action==="download-spec"){const txt=specText();$("#epgSpecPreview",root).textContent=txt;download(txt,"businessos-website-specification.txt","text/plain")}
-  else if(action==="reset"){s.removeAttribute("style");for(const k of Object.keys(s.dataset))if(k.startsWith("epg"))delete s.dataset[k];s.style.width="";refresh()}
+  else if(action==="reset"){for(const k of Object.keys(s.dataset))if(k.startsWith("epg"))delete s.dataset[k];["--epg-font","--epg-scale","--epg-line","--epg-letter","--epg-accent","--epg-soft"].forEach(k=>s.style.removeProperty(k));s.style.width="";s.style.maxWidth="";s.style.margin="";s.classList.remove("epg-glass");refresh()}
  }
  function onInput(e){if(e.target.id==="epgReveal"){$(".epg-compare",root)?.style.setProperty("--reveal",e.target.value+"%")}}
  function onChange(e){if(e.target.id==="epgImageFile"){const file=e.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{const img=$("img",site());if(img)img.src=reader.result};reader.readAsDataURL(file)}if(e.target.id==="epgReviewMode")reviewMode=e.target.checked}
