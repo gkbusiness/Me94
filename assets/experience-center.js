@@ -443,7 +443,7 @@ function initialiseCombinationFlow(){
   section.scrollIntoView({block:"start"});
  }else if(view==="preview"&&selectedCategory){
   bar.innerHTML='<div class="ec-flow-inner">'+backCategories+'<a class="ec-flow-back" href="experience-center.html?view=combinations&category='+encodeURIComponent(categoryId)+'">← Back to '+esc(selectedCategory.name)+' combinations</a><div class="ec-flow-title"><span>STEP 3 OF 3 · INDIVIDUAL WEBSITE PREVIEW</span><h1>Explore this <em>website design.</em></h1><p>Preview the selected combination on desktop, tablet and mobile. This is an individual design preview, not the combination list.</p></div></div>';
-  main.querySelectorAll(":scope > section").forEach(section=>{if(section.id!=="demoDetail")section.hidden=true;});
+  main.querySelectorAll(":scope > section").forEach(section=>{if(section.id!=="demoDetail"&&section.id!=="ecFlowNavigation")section.hidden=true;});
   $("demoDetail").classList.add("is-open");
   openDemo(categoryId,combinationKey);
   const selected=categoryWebsiteVariants.find(item=>item[0]===combinationKey);
