@@ -21,7 +21,7 @@ Additive extension to the BusinessOS Experience Center preview. Preserve the exi
 - [x] EPG-015 UX Journey Tester — four-step sample visitor walkthrough.
 - [x] EPG-016 Cross-browser Testing — feature support report for the current browser; no remote browser farm.
 - [x] EPG-017 Design Moodboard — locally saved notes and colours.
-- [x] EPG-018 Version History — up to ten browser-local preview snapshots with restore.
+- [x] EPG-018 Version History — up to five browser-local preview snapshots with restore.
 - [x] EPG-019 Client Review Mode — locally saved comments and review status; no shared approval workflow.
 - [x] EPG-020 Sitemap Visualizer — visual map from current preview page list.
 - [x] EPG-021 Website Specification Generator — downloadable local text specification.
@@ -31,3 +31,10 @@ This is a front-end concept workspace. It does not publish client websites, conn
 
 ## Verification
 The repository CI syntax check and unit tests validate integration and feature presence. A manual visual review across all category/combination previews and real devices/browsers remains separate work.
+
+
+## Follow-up behavior verification
+- Design DNA can apply the category-based recommendation, restore the originally selected combination, export JSON, and save/load a local DNA profile.
+- Playground preview reset uses the current combination baseline; saved versions can be restored and compared side by side.
+- Review notes are anchored to the current sample page and section in this browser.
+- Exported editor HTML links to the published live-studio stylesheet; it is a styled snapshot of the current page, not a production website bundle.
