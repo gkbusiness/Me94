@@ -85,19 +85,29 @@ renderPage=function(page,scroll=true){
   const d=standalonePayload.design||{};
   const nav=standalonePayload.pages.map(p=>'<button type="button" data-page="'+esc(p.key)+'" aria-current="'+String(p.key===item.key)+'">'+esc(p.name)+'</button>').join("");
   const featureSection=(item.key==="home"||item.key==="services")?extraMarkup():"";
-  host.innerHTML='<div class="ec-site-preview" data-style="'+esc(d.style||"minimal")+'" data-layout="'+esc(d.layout||"split")+'" data-font="'+esc(d.font||"modern")+'" style="--site-accent:'+esc(state.accent)+';--site-soft:'+esc(state.soft)+'"><div class="ec-site-nav"><b>'+esc(state.brand)+'</b><nav aria-label="Demo website navigation">'+nav+'</nav></div>'+item.html+featureSection+'<div class="ec-site-bottom"><span>'+esc(state.brand.toUpperCase())+' · '+esc(item.name.toUpperCase())+'</span><button type="button" data-page="contact">'+esc(state.cta)+' ↗</button></div></div>';
+  host.innerHTML='<div class="ec-site-preview" data-style="'+esc(d.style||"minimal")+'" data-layout="'+esc(state.layout||d.layout||"split")+'" data-font="'+esc(state.font||d.font||"modern")+'" data-text-style="'+esc(state.font==="technical"?"geometric":state.font||"modern")+'" style="--site-accent:'+esc(state.accent)+';--site-soft:'+esc(state.soft)+'"><div class="ec-site-nav"><b>'+esc(state.brand)+'</b><nav aria-label="Demo website navigation">'+nav+'</nav></div>'+item.html+featureSection+'<div class="ec-site-bottom"><span>'+esc(state.brand.toUpperCase())+' · '+esc(item.name.toUpperCase())+'</span><button type="button" data-page="contact">'+esc(state.cta)+' ↗</button></div></div>';
   const site=host.querySelector(".ec-site-preview");
   if(site){
+   const setVisible=(selector,visible)=>site.querySelectorAll(selector).forEach(node=>{node.hidden=!visible;node.setAttribute("aria-hidden",String(!visible));});
    site.style.setProperty("--site-accent",state.accent);
    site.style.setProperty("--site-soft",state.soft);
+   site.dataset.style=d.style||"minimal";site.dataset.layout=state.layout||d.layout||"split";site.dataset.font=state.font||d.font||"modern";site.dataset.textStyle=state.font==="technical"?"geometric":state.font||"modern";
    const brand=site.querySelector(".ec-site-nav b");if(brand)brand.textContent=state.brand;
    const hero=site.querySelector(".ec-site-hero h3");if(hero)hero.textContent=state.hero;
    const intro=site.querySelector(".ec-site-hero p");if(intro)intro.textContent=state.intro;
-   const heroPhoto=site.querySelector(".ec-site-hero-photo");if(heroPhoto){heroPhoto.classList.add("ec-live-premium-hero-media");if(state.heroImage){heroPhoto.style.backgroundImage='url("'+String(state.heroImage).replaceAll('"',"")+'")';const cover=heroPhoto.querySelector("img");if(cover)cover.src=state.heroImage;}if(!heroPhoto.querySelector(".ec-live-image-caption"))heroPhoto.insertAdjacentHTML("beforeend",'<div class="ec-live-image-caption"><span>THE BUSINESS EXPERIENCE</span><b>Made around what matters to your customers.</b></div>');}
+   const heroPhoto=site.querySelector(".ec-site-hero-photo");if(heroPhoto){heroPhoto.classList.add("ec-live-premium-hero-media");if(state.heroImage){const cover=heroPhoto.querySelector("img");if(cover)cover.src=state.heroImage;heroPhoto.style.backgroundImage='url("'+String(state.heroImage).replaceAll('"',"")+'")';}if(!heroPhoto.querySelector(".ec-live-image-caption"))heroPhoto.insertAdjacentHTML("beforeend",'<div class="ec-live-image-caption"><span>THE BUSINESS EXPERIENCE</span><b>Made around what matters to your customers.</b></div>');}
    site.querySelectorAll(".ec-service b").forEach((n,i)=>{if(state.serviceTitles[i])n.textContent=state.serviceTitles[i];});
    site.querySelectorAll(".ec-multipage-card b").forEach((n,i)=>{if(state.serviceTitles[i])n.textContent=state.serviceTitles[i];});
    const about=site.querySelector(".ec-multipage-about p");if(about&&state.aboutText)about.textContent=state.aboutText;
-   site.querySelectorAll(".ec-site-bottom button").forEach(n=>n.textContent=state.cta+" ↗");
+   site.querySelectorAll(".ec-site-bottom button,.ec-site-action").forEach(n=>n.textContent=state.cta+" ↗");
+   setVisible(".ec-site-hero-photo,.ec-site-hero",state.showHero!==false);
+   if(item.key==="home"||item.key==="services")setVisible(".ec-site-sections,.ec-multipage-grid",state.showServices!==false);
+   if(item.key==="home")setVisible(".ec-shared-visual",state.showSignature===true);
+   if(item.key==="about")setVisible(".ec-multipage-about,.ec-multipage-values",state.showAbout!==false);
+   if(item.key==="faq")setVisible(".ec-multipage-faq,.ec-faq-list",state.showFaq!==false);
+   if(item.key==="contact")setVisible(".ec-multipage-form,.ec-multipage-contact",state.showContact!==false);
+   setVisible(".ec-site-bottom",state.showFooter!==false);
+   if(state.showCta===false)setVisible(".ec-site-action",false);
    if(item.key==="home"){
     site.classList.add("ec-live-premium-home");
     const heroSection=site.querySelector(".ec-site-hero");
@@ -105,7 +115,7 @@ renderPage=function(page,scroll=true){
      heroSection.classList.add("ec-live-premium-hero");
      const eyebrow=heroSection.querySelector("small");if(eyebrow)eyebrow.classList.add("ec-live-premium-eyebrow");
      const primary=heroSection.querySelector(".ec-site-action");
-     if(primary){
+     if(primary&&!heroSection.querySelector(".ec-live-premium-actions")){
       const actions=document.createElement("div");actions.className="ec-live-premium-actions";
       primary.classList.add("ec-live-premium-primary");actions.appendChild(primary);
       const secondary=document.createElement("button");secondary.type="button";secondary.className="ec-live-premium-secondary";secondary.dataset.previewPage="Contact";secondary.textContent="Talk to our team ↗";actions.appendChild(secondary);
@@ -114,6 +124,7 @@ renderPage=function(page,scroll=true){
      if(!heroSection.querySelector(".ec-live-premium-trust"))heroSection.insertAdjacentHTML("beforeend",'<div class="ec-live-premium-trust"><span><i>✓</i> Clear information</span><span><i>✓</i> Thoughtful service</span><span><i>✓</i> Easy next steps</span></div>');
     }
    }
+  }
   }
   if(scroll)stage.scrollTo({top:0,behavior:"auto"});
   return;
