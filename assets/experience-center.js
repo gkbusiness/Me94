@@ -158,7 +158,7 @@ function renderGrid(){
   $("resultCount").innerHTML="<b>516</b> unique website combinations for "+esc(d.name)+" <span>· Page "+variantPage+" of "+pageCount+"</span>";
  }else{
   pager.hidden=true;variantPage=1;
-  cards=list.map(d=>'<article class="ec-card"><div class="ec-card-art" data-category="'+esc(d.id)+'" style="--art-bg:'+esc(d.soft)+';--art-accent:'+esc(d.accent)+'">'+art(d)+'</div><div class="ec-card-body"><div class="ec-card-meta"><span>'+esc(d.label)+'</span><span class="ec-status">Curated category</span></div><h3>'+esc(d.name)+'</h3><p>'+esc(d.tag)+'</p><div class="ec-tags">'+d.services.map(s=>'<span>'+esc(s[0])+'</span>').join("")+'</div><div class="ec-card-foot"><small>516 unique website combinations · 12 structures × 43 visual systems</small><button class="ec-open" type="button" data-open="'+d.id+'">Explore 516 combinations ↗</button></div></div></article>').join("");
+  cards=list.map(d=>'<article class="ec-card">'+art(d)+'<div class="ec-card-body"><div class="ec-card-meta"><span>'+esc(d.label)+'</span><span class="ec-status">Curated category</span></div><h3>'+esc(d.name)+'</h3><p>'+esc(d.tag)+'</p><div class="ec-tags">'+d.services.map(s=>'<span>'+esc(s[0])+'</span>').join("")+'</div><div class="ec-card-foot"><small>516 unique website combinations · 12 structures × 43 visual systems</small><button class="ec-open" type="button" data-open="'+d.id+'">Explore 516 combinations ↗</button></div></div></article>').join("");
   $("resultCount").innerHTML="<b>"+list.length+"</b> business "+(list.length===1?"category":"categories");
  }
  $("heroDemoCount").textContent=new Intl.NumberFormat("en-IN").format(demos.length*categoryWebsiteVariants.length);
