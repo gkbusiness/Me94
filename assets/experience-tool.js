@@ -11,10 +11,5 @@ if(c)c.textContent=(id.replace(/([A-Z])/g," $1")+" / INTERACTIVE CONCEPT").toUpp
 const card=document.querySelector('[data-lab-tool="'+CSS.escape(id)+'"]');
 if(!card){const panel=document.getElementById("ecLabPanel");if(panel)panel.innerHTML="<h3>Tool not found</h3><p>Return to the directory and choose one of the 26 available concepts.</p>";return;}
 card.click();
-const mount=document.getElementById("toolGuideMount");
-const detail=document.querySelector(".el-tool-detail");
-if(mount&&detail){mount.appendChild(detail.cloneNode(true));}
-const directory=document.getElementById("ecLabGrid");if(directory)directory.hidden=true;
-document.querySelector(".el-hidden-directory")?.setAttribute("hidden","");
-const panel=document.getElementById("ecLabPanel");if(panel)panel.scrollIntoView({block:"nearest"});
+setTimeout(()=>{const mount=document.getElementById("toolGuideMount");const detail=document.querySelector(".el-tool-detail");if(mount&&detail)mount.appendChild(detail.cloneNode(true));const directory=document.getElementById("ecLabGrid");if(directory)directory.hidden=true;document.querySelector(".el-hidden-directory")?.setAttribute("hidden","");},40);
 })();
