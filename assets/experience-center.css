@@ -468,7 +468,7 @@ body{background:#fbfcfb;color:var(--ecx-ink);font-family:Inter,"DM Sans",system-
 
 .ec-image-fallback-exhausted{display:none!important}
 
-/* BusinessOS Experience Center — expanded live capability showcase (ec-33) */
+/* BusinessOS Experience Center — expanded live capability showcase (ec-34) */
 .ec-preview-capability-showcase{padding:clamp(28px,5vw,58px);background:#f7faf8;border-top:1px solid #e8eee9}
 .ec-preview-capability-heading{max-width:850px;margin:0 auto 26px;text-align:left}
 .ec-preview-capability-heading>span{font-size:9px;letter-spacing:.16em;font-weight:850;color:var(--site-accent,#176b45)}
