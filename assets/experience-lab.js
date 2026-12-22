@@ -39,7 +39,7 @@ function output(html){$("ecLabOutput").innerHTML=html}
 function panel(id){
  const title=tools.find(t=>t[2]===id)?.[0]||"Explore";
  const desc=tools.find(t=>t[2]===id)?.[1]||"";
- let c="",actions=button("Run preview");
+ let c="",actions="";
  switch(id){
  case"consultant":c=select("Business type","labBusiness",["Restaurant","Retail store","Coaching / education","Healthcare","Professional services","Creative business","Home services","Other"])+select("Main goal","labGoal",["Get more enquiries","Sell products online","Accept bookings","Showcase portfolio","Build trust and visibility","Manage customer workflows"])+select("Current online presence","labPresence",["No website yet","Social media only","Existing website","Website needs redesign"]);break;
  case"moodboard":c=select("Brand personality","labMood",["Premium & elegant","Friendly & welcoming","Modern & minimal","Bold & energetic","Natural & handcrafted","Professional & trustworthy"])+select("Preferred palette","labPalette",["Forest green","Warm neutral","Ocean blue","Terracotta","Monochrome","Soft lavender"]);break;
