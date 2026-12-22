@@ -119,9 +119,11 @@ function renderFeature(d,i,showWindow=false){
  [L[6],["Assign an owner and define the feature's purpose and success criteria.","Prepare accurate content, consent rules, data protection and responsive design.","Connect required services and test normal as well as failure scenarios."]],
  [L[7],["Track how many visitors reach the feature and complete the intended action.","Review response time, incomplete requests and customer feedback.","Improve regularly and make no growth claims without verified evidence."]]
  ];
- const cards=content.map(([title,items])=>'<section class="ec-guide-card"><h5>'+title+'</h5><ul>'+items.map(x=>'<li>'+x+'</li>').join("")+'</ul></section>').join("");
+ const cards=content.map(([title,items])=>'<section class="ec-guide-card"><h5>'+title+'</h5><ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul></section>').join('');
+ const specificLabels=hi?["इस फीचर का वास्तविक काम","व्यवसाय को मिलने वाला लाभ","ग्राहक इसे कैसे इस्तेमाल करेगा","इसे शुरू करने के लिए क्या चाहिए","व्यवसाय को मिलने वाला व्यावहारिक परिणाम"]:["What this feature actually does","Business benefit","How customers use it","What is needed to launch it","Practical outcome for the business"];
+ const specific=f.slice(1,6).map((v,k)=>'<section class="ec-guide-card ec-guide-specific"><h5>'+specificLabels[k]+'</h5><p>'+esc(v)+'</p></section>').join('');
  const source='<details class="ec-guide-source"><summary>'+L[8]+'</summary><ul>'+f.slice(1).map(v=>'<li>'+esc(v)+'</li>').join("")+'</ul></details>';
- $("featureDetail").innerHTML='<div class="ec-guide-kicker">'+(hi?"व्यवसाय के लिए विस्तृत फीचर गाइड":"DETAILED BUSINESS FEATURE GUIDE")+'</div><h4>'+name+'</h4><p class="ec-guide-context">'+(hi?biz+" के लिए उपयोग, फायदे और आगे बढ़ने की योजना।":"How this capability can support "+biz+", its customers and online growth.")+'</p>'+cards+source+'<p class="ec-guide-disclaimer">'+(hi?"वास्तविक नतीजे सही क्रियान्वयन, ग्राहक मांग और सेवा की गुणवत्ता पर निर्भर करते हैं।":"Actual results depend on execution, customer demand and service quality.")+'</p>';
+ $("featureDetail").innerHTML='<div class="ec-guide-kicker">'+(hi?"व्यवसाय के लिए विस्तृत फीचर गाइड":"DETAILED BUSINESS FEATURE GUIDE")+'</div><h4>'+name+'</h4><p class="ec-guide-context">'+(hi?biz+" के लिए उपयोग, फायदे और आगे बढ़ने की योजना।":"How this capability can support "+biz+", its customers and online growth.")+'</p>'+cards+specific+source+'<p class="ec-guide-disclaimer">'+(hi?"वास्तविक नतीजे सही क्रियान्वयन, ग्राहक मांग और सेवा की गुणवत्ता पर निर्भर करते हैं।":"Actual results depend on execution, customer demand and service quality.")+'</p>';
  if(showWindow)openFeatureGuideModal(d);
 }
 function applyEcLanguage(){
