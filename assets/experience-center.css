@@ -277,3 +277,14 @@ body.ec-feature-modal-open{overflow:hidden}
 .ec-site-bottom button{border:0;border-radius:8px;background:var(--site-accent);color:white;padding:9px 12px;font-size:9px;font-weight:800;cursor:pointer}
 .ec-site-nav button:focus-visible,.ec-preview-page-bar button:focus-visible,.ec-multipage-form button:focus-visible{outline:3px solid #93b99a;outline-offset:2px}
 @media(max-width:760px){.ec-preview-page-selector{padding:10px}.ec-preview-page-selector-head{align-items:flex-start;flex-direction:column;gap:4px}.ec-site-nav{align-items:flex-start;flex-direction:column}.ec-site-nav nav{justify-content:flex-start;max-width:100%;width:100%}.ec-multipage-grid,.ec-multipage-pricing{grid-template-columns:1fr}.ec-multipage-about,.ec-multipage-contact{grid-template-columns:1fr}.ec-multipage-about img{height:180px}.ec-multipage-values,.ec-multipage-trust{grid-template-columns:1fr}.ec-multipage-gallery{grid-template-columns:1fr}.ec-multipage-gallery img{height:210px}.ec-multipage-form{margin:16px 5%;padding:15px}}
+
+
+/* The Experience Center's cross-library action is a primary navigation CTA. */
+.ec-shell .el-open-lab{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  min-height:44px;padding:12px 18px;border:1px solid #315f3d;border-radius:999px;
+  background:#315f3d;color:#fff!important;text-decoration:none!important;
+  font-size:10px;font-weight:800;box-shadow:0 8px 20px rgba(37,83,49,.14);
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.ec-shell .el-open-lab:hover{background:#244b30;transform:translateY(-2px);box-shadow:0 12px 25px rgba(37,83,49,.2)}
