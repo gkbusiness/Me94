@@ -94,7 +94,13 @@ export function registerPortalRoutes(app,{pool,requireAuth,requireMembership,lim
       const publicUrl=(process.env.PUBLIC_APP_URL||req.get("origin")||"").replace(/\/$/,"");
       const apiUrl=(process.env.PUBLIC_API_URL||((req.protocol||"https")+"://"+req.get("host"))).replace(/\/$/,"");
       const activationQuery=new URLSearchParams({token,api:apiUrl});
-      res.status(201).json({customerName:row.name,email:row.email,expiresAt,activationUrl:publicUrl+"/customer-activate.html?"+activationQuery.toString(),delivery:"copy_link_manually"});
+      const activationUrl=publicUrl+"/customer-activate.html?"+activationQuery.toString();
+      const delivery=await sendBusinessOSEmail({
+        to:row.email,subject:"Activate your BusinessOS customer workspace",
+        text:"Your business has invited you to access your customer workspace. This secure link expires in 48 hours.",
+        actionUrl:activationUrl,actionLabel:"Activate customer workspace"
+      });
+      res.status(201).json({customerName:row.name,email:row.email,expiresAt,activationUrl,delivery:delivery.delivered?"email_sent":"development_link"});
     }catch(error){next(error);}
   });
 
