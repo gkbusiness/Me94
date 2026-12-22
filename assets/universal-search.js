@@ -77,13 +77,13 @@
     const button = document.createElement("button");
     button.type = "button";
     button.className = "bos-search-trigger";
-    button.innerHTML = '<span class="bos-search-glass" aria-hidden="true">⌕</span><span class="bos-search-trigger-label"><b>Search BusinessOS</b><small>Find pages, features, tools and workflows</small></span><span class="bos-search-trigger-hint" aria-hidden="true">Explore <span>↗</span></span>';
+    button.innerHTML = '<span class="bos-search-glass" aria-hidden="true">⌕</span><span class="bos-search-trigger-label"><b>Search BusinessOS</b><small>Find pages, features, tools and workflows</small></span>';
     button.setAttribute("aria-label","Search all BusinessOS pages and features");
     button.addEventListener("click",openSearch);
 
     const main = document.querySelector("main");
     if(main){
-      const intro = main.querySelector(":scope > .hero, :scope > .suite-hero, :scope > .ec-hero, :scope > .el-hero, :scope > .sf-hero, :scope > .wo-hero, :scope > .heading, :scope > .auth-panel, :scope > .notice, :scope > .draft");
+      const intro = main.querySelector(":scope > .hero, :scope > .suite-hero, :scope > .ec-hero, :scope > .el-hero, :scope > .el-tool-hero, :scope > .sf-hero, :scope > .wo-hero, :scope > .heading, :scope > .auth-panel, :scope > .notice, :scope > .draft");
       if(intro) intro.insertAdjacentElement("afterend",button);
       else if(main.firstElementChild) main.insertBefore(button,main.firstElementChild.nextElementSibling);
       else main.appendChild(button);
