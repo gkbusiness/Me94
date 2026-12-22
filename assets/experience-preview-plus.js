@@ -57,6 +57,6 @@
   $("[data-refresh]",panel).addEventListener("click",render);render();
  }
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&presentation){presentation=false;document.body.classList.remove("ecpx-presentation");const b=$("[data-presentation]");if(b)b.textContent="Presentation mode ↗";}});
- const start=()=>{inject();const root=$("#demoDetail");if(root)new MutationObserver(records=>{if(!$("#ecPreviewPlusToolbar"))inject();else if(records.some(r=>r.target.id==="sitePreview"||r.target.closest?.("#sitePreview"))&&panel&&!panel.hidden)render();}).observe(root,{childList:true,subtree:true});};
+ const start=()=>{inject();const root=$("#demoDetail");if(root)new MutationObserver(records=>{if(!$("#ecPreviewPlusToolbar"))inject();else if(records.some(r=>r.target.id==="sitePreview"||r.target.closest?.("#sitePreview"))&&panel&&!panel.hidden){designOverride=false;render();}}).observe(root,{childList:true,subtree:true});};
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
 })();
