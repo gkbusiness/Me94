@@ -809,3 +809,31 @@ body{overflow-x:hidden}
 @media(prefers-reduced-motion:reduce){
  .modules-section .pillar-card{position:relative;top:auto;transform:none!important;will-change:auto;transition:none}
 }
+
+/* Landing hero alignment and overflow correction */
+html,body{max-width:100%;overflow-x:clip}
+.hero{
+  width:100%;
+  grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);
+  gap:clamp(24px,4vw,64px);
+  padding-left:clamp(24px,6vw,96px);
+  padding-right:clamp(24px,6vw,96px);
+}
+.hero-copy,.hero-art{min-width:0}
+.hero-art{width:100%}
+.art-orbit{width:min(490px,92%);height:auto;aspect-ratio:1}
+.orbit-two{width:min(390px,74%);height:auto;aspect-ratio:1}
+.note-one{right:0}
+.note-two{left:0}
+@media(max-width:900px) and (min-width:761px){
+ .hero{grid-template-columns:minmax(0,1fr);max-width:780px;padding-top:58px;gap:14px}
+ .hero-copy{max-width:680px;padding-bottom:0}
+ .hero-art{min-height:450px}
+ .hero-bottom{margin-top:0}
+}
+@media(max-width:760px){
+ .hero{width:100%;padding-left:23px;padding-right:23px}
+ .hero-art{width:100%;margin:0;min-width:0}
+ .art-orbit{width:min(360px,92%);height:auto}
+ .orbit-two{width:min(290px,74%);height:auto}
+}
