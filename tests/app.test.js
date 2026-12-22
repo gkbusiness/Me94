@@ -159,7 +159,7 @@ test("Experience Center exposes a dedicated Special Features library", () => {
   const specialPage = read("special-features.html");
   const specialJs = read("assets/special-features.js");
   const specialCss = read("assets/special-features.css");
-  assert.match(experience, /href="special-features\.html">Special Features/);
+  assert.match(experience, /href="special-features\.html">Explore Special Features/);
   assert.match(experience, /ec-special-feature-promo/);
   assert.match(specialPage, /Special Features/);
   assert.match(specialPage, /sfGrid/);
