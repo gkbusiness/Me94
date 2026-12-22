@@ -277,8 +277,8 @@ const faqAsk=$("previewFaqAsk");if(faqAsk)faqAsk.addEventListener("click",()=>{c
 renderPhotoLibrary(d);
 }
 function openDemo(id,variantKey){const d=demos.find(x=>x.id===id);if(!d)return;const variant=categoryWebsiteVariants.find(x=>x[0]===variantKey);active=id;activeVariantProfile=variant?variant[6]:null;previewPage="Home";photoType="hero";layoutStyle=variant?({"editorial":"stacked","luxury":"immersive","minimal":"classic","corporate":"classic","bold":"stacked","bento":"grid","swiss":"split","glass":"immersive","commerce":"grid","portfolio":"immersive","studio":"stacked","midnight":"immersive"}[variant[3]]||"split"):"split";fontStyle=variant?variant[4]:"modern";designStyle=variant?variant[3]:"editorial";textStyle=variant?variant[4]:"modern";quoteLayout=variant?variant[5]:"editorial";customAccent="";if(uploadedImage){URL.revokeObjectURL(uploadedImage);uploadedImage="";}selectedFeatures=new Set([0,1,2]);customFeatures=[];$("detailTitle").textContent=d.name;$("detailDescription").textContent=d.tag+" "+d.intro;$("detailEyebrow").textContent="02 / INTERACTIVE DEMO · "+d.label.toUpperCase();$("featureList").innerHTML=d.features.map((f,i)=>'<button class="ec-feature-button" type="button" data-feature="'+i+'" aria-pressed="'+(i===0)+'"><b>'+esc(f[0])+'</b><span>'+(ecLanguage==="hi"?"विस्तार देखें ↗":"View guide ↗")+"</span></button>").join("");$("featureList").querySelectorAll("[data-feature]").forEach(b=>b.addEventListener("click",()=>{const i=Number(b.dataset.feature);$("featureList").querySelectorAll("[data-feature]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));featureGuideTrigger=b;renderFeature(d,i,true)}));renderFeature(d,0);renderEditor(d);preview(d);$("demoDetail").classList.add("is-open");$("demoDetail").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});$("requestDemo").href="website-orders.html";$("requestDemo").target="_self";$("requestDemo").onclick=e=>{e.preventDefault();saveDraftAndContinue(d)}}
-$("businessCategoryGrid").addEventListener("click",e=>{const b=e.target.closest("[data-business-type]");if(!b)return;businessType=b.dataset.businessType;category="all";variantPage=1;$("demoFilters").querySelectorAll("[data-category]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.category==="all")));renderCategories();renderGrid();if(businessType!=="all")$("demoGrid").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})});
-$("demoGrid").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)openDemo(b.dataset.open,b.dataset.openVariant||"")});
+$("businessCategoryGrid").addEventListener("click",e=>{const b=e.target.closest("[data-business-type]");if(!b)return;const id=b.dataset.businessType;if(id==="all"){location.href="experience-center.html";return;}location.href="experience-center.html?view=combinations&category="+encodeURIComponent(id)});
+$("demoGrid").addEventListener("click",e=>{const card=e.target.closest("[data-combination-id]");if(card){const d=card.querySelector("[data-open]"),key=d?.dataset.openVariant;if(d&&key){location.href="experience-center.html?view=preview&category="+encodeURIComponent(d.dataset.open)+"&combination="+encodeURIComponent(key)}return;}const b=e.target.closest("[data-open]");if(b){if(b.dataset.openVariant){location.href="experience-center.html?view=preview&category="+encodeURIComponent(b.dataset.open)+"&combination="+encodeURIComponent(b.dataset.openVariant)}else if(b.dataset.open){location.href="experience-center.html?view=combinations&category="+encodeURIComponent(b.dataset.open)}}});
 
 /* Full design-direction showcase pages */
 const directionPages={
@@ -408,7 +408,7 @@ renderEditor=function(d){
 const basePreview=preview;
 preview=function(d){basePreview(d);$("sitePreview").dataset.architecture=pageArchitecture;};
 const baseOpenDemo=openDemo;
-openDemo=function(id){pageArchitecture="conversion";baseOpenDemo(id);};
+openDemo=function(id,variantKey){pageArchitecture="conversion";baseOpenDemo(id,variantKey||"");};
 saveDraftAndContinue=function(d){
  const draft={businessCategory:d.id,style:designStyle,layout:layoutStyle,architecture:pageArchitecture,accent:customAccent||d.accent,font:fontStyle,heroTitle:customHero||d.hero,aboutText:customAbout||d.intro,selectedFeatures:Array.from(selectedFeatures).sort((a,b)=>a-b).map(i=>d.features[i][0]).concat(customFeatures)};
  try{localStorage.setItem("businessos.websiteDraft.v1",JSON.stringify(draft));location.href="website-orders.html";}catch{toast("This browser could not save the selected demo. Please try again.");}
@@ -426,5 +426,36 @@ function initialiseReveal(){
  if(grid)new MutationObserver(()=>grid.querySelectorAll(".ec-card:not(.ec-reveal)").forEach(el=>{el.classList.add("ec-reveal");observer.observe(el);})).observe(grid,{childList:true});
 }
 
-window.addEventListener('businessos:language-change',e=>{ecLanguage=e.detail.language;applyEcLanguage();});renderCategories();renderGrid();
+function initialiseCombinationFlow(){
+ const params=new URLSearchParams(location.search),view=params.get("view")||"categories",categoryId=params.get("category")||"",combinationKey=params.get("combination")||"";
+ document.body.dataset.ecView=view;
+ const main=document.querySelector("main");
+ if(!main)return;
+ let bar=$("ecFlowNavigation");
+ if(!bar){bar=document.createElement("section");bar.id="ecFlowNavigation";bar.className="ec-flow-navigation";main.insertAdjacentElement("afterbegin",bar);}
+ const category=demos.find(item=>item.id===categoryId);
+ const backCategories='<a class="ec-flow-back" href="experience-center.html">← All business categories</a>';
+ if(view==="combinations"&&category){
+  businessType=categoryId;category="all";variantPage=1;
+  bar.innerHTML='<div class="ec-flow-inner">'+backCategories+'<div class="ec-flow-title"><span>STEP 2 OF 3 · WEBSITE COMBINATIONS</span><h1>'+esc(demos.find(item=>item.id===categoryId).name)+' <em>website concepts</em></h1><p>Choose one of 516 combinations. Each card has its own structural layout and visual-system configuration. Open any card to see its dedicated full website preview.</p><div class="ec-flow-count"><b>516</b> combinations <i>·</i> 12 structural layouts <i>·</i> 43 visual systems</div></div></div>';
+  const section=$("catalog");section.querySelector(".ec-section-head").hidden=true;section.querySelector(".ec-toolbar").hidden=true;section.querySelector(".ec-category-heading").hidden=true;$("businessCategoryGrid").hidden=true;section.querySelector(".ec-family-filter").hidden=true;section.querySelector(".ec-style-library").hidden=true;const count=$("resultCount");count.innerHTML="<b>516</b> unique website combinations · Select a design to open its preview";count.parentElement.querySelector("span:last-child").textContent="Each card opens a separate website preview";
+  renderGrid();
+  section.scrollIntoView({block:"start"});
+ }else if(view==="preview"&&category){
+  bar.innerHTML='<div class="ec-flow-inner">'+backCategories+'<a class="ec-flow-back" href="experience-center.html?view=combinations&category='+encodeURIComponent(categoryId)+'">← Back to '+esc(category.name)+' combinations</a><div class="ec-flow-title"><span>STEP 3 OF 3 · INDIVIDUAL WEBSITE PREVIEW</span><h1>Explore this <em>website design.</em></h1><p>Preview the selected combination on desktop, tablet and mobile. This is an individual design preview, not the combination list.</p></div></div>';
+  main.querySelectorAll(":scope > section").forEach(section=>{if(section.id!=="demoDetail")section.hidden=true;});
+  $("demoDetail").classList.add("is-open");
+  openDemo(categoryId,combinationKey);
+  const selected=categoryWebsiteVariants.find(item=>item[0]===combinationKey);
+  if(!selected){$("detailTitle").textContent="Combination not found";$("detailDescription").textContent="This design combination could not be found. Return to the category list and select another combination.";}
+  else{$("detailEyebrow").textContent="03 / "+selected[1].toUpperCase();$("detailDescription").textContent=selected[2]+" · "+selected[6].description;}
+  $("closeDetail").textContent="← Back to combinations";$("closeDetail").onclick=()=>{location.href="experience-center.html?view=combinations&category="+encodeURIComponent(categoryId)};
+  $("demoDetail").scrollIntoView({block:"start"});
+ }else{
+  document.body.dataset.ecView="categories";
+  bar.remove();
+  renderCategories();renderGrid();
+ }
+}
+window.addEventListener('businessos:language-change',e=>{ecLanguage=e.detail.language;applyEcLanguage();});renderCategories();renderGrid();initialiseCombinationFlow();
 })();
