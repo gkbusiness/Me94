@@ -50,5 +50,5 @@ export async function issueAuthToken(pool,{userId,purpose,minutes=30}) {
 
 export function publicActionUrl(page,token) {
   const base = (process.env.PUBLIC_APP_URL || process.env.APP_ORIGIN || "").replace(/\/$/,"");
-  return base + "/" + page + "?token=" + encodeURIComponent(token);
+  const api = process.env.PUBLIC_API_URL || process.env.APP_ORIGIN || "";\n  return base + "/" + page + "?token=" + encodeURIComponent(token) + "&api=" + encodeURIComponent(api);
 }
