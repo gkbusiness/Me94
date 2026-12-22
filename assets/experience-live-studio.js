@@ -72,6 +72,31 @@ updateField=function(el){if(el.dataset.field&&el.dataset.field.startsWith("featu
 const extraMarkup=()=>'<section class="ec-live-capabilities"><div class="ec-live-section-heading"><span>10 ADDITIONAL WEBSITE FEATURES</span><h2>A more complete customer experience.</h2><p>These feature concepts are included across every industry demo. External services require configuration and verification.</p></div><div class="ec-live-capability-grid">'+state.featureTitles.map((name,i)=>'<article><span>0'+(i+1)+'</span><b>'+esc(name)+'</b><p>'+extraCapabilities[i][1]+'</p><small>FEATURE CONCEPT</small></article>').join("")+'</div></section>';
 const originalRenderPage=renderPage;
 renderPage=function(page,scroll=true){
+ if(standalone&&standalonePayload&&standalonePayload.pages&&standalonePayload.pages.length){
+  const key=String(page).toLowerCase();
+  const item=standalonePayload.pages.find(p=>p.key===key)||standalonePayload.pages[0];
+  activePage=item.key;
+  overlay.querySelectorAll("[data-page]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.page===item.key)));
+  const d=standalonePayload.design||{};
+  const nav=standalonePayload.pages.map(p=>'<button type="button" data-page="'+esc(p.key)+'" aria-current="'+String(p.key===item.key)+'">'+esc(p.name)+'</button>').join("");
+  const featureSection=(item.key==="home"||item.key==="services")?extraMarkup():"";
+  host.innerHTML='<div class="ec-site-preview" data-style="'+esc(d.style||"minimal")+'" data-layout="'+esc(d.layout||"split")+'" data-font="'+esc(d.font||"modern")+'" style="--site-accent:'+esc(state.accent)+';--site-soft:'+esc(state.soft)+'"><div class="ec-site-nav"><b>'+esc(state.brand)+'</b><nav aria-label="Demo website navigation">'+nav+'</nav></div>'+item.html+featureSection+'<div class="ec-site-bottom"><span>'+esc(state.brand.toUpperCase())+' · '+esc(item.name.toUpperCase())+'</span><button type="button" data-page="contact">'+esc(state.cta)+' ↗</button></div></div>';
+  const site=host.querySelector(".ec-site-preview");
+  if(site){
+   site.style.setProperty("--site-accent",state.accent);
+   site.style.setProperty("--site-soft",state.soft);
+   const brand=site.querySelector(".ec-site-nav b");if(brand)brand.textContent=state.brand;
+   const hero=site.querySelector(".ec-site-hero h3");if(hero)hero.textContent=state.hero;
+   const intro=site.querySelector(".ec-site-hero p");if(intro)intro.textContent=state.intro;
+   const heroPhoto=site.querySelector(".ec-site-hero-photo");if(heroPhoto&&state.heroImage)heroPhoto.style.backgroundImage='url("'+String(state.heroImage).replaceAll('"',"")+'")';
+   site.querySelectorAll(".ec-service b").forEach((n,i)=>{if(state.serviceTitles[i])n.textContent=state.serviceTitles[i];});
+   site.querySelectorAll(".ec-multipage-card b").forEach((n,i)=>{if(state.serviceTitles[i])n.textContent=state.serviceTitles[i];});
+   const about=site.querySelector(".ec-multipage-about p");if(about&&state.aboutText)about.textContent=state.aboutText;
+   site.querySelectorAll(".ec-site-bottom button").forEach(n=>n.textContent=state.cta+" ↗");
+  }
+  if(scroll)stage.scrollTo({top:0,behavior:"auto"});
+  return;
+ }
  if(["gallery","pricing","reviews","blog","booking"].includes(page)){
   activePage=page;let content="";
   if(page==="gallery")content='<section class="ec-live-page-heading"><span>SELECTED WORK</span><h1>A closer look at the experience.</h1><p>Illustrative gallery layout. Replace sample visuals with approved business photography.</p></section><section class="ec-live-gallery-grid">'+state.serviceTitles.concat(state.serviceTitles).slice(0,6).map((t,i)=>'<article><div class="ec-live-gallery-image gallery-image-'+(i%4)+'"></div><span>PORTFOLIO / 0'+(i+1)+'</span><h2>'+esc(t)+'</h2><p>Sample visual placement · add your own approved project image.</p></article>').join("")+'</section>';
@@ -86,6 +111,9 @@ function undoStudio(){if(!history.length)return;future.push(JSON.stringify(state
 function redoStudio(){if(!future.length)return;history.push(JSON.stringify(state));state=JSON.parse(future.pop());markDirty();buildEditor();renderPage(activePage,false);}
 overlay.addEventListener("click",e=>{const a=e.target.closest("[data-action]");if(!a)return;if(a.dataset.action==="undo")undoStudio();if(a.dataset.action==="redo")redoStudio();},true);
 overlay.addEventListener("submit",e=>{if(e.target.id==="ecLiveBookingForm"){e.preventDefault();e.target.querySelector(".ec-live-form-feedback").textContent="Sample request checked locally. No calendar was checked and no appointment was created.";e.target.reset();}},true);
+host.addEventListener("click",e=>{const b=e.target.closest("[data-preview-page]");if(b&&standalonePayload){e.preventDefault();e.stopPropagation();renderPage(b.dataset.previewPage.toLowerCase());}});
+host.addEventListener("submit",e=>{if(!standalonePayload)return;e.preventDefault();const status=e.target.querySelector("[id$=Status],.ec-live-form-feedback,.ec-multipage-note");if(status)status.textContent="Sample form validated locally. No message was sent, booking made or customer data stored.";});
 
-if(standalone)open();
+
+if(standalone&&standalonePayload&&standalonePayload.pages&&standalonePayload.pages.length)open();
 })();
