@@ -34,6 +34,7 @@ export function registerIdentityRoutes(app,{pool,requireAuth,requireMembership,l
   app.post("/api/v1/auth/customer-register",limitAuth,async(req,res,next)=>{
     const parsed=customerRegisterSchema.safeParse(req.body);
     if(!parsed.success)return res.status(400).json({error:"invalid_input"});
+    if(process.env.NODE_ENV==="production"&&(!process.env.RESEND_API_KEY||!process.env.EMAIL_FROM))return res.status(503).json({error:"email_delivery_not_configured"});
     const {name,email,password}=parsed.data;
     const normalized=email.toLowerCase();
     const passwordHash=await argon2.hash(password,{type:argon2.argon2id});
@@ -73,20 +74,25 @@ export function registerIdentityRoutes(app,{pool,requireAuth,requireMembership,l
   app.post("/api/v1/auth/verify-email",limitAuth,async(req,res,next)=>{
     const parsed=z.object({token:z.string().min(32).max(200)}).strict().safeParse(req.body);
     if(!parsed.success)return res.status(400).json({error:"invalid_input"});
+    const client=await pool.connect();
     try {
-      const result=await pool.query(
-        "UPDATE users SET email_verified_at=now(),updated_at=now() WHERE id=(SELECT user_id FROM auth_action_tokens WHERE token_hash=$1 AND purpose='verify_email' AND consumed_at IS NULL AND expires_at>now()) RETURNING id",
+      await client.query("BEGIN");
+      const token=await client.query(
+        "SELECT user_id FROM auth_action_tokens WHERE token_hash=$1 AND purpose='verify_email' AND consumed_at IS NULL AND expires_at>now() FOR UPDATE",
         [hashAuthToken(parsed.data.token)]
       );
-      if(!result.rowCount)return res.status(400).json({error:"verification_link_invalid_or_expired"});
-      await pool.query("UPDATE auth_action_tokens SET consumed_at=now() WHERE token_hash=$1 AND purpose='verify_email' AND consumed_at IS NULL",[hashAuthToken(parsed.data.token)]);
+      if(!token.rowCount){await client.query("ROLLBACK");return res.status(400).json({error:"verification_link_invalid_or_expired"});}
+      await client.query("UPDATE users SET email_verified_at=COALESCE(email_verified_at,now()),updated_at=now() WHERE id=$1",[token.rows[0].user_id]);
+      await client.query("UPDATE auth_action_tokens SET consumed_at=now() WHERE token_hash=$1",[hashAuthToken(parsed.data.token)]);
+      await client.query("COMMIT");
       res.json({success:true});
-    } catch(error){next(error);}
+    } catch(error){await client.query("ROLLBACK");next(error);} finally{client.release();}
   });
 
   app.post("/api/v1/auth/forgot-password",limitAuth,async(req,res,next)=>{
     const parsed=z.object({email:emailSchema}).strict().safeParse(req.body);
     if(!parsed.success)return res.status(400).json({error:"invalid_input"});
+    if(process.env.NODE_ENV==="production"&&(!process.env.RESEND_API_KEY||!process.env.EMAIL_FROM))return res.status(503).json({error:"email_delivery_not_configured"});
     try {
       const found=await pool.query("SELECT id FROM users WHERE email_normalized=$1 AND is_active=true",[parsed.data.email.toLowerCase()]);
       if(found.rowCount) {
@@ -217,7 +223,7 @@ export function registerIdentityRoutes(app,{pool,requireAuth,requireMembership,l
   app.get("/api/v1/staff/portal",requireAuth,portalOnly("staff"),async(req,res,next)=>{
     try {
       const membership=await pool.query(
-        "SELECT m.staff_permissions,o.name AS organization_name FROM organization_memberships m JOIN organizations o ON o.id=m.organization_id WHERE m.organization_id=$1 AND m.user_id=$2 AND m.role='member'",
+        "SELECT m.staff_permissions,o.name AS organization_name FROM organization_memberships m JOIN organizations o ON o.id=m.organization_id JOIN users u ON u.id=m.user_id AND u.is_active=true WHERE m.organization_id=$1 AND m.user_id=$2 AND m.role='member'",
         [req.session.organizationId,req.session.userId]
       );
       if(!membership.rowCount)return res.status(403).json({error:"staff_membership_required"});
@@ -235,7 +241,7 @@ export function registerIdentityRoutes(app,{pool,requireAuth,requireMembership,l
     if(!parsed.success)return res.status(400).json({error:"invalid_input"});
     try {
       const membership=await pool.query(
-        "SELECT staff_permissions FROM organization_memberships WHERE organization_id=$1 AND user_id=$2 AND role='member'",
+        "SELECT m.staff_permissions FROM organization_memberships m JOIN users u ON u.id=m.user_id AND u.is_active=true WHERE m.organization_id=$1 AND m.user_id=$2 AND m.role='member'",
         [req.session.organizationId,req.session.userId]
       );
       if(!membership.rowCount||!membership.rows[0].staff_permissions.includes("tasks.update_status"))
