@@ -18,7 +18,7 @@ GitHub Pages serves static files only. It does not host the API or database.
 - Integrated business workspace with overview, customers, projects, tasks, finance, inventory, team, support, marketing and reports, all reached through the existing horizontal navigation.
 - Project creation and status updates, using the existing organization-scoped Projects API when an authenticated API is configured; browser-local demo mode remains clearly separate.
 - Browser-local customer and task sample records when no hosted API is configured.
-- Separate Owner, Admin and Customer sign-in entry pages; Owner access is checked against owner membership, Admin access against the server-side platform-operator allowlist, and Customer access against a single-use invitation and explicit CRM customer link. Dedicated Admin and Customer workspaces are implemented; the Customer workspace includes linked records and support-request submission.
+- Separate Owner, Global Admin, Customer and Staff sign-in portals. Public signup is customer-only; Owner/Admin accounts use controlled provisioning; Staff access is invitation-only; customer data requires verified email and an explicit CRM customer link.
 - Installable PWA manifest, app icon and versioned offline app shell.
 - Responsive motion design with reduced-motion support.
 
@@ -61,13 +61,13 @@ The API listens on port 4000 by default. Configure `APP_ORIGIN` to the exact bro
 - `GET|POST|PATCH /api/v1/organizations/:organizationId/campaigns`
 - `GET /api/v1/organizations/:organizationId/reports/summary`\n- `POST|GET /api/v1/organizations/:organizationId/website-orders` and `GET .../website-orders/:id`\n- `GET|PATCH /api/v1/platform/website-orders` and `PATCH .../website-orders/:id` (platform-operator allowlist)\n- `POST .../website-orders/:id/checkout` and `POST .../website-orders/:id/verify-payment` (Razorpay adapter)\n- `POST /api/v1/payments/razorpay/webhook` (raw-body signature verification)
 
-Registration accepts `name`, `email`, `password` (minimum 12 characters) and `organizationName`. Browser requests use cookie sessions and must include credentials.
+Customer registration accepts `name`, `email` and `password` (minimum 12 characters). It creates no organization and no role membership. Browser requests use cookie sessions and must include credentials.
 
 ## Production limitations
 
 **This is not a production SaaS release.** The API is not deployed. The workspace now includes an account connection UI, but it only becomes usable after a separately hosted API is configured. Customer, task and project screens support browser-local demo mode; authenticated customer/task/project records can be loaded and changed through the corresponding API routes when a hosted API is configured. Operations APIs are development-only and require database migrations. The workspace continues to store demo records in browser-local storage. The finance, inventory, team, support, marketing and reporting screens now connect to the organization-scoped API routes when a backend is configured. GitHub Pages remains a static frontend and cannot host the API/database; without a hosted backend, these modules operate in browser-local demo mode.
 
-Before production business data is allowed, the platform still needs email verification, password reset, MFA, invitations, complete default-deny RBAC, PostgreSQL row-level security, comprehensive cross-tenant tests, shared rate limiting, backup/restore drills, TLS, managed secrets, monitoring, deployment hardening and an independent security review. The current authentication rate limiter is in-memory and suitable only for a single-process development instance. Production cross-site cookie deployment also requires deliberate `SameSite=None; Secure` and trusted-origin configuration.
+Authentication code now includes email verification, password reset, customer linking, staff invitations and shared PostgreSQL auth throttling. Production use is still blocked on live API/database/email configuration, browser integration tests, cross-tenant denial tests, backup/restore drills, TLS, managed secrets, monitoring, deployment hardening and independent security review. PostgreSQL RLS is not yet enabled. Production cross-site cookie deployment requires deliberate `SameSite=None; Secure` and trusted-origin configuration; a same-origin HTTPS deployment is preferred.
 
 ## Product principles
 
@@ -156,7 +156,7 @@ The 26 concept tools now have a separate responsive workspace with searchable an
 - Owner: `owner-sign-in.html` → authenticated Owner workspace (`app.html`). Organisation data endpoints require an Owner portal session and organisation membership.
 - Global Admin: `admin-sign-in.html` → `admin-control-center.html`. Platform data endpoints require the server-side `PLATFORM_OPERATOR_EMAILS` allowlist.
 - Customer: `customer-sign-in.html` → invited account activation → `customer-workspace.html`. A customer sees only records linked to their portal identity.
-- Owners can create a customer CRM record with an email, then use **Invite to portal** to create a single-use 48-hour activation link. The link must be shared with the intended customer through a trusted channel. Email delivery is not configured.
+- Owners can create a customer CRM record with an email, then use **Invite to portal** to create a single-use 48-hour activation link. The link must be shared with the intended customer through a trusted channel. Email delivery uses the optional Resend API adapter when the operator configures a verified sender and server-side API key.
 - Apply migration `005_customer_portals.sql` using `npm run migrate` before using customer invitations.
 - Configure `PUBLIC_APP_URL` to the public frontend URL, `APP_ORIGIN` to the exact browser origin, and `PLATFORM_OPERATOR_EMAILS` to explicitly authorised platform-operator email addresses.
 - For a cross-site frontend/API deployment, configure HTTPS and `COOKIE_SAME_SITE=none`; cookies must remain Secure in production. The API and PostgreSQL database must be hosted separately; GitHub Pages hosts only static frontend files.
@@ -172,3 +172,4 @@ When the public frontend is GitHub Pages and the API is hosted separately, set t
 - `PUBLIC_API_URL=https://YOUR-API-HOST` (the real HTTPS API origin; no trailing slash)
 
 The invitation URL contains a short-lived, single-use activation token and the public API origin. Do not put database credentials or session secrets in that URL. For cross-site cookie sessions, configure `APP_ORIGIN=https://gkbusiness.github.io`, `COOKIE_SAME_SITE=none`, HTTPS and secure cookies. Browser third-party-cookie restrictions can still affect cross-site sessions; a same-site custom domain/reverse proxy is preferable for production.
+\n\nSee [`docs/AUTHENTICATION-OPERATIONS.md`](docs/AUTHENTICATION-OPERATIONS.md) for the complete provisioning, email, hosting, migration and production release checklist.\n
