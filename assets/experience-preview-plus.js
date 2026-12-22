@@ -31,7 +31,8 @@
    const note=$(".ecpx-disclaimer",body);if(note)note.textContent=look+" direction applied to this preview. Choose another direction at any time.";
   }));
   body.querySelectorAll("[data-jump-page]").forEach(b=>b.addEventListener("click",()=>[...document.querySelectorAll("#previewPageBar [data-preview-page]")].find(x=>x.dataset.previewPage===b.dataset.jumpPage)?.click()));
-  const range=$("[data-ba-range]",body);if(range)range.addEventListener("input",()=>{$(".ecpx-before-after",body).style.setProperty("--reveal",range.value+"%");});\n  const check=$("[data-run-check]",body);if(check)check.addEventListener("click",()=>{$(".ecpx-status",body).textContent="Rechecked: "+site.querySelectorAll("button").length+" buttons, "+site.querySelectorAll("img").length+" images and "+site.querySelectorAll("details").length+" expandable sections found. No external service was contacted.";});
+  const range=$("[data-ba-range]",body);if(range)range.addEventListener("input",()=>{$(".ecpx-before-after",body).style.setProperty("--reveal",range.value+"%");});
+  const check=$("[data-run-check]",body);if(check)check.addEventListener("click",()=>{$(".ecpx-status",body).textContent="Rechecked: "+site.querySelectorAll("button").length+" buttons, "+site.querySelectorAll("img").length+" images and "+site.querySelectorAll("details").length+" expandable sections found. No external service was contacted.";});
  }
  function inject(){
   const root=$("#demoDetail"),head=$(".ec-preview-head",root),stage=$(".ec-preview-stage",root);if(!root||!$("#sitePreview")||!head||!stage||$("#ecPreviewPlusToolbar"))return;
