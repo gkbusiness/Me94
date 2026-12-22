@@ -56,8 +56,8 @@ const APP_SHELL = [
   "./assets/landing.js",
   "./manifest.webmanifest",
   "./assets/icon.svg",
-  "./assets/universal-search.js",
-  "./assets/universal-search.css",
+  "./assets/universal-search.js?v=search-1",
+  "./assets/universal-search.css?v=search-1",
 ];
 
 self.addEventListener("install", event => {
