@@ -8,7 +8,8 @@ const identity = await readFile(new URL("../backend/src/identity-routes.js", imp
 const provision = await readFile(new URL("../backend/src/provision-user.js", import.meta.url), "utf8");
 
 test("API uses Argon2id and server-side PostgreSQL sessions", () => {
-  assert.match(server, /argon2\.hash\(password, \{ type: argon2\.argon2id \}\)/);
+  assert.ok(identity.includes("argon2.hash(password,{type:argon2.argon2id})"));
+  assert.ok(provision.includes("argon2.hash(password,{type:argon2.argon2id})"));
   assert.match(server, /new PgStore\(\{ pool, tableName: "user_sessions", createTableIfMissing: false \}\)/);
   assert.match(server, /httpOnly: true/);
   assert.match(server, /sameSite: process\.env\.COOKIE_SAME_SITE/);
