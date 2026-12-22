@@ -29,7 +29,7 @@ export async function sendBusinessOSEmail({to,subject,text,actionUrl,actionLabel
     response = await fetch("https://api.resend.com/emails", {
       method:"POST",
       headers:{"Authorization":"Bearer "+apiKey,"Content-Type":"application/json"},
-      body:JSON.stringify({from,to:[to],subject,text:text+"\\n\\n"+actionUrl,html})
+      body:JSON.stringify({from,to:[to],subject,text:text+" "+actionUrl,html})
     });
   } catch {
     const error = new Error("Email delivery failed.");
