@@ -76,16 +76,19 @@
     if(document.querySelector(".bos-search-trigger")) return;
     const button = document.createElement("button");
     button.type = "button"; button.className = "bos-search-trigger";
-    button.innerHTML = '<span class="bos-search-glass" aria-hidden="true">⌕</span><span class="bos-search-trigger-label">Search anything…</span><kbd>Ctrl K</kbd>';
-    button.setAttribute("aria-label","Search all BusinessOS pages");
+    button.innerHTML = '<span class="bos-search-glass" aria-hidden="true">⌕</span><span class="bos-search-trigger-label"><b>Search BusinessOS</b><small>Find pages, features, tools and workflows</small></span><span class="bos-search-trigger-hint" aria-hidden="true">Explore <span>↗</span></span>';
+    button.setAttribute("aria-label","Search all BusinessOS pages and features");
     button.addEventListener("click",openSearch);
     const header = document.querySelector("header");
-    const target = header && (header.querySelector(".header-actions,.ec-header-actions,.suite-actions,.topbar-actions") || header);
-    if(target) target.insertBefore(button,target.firstChild);
-    else {
+    if(header){
+      const mobileMenu = header.nextElementSibling && header.nextElementSibling.matches(".mobile-menu") ? header.nextElementSibling : null;
+      (mobileMenu || header).insertAdjacentElement("afterend",button);
+    }else{
+      const main = document.querySelector("main");
       const shell = document.querySelector(".auth-shell");
-      if(shell) shell.insertBefore(button,shell.firstChild);
-      else document.body.appendChild(button);
+      if(main) main.insertAdjacentElement("beforebegin",button);
+      else if(shell) shell.insertBefore(button,shell.firstChild);
+      else document.body.insertBefore(button,document.body.firstChild);
     }
   }
   function openSearch(){
