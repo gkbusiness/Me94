@@ -77,6 +77,11 @@
   root.addEventListener("dragstart",e=>{const row=e.target.closest("[data-section-index]");if(row)e.dataTransfer.setData("text/plain",row.dataset.sectionIndex)});
   root.addEventListener("dragover",e=>{if(e.target.closest("[data-section-index]"))e.preventDefault()});
   root.addEventListener("drop",e=>{const row=e.target.closest("[data-section-index]");if(!row)return;e.preventDefault();moveSection(Number(e.dataTransfer.getData("text/plain")),Number(row.dataset.sectionIndex));});
+  const preview=site();captureBase();bindRestoredPreview();
+  preview.addEventListener("submit",e=>{const form=e.target;if(form.id==="previewContactForm"||form.id==="previewBooking"){e.preventDefault();const status=form.querySelector("[role=status]");if(status)status.textContent=form.id==="previewBooking"?"Sample details validated locally. No booking was made or calendar checked.":"Sample enquiry validated locally. No message was sent and no customer data was stored."; }});
+  preview.addEventListener("click",e=>{if(e.target.closest("#previewFaqAsk")){const q=$("#previewFaqQuestion",preview)?.value.trim().toLowerCase()||"",status=$("#previewFaqAnswer",preview),matches=[...preview.querySelectorAll(".ec10-faq-list details")];const found=matches.find(d=>(d.querySelector("summary")?.textContent+" "+d.querySelector("p")?.textContent).toLowerCase().includes(q));if(status)status.textContent=q?(found?.querySelector("p")?.textContent||"No matching answer in this sample FAQ."):"Enter a question to search."; }});
+  const observer=new MutationObserver(()=>{const current=site();if(!current)return;captureBase();bindRestoredPreview();});
+  observer.observe(preview,{childList:true,subtree:true,attributes:true,attributeFilter:["data-combination","data-category","data-style"]});
   refresh();
  }
  function refresh(){if(!root||!site())return;const view=$("#epgToolView",root);if(view)view.innerHTML=renderTool();$$("[data-tool]",root).forEach(b=>b.classList.toggle("is-active",b.dataset.tool===active));}
