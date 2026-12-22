@@ -181,6 +181,58 @@ const pageArchitectures=[
 ["service","Service-led website","Clear service hierarchy, process and coverage."],
 ["onepage","One-page experience","A compact, continuous story with anchored sections."]
 ];
+const featureLibraryGuides=[
+"Opens a WhatsApp conversation with a prepared context so visitors can ask about a product, service or appointment without searching for contact details.",
+"Captures prospect details and sends them into an approved CRM workflow so the team can assign, qualify and follow up on leads.",
+"Directs enquiries to the right team, location or service queue using visitor selections and business-defined routing rules.",
+"Lets visitors request a callback and choose a suitable contact window, helping the team respond with context.",
+"Collects complex requirements in clear steps, showing only relevant questions and reducing form fatigue.",
+"Estimates a quote from transparent inputs such as service type, quantity or scope, while clearly flagging items needing manual review.",
+"Shows available appointment dates and times from a connected calendar and prevents conflicting reservations.",
+"Collects a booking deposit through an approved payment provider and records the payment result against the booking.",
+"Provides customers with a protected sign-in area for their profile, saved details and eligible service information.",
+"Shows verified order milestones from a connected order system so customers can understand the current fulfilment stage.",
+"Helps shoppers narrow a large catalogue by relevant attributes such as category, size, price or availability.",
+"Allows signed-in shoppers to save products or services and return to compare them later.",
+"Collects selected products into an order summary and calculates quantities and totals before checkout.",
+"Hands payment details to a compliant payment provider and handles success, failure and pending states without storing card data on the site.",
+"Displays stock or availability signals based on current inventory data, avoiding misleading availability claims.",
+"Creates time-limited coupon codes and offer rules with eligibility, expiry and redemption limits.",
+"Allows a business to issue and validate gift vouchers with clear value, expiry and redemption rules.",
+"Rewards eligible repeat purchases or actions through transparent points, tiers and redemption rules.",
+"Collects, moderates and displays customer feedback with consent and safeguards against fabricated reviews.",
+"Displays comparable before-and-after work with context, permission and consistent presentation.",
+"Explains selected projects through their challenge, approach, scope and verified outcomes rather than image-only galleries.",
+"Presents video content with accessible captions, controls and responsive playback.",
+"Opens images in an accessible enlarged viewer with keyboard navigation and descriptive alternative text.",
+"Introduces staff members with approved biographies, roles, skills and contact boundaries.",
+"Shows the locations or postal areas served, with clear coverage boundaries and a way to check eligibility.",
+"Helps visitors find a branch or outlet using searchable location details and verified opening information.",
+"Provides a map route or directions link so visitors can plan a visit to a verified business location.",
+"Publishes current opening times, exceptional closures and holiday notices to reduce wasted visits.",
+"Allows visitors to read the site in more than one supported language while preserving meaning and navigation consistency.",
+"Provides a clear Hindi-English language switch and remembers the visitor's chosen language where appropriate.",
+"Edits page titles, descriptions and share previews with sensible validation and page-level controls.",
+"Adds structured local-business information to help search engines interpret verified business details.",
+"Enables authorised editors to publish, organise, update and archive articles with review and publication controls.",
+"Collects newsletter subscriptions with clear consent, confirmation and unsubscribe handling.",
+"Shows approved social posts or links without exposing visitors to unsafe embeds or unnecessary tracking.",
+"Creates focused campaign pages with a single goal, clear offer conditions and measurable calls to action.",
+"Displays important announcements with timing, dismissal and frequency controls that avoid interrupting visitors.",
+"Offers accessible text sizing, keyboard focus and other visitor controls without breaking the site layout.",
+"Adds a high-contrast viewing option to improve readability for visitors who need stronger visual separation.",
+"Explains cookie categories and records visitor choices before optional tracking technologies are enabled.",
+"Publishes accessible privacy and service terms pages with clear ownership, revision dates and accurate policies.",
+"Offers useful files such as a menu or brochure with accessible labels, file details and current versions.",
+"Organises common questions into searchable answers and routes unresolved questions to a real contact path.",
+"Connects a chat provider only with clear availability expectations, privacy notice and a non-chat alternative.",
+"Sends transactional email updates through a verified provider with delivery handling and message preferences.",
+"Connects analytics to understand aggregate journeys and conversions while respecting consent and data minimisation.",
+"Improves image formats, dimensions, lazy loading and page delivery to support faster, more reliable browsing.",
+"Defines how backups are created, protected, tested and restored, including retention and recovery responsibilities.",
+"Connects a verified custom domain with DNS, HTTPS and ownership checks before directing visitors to the site.",
+"Creates separate branch pages with accurate local services, contact details, opening hours and location-specific content."
+];
 const featureLibrary=[
 "WhatsApp click-to-chat","Lead capture & CRM sync","Smart contact routing","Callback scheduler","Multi-step enquiry form",
 "Quote calculator","Appointment calendar","Booking deposit workflow","Customer account area","Order status tracking",
@@ -199,12 +251,12 @@ renderEditor=function(d){
  const root=$("customizerPanel");
  if(!root)return;
  const architectureMarkup='<div class="ec-editor-group ec-architecture-group"><b>05 · Choose a page architecture</b><p class="ec-editor-hint">This changes the content structure, not just the colours. Ten distinct starting journeys are available for every category.</p><div class="ec-architecture-grid">'+pageArchitectures.map(x=>'<button type="button" data-architecture="'+x[0]+'" aria-pressed="'+(pageArchitecture===x[0])+'"><strong>'+x[1]+'</strong><small>'+x[2]+'</small></button>').join("")+'</div></div>';
- const libraryMarkup='<div class="ec-editor-group ec-feature-library"><b>06 · 50-feature expansion library</b><p class="ec-editor-hint">Add optional capabilities to this concept. Integrations and backend workflows need separate implementation.</p><label class="ec-library-search">Find a capability <input id="featureLibrarySearch" type="search" placeholder="Search 50 features…"></label><div class="ec-library-count"><span>50 new capability ideas</span><span id="featureLibraryVisible">50 shown</span></div><div class="ec-library-grid">'+featureLibrary.map((name,i)=>'<article class="ec-library-item" data-library-item="'+i+'"><span>'+String(i+1).padStart(2,"0")+'</span><b>'+esc(name)+'</b><button type="button" data-add-library="'+i+'">Add +</button></article>').join("")+'</div></div>';
+ const libraryMarkup='<div class="ec-editor-group ec-feature-library"><b>06 · 50-feature expansion library</b><p class="ec-editor-hint">Add optional capabilities to this concept. Integrations and backend workflows need separate implementation.</p><label class="ec-library-search">Find a capability <input id="featureLibrarySearch" type="search" placeholder="Search 50 features…"></label><div class="ec-library-count"><span>50 new capability ideas</span><span id="featureLibraryVisible">50 shown</span></div><div class="ec-library-grid">'+featureLibrary.map((name,i)=>'<article class="ec-library-item" data-library-item="'+i+'"><span>'+String(i+1).padStart(2,"0")+'</span><b>'+esc(name)+'</b><div class="ec-library-actions"><button type="button" data-library-guide="'+i+'">View details ↗</button><button type="button" data-add-library="'+i+'">Add +</button></div></article>').join("")+'</div></div>';
  root.insertAdjacentHTML("beforeend",architectureMarkup+libraryMarkup);
  root.querySelectorAll("[data-architecture]").forEach(b=>b.addEventListener("click",()=>{pageArchitecture=b.dataset.architecture;renderEditor(d);preview(d);}));
  const search=$("featureLibrarySearch");
  search.addEventListener("input",()=>{const q=search.value.trim().toLowerCase();let visible=0;root.querySelectorAll("[data-library-item]").forEach(card=>{const show=card.textContent.toLowerCase().includes(q);card.hidden=!show;if(show)visible++;});$("featureLibraryVisible").textContent=visible+" shown";});
- root.querySelectorAll("[data-add-library]").forEach(b=>b.addEventListener("click",()=>{const name=featureLibrary[Number(b.dataset.addLibrary)];if(d.features.some(f=>f[0].toLowerCase()===name.toLowerCase())){toast("This capability is already in the category feature list.");return;}const detail=name+" gives visitors a clearer way to discover, request or manage this part of the business experience.";d.features.push([name,detail,"The business can reduce friction by making this action or information easier to access.","Visitors use the dedicated website section or control and follow the displayed instructions.","Confirm the exact scope, connect any required service, protect customer data and test the complete workflow before launch.","A more complete customer journey when correctly implemented."]);selectedFeatures.add(d.features.length-1);renderEditor(d);preview(d);toast(name+" added to this concept.");}));
+ root.querySelectorAll("[data-library-guide]").forEach(b=>b.addEventListener("click",()=>{const i=Number(b.dataset.libraryGuide),name=featureLibrary[i],detail=featureLibraryGuides[i],hi=ecLanguage==="hi",biz=esc(d.name),safeName=esc(name),safeDetail=esc(detail);featureGuideTrigger=b;const rows=hi?[[ "यह फीचर क्या करता है",safeDetail],[ "व्यवसाय को क्या लाभ मिलेगा",safeName+" को सही तरीके से लागू करने पर "+biz+" ग्राहक की जरूरत को अधिक व्यवस्थित ढंग से संभाल सकता है, टीम का दोहराव वाला काम घटा सकता है और enquiry से सेवा तक स्पष्ट प्रक्रिया बना सकता है।"],[ "ग्राहक इसे कैसे इस्तेमाल करेगा","ग्राहक वेबसाइट पर "+safeName+" का विकल्प देखेगा, जरूरी जानकारी या चुनाव देगा और स्क्रीन पर बताए गए अगले कदम का पालन करेगा। सिस्टम को ग्राहक को स्थिति और पुष्टि स्पष्ट रूप से दिखानी चाहिए।"],[ "इसे लागू करने के लिए क्या चाहिए","व्यवसाय के नियम और जिम्मेदार टीम तय करें; जरूरी डेटा और कंटेंट तैयार करें; जहां जरूरत हो सुरक्षित backend, permissions और भरोसेमंद integration जोड़ें; सफल, असफल और अधूरी स्थितियों का परीक्षण करें।"],[ "Growth और प्रतिस्पर्धात्मक बढ़त","इस सुविधा के उपयोग, पूरा होने की दर, response time और ग्राहक feedback को मापें। फिर friction वाले चरण सुधारें। सही अनुभव ग्राहक का भरोसा और दोबारा जुड़ने की संभावना बढ़ा सकता है; परिणाम की गारंटी नहीं है।"]]:[[ "What this feature does",safeDetail],[ "Business benefits",safeName+" can help "+d.name+" handle a defined customer need more consistently, reduce avoidable manual work and create a clearer path from discovery to service delivery."],[ "How customers use it","A visitor finds the "+safeName+" option, provides the required information or choice, and follows a clearly explained next step. The experience should show status and confirmation where relevant."],[ "What implementation requires","Define business rules and ownership; prepare accurate content and data; add secure backend services, permissions and trusted integrations where needed; test successful, failed and incomplete scenarios."],[ "Growth and competitive advantage","Measure feature usage, completion rate, response time and customer feedback. Improve the steps where visitors struggle. A clearer experience may support trust and repeat engagement, but outcomes are not guaranteed."]];$("featureDetail").innerHTML='<div class="ec-guide-kicker">'+(hi?"50 फीचर लाइब्रेरी · विस्तृत गाइड":"50-FEATURE LIBRARY · DETAILED GUIDE")+'</div><h4>'+safeName+'</h4><p class="ec-guide-context">'+(hi?biz+" के लिए इस capability का उद्देश्य, उपयोग और implementation guide।":"Purpose, customer journey and implementation guidance for "+biz+".")+'</p>'+rows.map(r=>'<section class="ec-guide-card ec-guide-specific"><h5>'+r[0]+'</h5><p>'+r[1]+'</p></section>').join("")+'<p class="ec-guide-disclaimer">'+(hi?"यह अभी demo concept है, live सुविधा नहीं। वास्तविक उपयोग से पहले privacy, security, accessibility, integrations और testing की पुष्टि जरूरी है।":"This is a demo concept, not a live capability. Verify privacy, security, accessibility, integrations and testing before production use.")+'</p>';openFeatureGuideModal(d)}));root.querySelectorAll("[data-add-library]").forEach(b=>b.addEventListener("click",()=>{const name=featureLibrary[Number(b.dataset.addLibrary)];if(d.features.some(f=>f[0].toLowerCase()===name.toLowerCase())){toast("This capability is already in the category feature list.");return;}const detail=name+" gives visitors a clearer way to discover, request or manage this part of the business experience.";d.features.push([name,detail,"The business can reduce friction by making this action or information easier to access.","Visitors use the dedicated website section or control and follow the displayed instructions.","Confirm the exact scope, connect any required service, protect customer data and test the complete workflow before launch.","A more complete customer journey when correctly implemented."]);selectedFeatures.add(d.features.length-1);renderEditor(d);preview(d);toast(name+" added to this concept.");}));
 };
 const basePreview=preview;
 preview=function(d){basePreview(d);$("sitePreview").dataset.architecture=pageArchitecture;};
