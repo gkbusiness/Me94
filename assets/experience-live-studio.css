@@ -594,3 +594,5 @@ body.ec-standalone-studio .ec-live-frame[data-device=mobile]{width:min(390px,cal
 @media(max-width:680px){.ec-live-direction-grid,.ec-live-quote-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ec-live-pricing-grid{grid-template-columns:1fr}.ec-live-requirements-grid{grid-template-columns:1fr}.ec-live-requirements-grid .ec-live-requirements-wide{grid-column:auto}.ec-editor-combination-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ec-live-direction-image{height:170px}}
 @media(max-width:390px){.ec-live-direction-grid,.ec-live-quote-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.ec-live-direction-window[data-style=aurora] .ec-live-direction-image:after{animation:none}.ec-live-direction-window,.ec-live-direction-image>img,.ec-live-quote-card{transition:none!important}}
+
+.ec-live-pricing-card>em{display:block;margin:7px 0 10px;color:var(--site-accent,#176b45);font:850 9px Manrope,Arial,sans-serif;font-style:normal;letter-spacing:.08em}
