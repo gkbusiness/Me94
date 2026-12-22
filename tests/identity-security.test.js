@@ -22,7 +22,7 @@ test("customer signup requires verified email and never creates an organization 
   assert.match(identity,/purpose='verify_email'/);
   assert.match(identity,/email_delivery_not_configured/);
   assert.match(customer,/data-toggle-register/);
-  assert.match(identity,/customer_invitation_required/);
+  assert.match(portal,/customer_invitation_required/);
   assert.match(portal,/email_verified_at/);
 });
 
@@ -52,7 +52,7 @@ test("auth attempts are rate limited in shared PostgreSQL storage",()=>{
   assert.match(migration,/auth_rate_limits/);
   assert.match(limiter,/ON CONFLICT\(key_hash,window_start\)/);
   assert.match(server,/createPostgresAuthLimiter/);
-  assert.match(server,/Retry-After/===null?/$^/:/);
+  assert.match(limiter,/Retry-After/);
 });
 
 test("authentication pages and scripts are included in the static app cache and syntax checks",()=>{
