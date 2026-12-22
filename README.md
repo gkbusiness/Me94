@@ -27,7 +27,9 @@ GitHub Pages serves static files only. It does not host the API or database.
 The repository includes an initial Express 5 API and PostgreSQL schema:
 
 - Argon2id password hashing and PostgreSQL-backed server sessions.
-- Registration creates a user, organization and owner membership transactionally.
+- Customer-only registration with email verification; signup creates no organization or privileged membership.
+- Controlled Owner/Global Admin provisioning; invitation-only Staff activation with permission-scoped tasks.
+- Login, logout, password reset with session revocation, and PostgreSQL-backed shared authentication throttling.
 - Login, logout, authenticated profile and organization-member read endpoints.
 - Zod input validation, Helmet, configured CORS, mutation Origin checks and authentication rate limiting.
 - Initial audit event and local Docker Compose database.
@@ -48,7 +50,10 @@ The API listens on port 4000 by default. Configure `APP_ORIGIN` to the exact bro
 ### Initial API routes
 
 - `GET /health`
-- `POST /api/v1/auth/register`
+- `POST /api/v1/auth/customer-register`, `POST /api/v1/auth/verify-email`
+- `POST /api/v1/auth/forgot-password`, `POST /api/v1/auth/reset-password`
+- `POST /api/v1/auth/portal-login`, `POST /api/v1/auth/staff-activate`, `POST /api/v1/auth/logout`
+- Legacy `POST /api/v1/auth/register` is disabled and rejects public Owner registration
 - `POST /api/v1/auth/login`
 - `POST /api/v1/auth/logout`
 - `GET /api/v1/me`
@@ -153,10 +158,14 @@ The 26 concept tools now have a separate responsive workspace with searchable an
 
 ## Separate role portals
 
-- Owner: `owner-sign-in.html` → authenticated Owner workspace (`app.html`). Organisation data endpoints require an Owner portal session and organisation membership.
-- Global Admin: `admin-sign-in.html` → `admin-control-center.html`. Platform data endpoints require the server-side `PLATFORM_OPERATOR_EMAILS` allowlist.
-- Customer: `customer-sign-in.html` → invited account activation → `customer-workspace.html`. A customer sees only records linked to their portal identity.
-- Owners can create a customer CRM record with an email, then use **Invite to portal** to create a single-use 48-hour activation link. The link must be shared with the intended customer through a trusted channel. Email delivery uses the optional Resend API adapter when the operator configures a verified sender and server-side API key.
+- Owner: `owner-sign-in.html` → Owner workspace; identities are created only through controlled provisioning.
+- Global Admin: `admin-sign-in.html` → Admin Control Center; access requires the backend-only `PLATFORM_OPERATOR_EMAILS` allowlist.
+- Customer: `customer-sign-in.html` → customer-only registration and email verification, then an invitation links the identity to one exact CRM customer record.
+- Staff: `staff-sign-in.html` → invitation-only activation → Staff Workspace. Initial permissions are limited to reading assigned tasks and optionally updating their status.
+- Owner/Admin public registration is disabled in both API and UI.
+- Apply migrations through `006_identity_security.sql` using `npm run migrate`.
+- Configure `PUBLIC_APP_URL`, `PUBLIC_API_URL`, `APP_ORIGIN`, `RESEND_API_KEY`, `EMAIL_FROM` and `PLATFORM_OPERATOR_EMAILS` as backend secrets.
+- Prefer serving frontend and API from the same HTTPS origin. GitHub Pages is static-only and cannot host the API or database.
 - Apply migration `005_customer_portals.sql` using `npm run migrate` before using customer invitations.
 - Configure `PUBLIC_APP_URL` to the public frontend URL, `APP_ORIGIN` to the exact browser origin, and `PLATFORM_OPERATOR_EMAILS` to explicitly authorised platform-operator email addresses.
 - For a cross-site frontend/API deployment, configure HTTPS and `COOKIE_SAME_SITE=none`; cookies must remain Secure in production. The API and PostgreSQL database must be hosted separately; GitHub Pages hosts only static frontend files.
@@ -172,4 +181,5 @@ When the public frontend is GitHub Pages and the API is hosted separately, set t
 - `PUBLIC_API_URL=https://YOUR-API-HOST` (the real HTTPS API origin; no trailing slash)
 
 The invitation URL contains a short-lived, single-use activation token and the public API origin. Do not put database credentials or session secrets in that URL. For cross-site cookie sessions, configure `APP_ORIGIN=https://gkbusiness.github.io`, `COOKIE_SAME_SITE=none`, HTTPS and secure cookies. Browser third-party-cookie restrictions can still affect cross-site sessions; a same-site custom domain/reverse proxy is preferable for production.
-\n\nSee [`docs/AUTHENTICATION-OPERATIONS.md`](docs/AUTHENTICATION-OPERATIONS.md) for the complete provisioning, email, hosting, migration and production release checklist.\n
+
+See [`docs/AUTHENTICATION-OPERATIONS.md`](docs/AUTHENTICATION-OPERATIONS.md) for the provisioning, email, hosting, migration and production release checklist.
