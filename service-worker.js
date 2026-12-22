@@ -55,7 +55,7 @@ const APP_SHELL = [
   "./verify-email.html",
   "./forgot-password.html",
   "./reset-password.html",
-  "./assets/portal-auth.js",
+  "./assets/portal-auth.js",\n  "./assets/portal-auth.css",\n  "./assets/portal-workspace.css",\n  "./assets/workspace-premium-v3.css",
   "./assets/auth-action.js",
   "./assets/staff-workspace.js",
   "./assets/customer-activate.js",
