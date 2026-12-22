@@ -69,7 +69,12 @@ const originalBuildEditor=buildEditor;
 buildEditor=function(){originalBuildEditor();if(editorTab==="content"){const box=document.createElement("section");box.className="ec-editor-section";box.innerHTML='<span class="ec-editor-kicker">05 / TEN ADDITIONAL CAPABILITIES</span><h3>Customize the extra feature showcase</h3>'+state.featureTitles.map((v,i)=>'<label class="ec-editor-field"><span>Feature '+(i+1)+'</span><input data-field="featureTitles.'+i+'" value="'+esc(v)+'"></label>').join("");editor.appendChild(box);}};
 const originalUpdateField=updateField;
 updateField=function(el){if(el.dataset.field&&el.dataset.field.startsWith("featureTitles.")){const i=Number(el.dataset.field.split(".")[1]),list=[...state.featureTitles];list[i]=el.value;setValue("featureTitles",list);return;}originalUpdateField(el);};
-const extraMarkup=()=>'<section class="ec-live-capabilities"><div class="ec-live-section-heading"><span>10 ADDITIONAL WEBSITE FEATURES</span><h2>A more complete customer experience.</h2><p>These feature concepts are included across every industry demo. External services require configuration and verification.</p></div><div class="ec-live-capability-grid">'+state.featureTitles.map((name,i)=>'<article><span>0'+(i+1)+'</span><b>'+esc(name)+'</b><p>'+extraCapabilities[i][1]+'</p><small>FEATURE CONCEPT</small></article>').join("")+'</div></section>';
+const extraMarkup=()=>{
+ const source=(standalonePayload&&Array.isArray(standalonePayload.features)?standalonePayload.features:[]).map(f=>Array.isArray(f)?{name:f[0],description:f[1]}:{name:f.name||f.title,description:f.description||f.summary});
+ const core=state.featureTitles.map((name,i)=>({name,description:(extraCapabilities[i]&&extraCapabilities[i][1])||"A configurable website capability. Final behaviour depends on verified content and setup."}));
+ const seen=new Set(),features=[...source,...core].filter(f=>{const key=String(f.name||"").trim().toLowerCase();if(!key||seen.has(key))return false;seen.add(key);return true;});
+ return '<section class="ec-live-capabilities" aria-labelledby="ecLiveCapabilityTitle"><div class="ec-live-section-heading"><span>COMPLETE WEBSITE FEATURE LIBRARY · '+features.length+' CAPABILITIES</span><h2 id="ecLiveCapabilityTitle">A complete digital experience, built around this business.</h2><p>Industry-specific capabilities and the shared foundations customers expect. Integrations and live services require configuration, testing and approval.</p></div><div class="ec-live-capability-grid">'+features.map((feature,i)=>'<article><span>'+String(i+1).padStart(2,"0")+'</span><b>'+esc(feature.name)+'</b><p>'+esc(feature.description||"A configurable capability for this business website.")+'</p><small>'+(i<source.length?"INDUSTRY & CORE FEATURE":"FOUNDATION FEATURE")+'</small></article>').join("")+'</div></section>';
+};
 const originalRenderPage=renderPage;
 renderPage=function(page,scroll=true){
  if(standalone&&standalonePayload&&standalonePayload.pages&&standalonePayload.pages.length){
@@ -88,11 +93,27 @@ renderPage=function(page,scroll=true){
    const brand=site.querySelector(".ec-site-nav b");if(brand)brand.textContent=state.brand;
    const hero=site.querySelector(".ec-site-hero h3");if(hero)hero.textContent=state.hero;
    const intro=site.querySelector(".ec-site-hero p");if(intro)intro.textContent=state.intro;
-   const heroPhoto=site.querySelector(".ec-site-hero-photo");if(heroPhoto&&state.heroImage)heroPhoto.style.backgroundImage='url("'+String(state.heroImage).replaceAll('"',"")+'")';
+   const heroPhoto=site.querySelector(".ec-site-hero-photo");if(heroPhoto){heroPhoto.classList.add("ec-live-premium-hero-media");if(state.heroImage){heroPhoto.style.backgroundImage='url("'+String(state.heroImage).replaceAll('"',"")+'")';const cover=heroPhoto.querySelector("img");if(cover)cover.src=state.heroImage;}if(!heroPhoto.querySelector(".ec-live-image-caption"))heroPhoto.insertAdjacentHTML("beforeend",'<div class="ec-live-image-caption"><span>THE BUSINESS EXPERIENCE</span><b>Made around what matters to your customers.</b></div>');}
    site.querySelectorAll(".ec-service b").forEach((n,i)=>{if(state.serviceTitles[i])n.textContent=state.serviceTitles[i];});
    site.querySelectorAll(".ec-multipage-card b").forEach((n,i)=>{if(state.serviceTitles[i])n.textContent=state.serviceTitles[i];});
    const about=site.querySelector(".ec-multipage-about p");if(about&&state.aboutText)about.textContent=state.aboutText;
    site.querySelectorAll(".ec-site-bottom button").forEach(n=>n.textContent=state.cta+" ↗");
+   if(item.key==="home"){
+    site.classList.add("ec-live-premium-home");
+    const heroSection=site.querySelector(".ec-site-hero");
+    if(heroSection){
+     heroSection.classList.add("ec-live-premium-hero");
+     const eyebrow=heroSection.querySelector("small");if(eyebrow)eyebrow.classList.add("ec-live-premium-eyebrow");
+     const primary=heroSection.querySelector(".ec-site-action");
+     if(primary){
+      const actions=document.createElement("div");actions.className="ec-live-premium-actions";
+      primary.classList.add("ec-live-premium-primary");actions.appendChild(primary);
+      const secondary=document.createElement("button");secondary.type="button";secondary.className="ec-live-premium-secondary";secondary.dataset.previewPage="Contact";secondary.textContent="Talk to our team ↗";actions.appendChild(secondary);
+      heroSection.appendChild(actions);
+     }
+     if(!heroSection.querySelector(".ec-live-premium-trust"))heroSection.insertAdjacentHTML("beforeend",'<div class="ec-live-premium-trust"><span><i>✓</i> Clear information</span><span><i>✓</i> Thoughtful service</span><span><i>✓</i> Easy next steps</span></div>');
+    }
+   }
   }
   if(scroll)stage.scrollTo({top:0,behavior:"auto"});
   return;
