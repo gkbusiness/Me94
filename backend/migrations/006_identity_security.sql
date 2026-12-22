@@ -39,4 +39,12 @@ CREATE INDEX IF NOT EXISTS staff_invites_lookup_idx
 
 CREATE INDEX IF NOT EXISTS memberships_role_user_idx
   ON organization_memberships(user_id,role);
-\nCREATE TABLE IF NOT EXISTS auth_rate_limits (\n  key_hash char(64) NOT NULL,\n  window_start timestamptz NOT NULL,\n  hits integer NOT NULL DEFAULT 0,\n  expires_at timestamptz NOT NULL,\n  PRIMARY KEY(key_hash,window_start)\n);\nCREATE INDEX IF NOT EXISTS auth_rate_limits_expiry_idx ON auth_rate_limits(expires_at);\n
+
+CREATE TABLE IF NOT EXISTS auth_rate_limits (
+  key_hash char(64) NOT NULL,
+  window_start timestamptz NOT NULL,
+  hits integer NOT NULL DEFAULT 0,
+  expires_at timestamptz NOT NULL,
+  PRIMARY KEY(key_hash,window_start)
+);
+CREATE INDEX IF NOT EXISTS auth_rate_limits_expiry_idx ON auth_rate_limits(expires_at);
