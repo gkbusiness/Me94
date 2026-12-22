@@ -42,7 +42,7 @@ Run this command on a trusted machine with the production database connection av
 
 Owner:
 ```sh
-read -s -p "Temporary Owner password: " PROVISION_PASSWORD; printf '\\n'; export PROVISION_PASSWORD
+read -s -p "Temporary Owner password: " PROVISION_PASSWORD; printf '\n'; export PROVISION_PASSWORD
 npm run provision:identity -- owner owner@example.com "Owner Name" "Business Workspace"
 unset PROVISION_PASSWORD
 ```
@@ -52,7 +52,7 @@ Global Admin:
 2. Set `PROVISION_PASSWORD` only in the trusted terminal environment.
 3. Run:
 ```sh
-read -s -p "Temporary Admin password: " PROVISION_PASSWORD; printf '\\n'; export PROVISION_PASSWORD
+read -s -p "Temporary Admin password: " PROVISION_PASSWORD; printf '\n'; export PROVISION_PASSWORD
 npm run provision:identity -- admin admin@example.com "Platform Operator"
 unset PROVISION_PASSWORD
 ```
