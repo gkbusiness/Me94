@@ -18,6 +18,7 @@
     ["admin-control-center.html","Admin Control Center","Global administration, platform governance, operations"],
     ["customer-activate.html","Activate customer account","Customer invitation, account activation, secure access"],
     ["terms.html","Terms and Conditions","Domain, hosting, payments, privacy, cancellation, service terms"],
+    ["platform/index.html","Platform suites","BusinessOS platform, feature suites, customer growth, work and people, finance, digital studio"],
     ["platform/customer-growth.html","Customer & Growth","CRM, leads, sales, marketing, campaigns, customer service"],
     ["platform/work-and-people.html","Work & People","Projects, productivity, staff, teams, operations"],
     ["platform/finance-and-commerce.html","Finance & Commerce","Finance, billing, invoices, payments, inventory, orders"],
@@ -47,7 +48,7 @@
     if(document.querySelector(".bos-search-trigger")) return;
     const button = document.createElement("button");
     button.type = "button"; button.className = "bos-search-trigger";
-    button.innerHTML = '<span class="bos-search-glass" aria-hidden="true">⌕</span><span class="bos-search-trigger-label">Search anything…</span><kbd>⌘ K</kbd>';
+    button.innerHTML = '<span class="bos-search-glass" aria-hidden="true">⌕</span><span class="bos-search-trigger-label">Search anything…</span><kbd>Ctrl K</kbd>';
     button.setAttribute("aria-label","Search all BusinessOS pages");
     button.addEventListener("click",openSearch);
     const header = document.querySelector("header");
@@ -76,7 +77,7 @@
   });
   input.addEventListener("input",()=>render(input.value));
   resultBox.addEventListener("click",e=>{const item=e.target.closest("[data-result]");if(item&&results[Number(item.dataset.result)])location.href=results[Number(item.dataset.result)].url;});
-  function paintActive(){[...resultBox.querySelectorAll("[data-result]")].forEach((el,i)=>{el.classList.toggle("is-active",i===active);if(i===active)el.scrollIntoView({block:"nearest"});});}
+  function paintActive(){[...resultBox.querySelectorAll("[data-result]")].forEach((el,i)=>{el.classList.toggle("is-active",i===active);el.setAttribute("aria-selected",String(i===active));if(i===active)el.scrollIntoView({block:"nearest"});});}
   async function buildIndex(){
     if(loading)return loading;
     status.textContent="Preparing the search index across BusinessOS pages…";
