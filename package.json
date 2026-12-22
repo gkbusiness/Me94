@@ -1,6 +1,6 @@
 {
   "name": "businessos",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": true,
   "description": "BusinessOS premium bilingual frontend and secure API foundation",
   "scripts": {
