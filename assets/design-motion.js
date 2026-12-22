@@ -17,8 +17,10 @@
  const button=document.createElement("button");
  button.type="button";button.className="bos-orders-float";button.setAttribute("aria-label","Open My Website Orders. Drag to move this shortcut.");
  button.title="My website orders · drag to move";
+ button.style.cssText="position:fixed!important;z-index:2147483000!important;width:60px;height:60px;left:auto;top:auto;right:16px;bottom:96px;border:1px solid rgba(255,255,255,.8);border-radius:50%;display:grid;place-items:center;cursor:grab;touch-action:none;color:#fff;background:linear-gradient(145deg,#245fdb,#477eea 55%,#6657d9);box-shadow:0 8px 24px rgba(42,83,174,.38);font-size:22px;";
  button.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="bos-orders-float-label">My orders</span>';
  document.body.appendChild(button);
+ const fallbackStyle=document.createElement("style");fallbackStyle.textContent=".bos-orders-float::before{content:\"\";position:absolute;inset:-5px;border:1px solid rgba(70,111,220,.35);border-radius:50%;animation:bos-orders-pulse 2.8s ease-out infinite;pointer-events:none}@keyframes bos-orders-pulse{0%{transform:scale(.94);opacity:.65}75%,100%{transform:scale(1.28);opacity:0}}.bos-orders-float-label{position:absolute;right:70px;top:50%;transform:translateY(-50%);white-space:nowrap;padding:7px 11px;border:1px solid #e7ebf4;border-radius:999px;background:#fff;color:#263653;font:700 11px/1.2 system-ui;box-shadow:0 5px 18px rgba(24,39,75,.12);pointer-events:none}@media(prefers-reduced-motion:reduce){.bos-orders-float::before{display:none}}";document.head.appendChild(fallbackStyle);
  const key="bos-orders-float-position-v1";
  let moved=false,startX=0,startY=0,startLeft=0,startTop=0,activePointer=null;
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
