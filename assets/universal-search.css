@@ -51,3 +51,9 @@
   .bos-search-trigger-label small{font-size:9px;white-space:normal}
   .bos-search-trigger-hint{font-size:8px}
 }
+
+/* Final search control: clean search field only; no shortcut/control labels. */
+.bos-search-trigger{position:relative!important;inset:auto!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;width:min(700px,calc(100% - 40px))!important;min-height:58px!important;margin:clamp(28px,4vw,48px) auto clamp(34px,5vw,56px)!important;padding:0 19px!important;}
+.bos-search-trigger-hint,.bos-search-trigger kbd,.bos-search-input-wrap kbd{display:none!important;}
+.bos-search-trigger-label{display:grid!important;}
+@media(max-width:760px){.bos-search-trigger{width:calc(100% - 32px)!important;min-height:54px!important;margin:24px auto 34px!important;padding:0 14px!important;}.bos-search-trigger-label small{white-space:normal!important;}}
