@@ -465,3 +465,5 @@ body{background:#fbfcfb;color:var(--ecx-ink);font-family:Inter,"DM Sans",system-
 
 /* The full website preview is intentionally opened in its own browser window. */
 .ec-preview-stage,.ec-preview-page-selector,.ec-preview-combination-bar{display:none!important}
+
+.ec-image-fallback-exhausted{display:none!important}
