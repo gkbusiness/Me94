@@ -24,18 +24,23 @@
   ["sitemap","Sitemap Visualizer","View the page hierarchy and navigation structure."],
   ["spec","Website Specification","Generate a portable brief from the selected preview."]
  ];
- let root,active="device",snapshot=[],journey=0,reviewMode=false;
+ let root,active="device",journey=0,reviewMode=false,baseSnapshot=null,lastCombination="";
  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const site=()=>$("#sitePreview");
  const safeStore=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}};
  const safeLoad=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||"null")??fallback}catch(e){return fallback}};
  const pages=()=>$$('#previewPageBar [data-preview-page]').map(b=>b.dataset.previewPage);
- const sections=()=>site()?$$("section,header,footer,main > div,article",site()).filter((el,i,a)=>a.indexOf(el)===i):[];
+ const sections=()=>{const s=site(),content=s?.querySelector(".ec-preview-page")||s;return content?[...content.children].filter(el=>/^(SECTION|ARTICLE|DIV)$/.test(el.tagName)):[]};
  function card(title,body){return '<section class="epg-card"><h4>'+title+'</h4>'+body+'</section>'}
  function field(label,id,value,type="text"){return '<label class="epg-field">'+label+'<input id="'+id+'" type="'+type+'" value="'+esc(value)+'"></label>'}
  function select(label,id,options,value){return '<label class="epg-field">'+label+'<select id="'+id+'">'+options.map(o=>'<option value="'+esc(o[0])+'" '+(o[0]===value?'selected':'')+'>'+esc(o[1])+'</option>').join("")+'</select></label>'}
  function btn(label,action,extra=""){return '<button type="button" class="epg-btn" data-action="'+action+'" '+extra+'>'+label+'</button>'}
  function sectionRows(){return sections().map((el,i)=>({el,i,name:el.id||el.getAttribute("aria-label")||el.querySelector("h1,h2,h3")?.textContent?.trim().slice(0,42)||el.tagName.toLowerCase()+" section"}))}
+ function captureBase(){const s=site();if(!s||!s.innerHTML.trim())return;const key=s.dataset.combination||s.dataset.category||s.dataset.style||"preview";if(key===lastCombination&&baseSnapshot)return;lastCombination=key;baseSnapshot={html:s.innerHTML,style:s.getAttribute("style")||"",dataset:{...s.dataset}};}
+ function bindRestoredPreview(){const s=site();if(!s)return;s.querySelectorAll("[data-preview-page]").forEach(b=>{if(b.dataset.epgBound==="true")return;b.dataset.epgBound="true";b.addEventListener("click",e=>{e.preventDefault();const page=b.dataset.previewPage;const target=[...document.querySelectorAll("#previewPageBar [data-preview-page]")].find(x=>x.dataset.previewPage===page);target?.click();});});}
+ function restoreSnapshot(x){const s=site();if(!s||!x)return;s.innerHTML=x.html;Object.keys(s.dataset).forEach(k=>delete s.dataset[k]);Object.entries(x.dataset||{}).forEach(([k,v])=>s.dataset[k]=v);s.setAttribute("style",x.style||"");bindRestoredPreview();refresh();}
+ function pageForJourney(){return ["Home","Services","About","Contact"][journey]||"Home";}
+ function applyReviewMarkers(){const s=site();if(!s)return;s.querySelectorAll(".epg-review-marker").forEach(x=>x.remove());const items=safeLoad("businessos-epg-reviews",[]);items.filter(x=>x.status==="Open").forEach(x=>{const target=sections()[Number(x.anchorIndex)];if(!target)return;const note=document.createElement("aside");note.className="epg-review-marker";note.textContent="Review note: "+x.note;target.append(note);});}
  function renderTool(){
   const s=site();if(!s)return '<p class="epg-muted">Open a category and a specific combination preview to use the Playground.</p>';
   const d=s.dataset,rows=sectionRows(),imgs=$$("img",s),nav=$$("a[href]",s);
