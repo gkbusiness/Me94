@@ -1,0 +1,29 @@
+/* BusinessOS design system refinement — original visual language, not a vendor clone. */
+:root{
+ --bos-motion-fast:160ms;--bos-motion-base:240ms;--bos-motion-slow:420ms;
+ --bos-ease:cubic-bezier(.2,.72,.2,1);
+ --bos-focus:0 0 0 4px rgba(93,139,103,.17);
+ --bos-card-shadow:0 2px 5px rgba(20,43,29,.025),0 14px 38px rgba(20,43,29,.045);
+ --bos-card-shadow-hover:0 8px 16px rgba(20,43,29,.045),0 24px 55px rgba(20,43,29,.085);
+}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{overflow-x:clip}
+:where(a,button,input,select,textarea,[role=button],[tabindex]):focus-visible{outline:2px solid #67916b!important;outline-offset:3px!important;box-shadow:var(--bos-focus)}
+:where(button,a,[role=button]){-webkit-tap-highlight-color:transparent}
+:where(button,a){touch-action:manipulation}
+:where(.site-header,.ec-header,.portal-top,.topbar){transition:background var(--bos-motion-base) var(--bos-ease),box-shadow var(--bos-motion-base) var(--bos-ease),border-color var(--bos-motion-base) var(--bos-ease)}
+:where(.button,.primary-button,.secondary-button,.ec-cta,.header-login,.action-button,.cta-button,.primary,.secondary){transition:transform var(--bos-motion-fast) var(--bos-ease),box-shadow var(--bos-motion-base) var(--bos-ease),background var(--bos-motion-base) var(--bos-ease),border-color var(--bos-motion-base) var(--bos-ease),color var(--bos-motion-base) var(--bos-ease)}
+:where(.button,.primary-button,.secondary-button,.ec-cta,.header-login,.action-button,.cta-button,.primary,.secondary):hover{transform:translateY(-1px)}
+:where(.button,.primary-button,.secondary-button,.ec-cta,.header-login,.action-button,.cta-button,.primary,.secondary):active{transform:translateY(0) scale(.985)}
+:where(.metric-card,.panel,.feature-card,.solution-card,.platform-card,.ec-card,.el-tool-card,.tool-card,.demo-card,.showcase-card,.workspace-card){transition:transform var(--bos-motion-base) var(--bos-ease),box-shadow var(--bos-motion-base) var(--bos-ease),border-color var(--bos-motion-base) var(--bos-ease)}
+:where(.metric-card,.panel,.feature-card,.solution-card,.platform-card,.ec-card,.el-tool-card,.tool-card,.demo-card,.showcase-card,.workspace-card):hover{box-shadow:var(--bos-card-shadow-hover)}
+:where(input,select,textarea){transition:border-color var(--bos-motion-fast) ease,box-shadow var(--bos-motion-fast) ease,background var(--bos-motion-fast) ease}
+:where(input,select,textarea):focus{border-color:#83a889!important;box-shadow:var(--bos-focus)!important;outline:0}
+:where(img,video){height:auto}
+::selection{background:#dcebd8;color:#173b2a}
+.bos-reveal{opacity:0;transform:translate3d(0,14px,0);transition:opacity 560ms var(--bos-ease),transform 560ms var(--bos-ease)}
+.bos-reveal.is-visible{opacity:1;transform:translate3d(0,0,0)}
+.bos-reveal[data-reveal-delay="1"]{transition-delay:70ms}.bos-reveal[data-reveal-delay="2"]{transition-delay:130ms}.bos-reveal[data-reveal-delay="3"]{transition-delay:190ms}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.bos-reveal{will-change:opacity,transform}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.bos-reveal{opacity:1!important;transform:none!important}}
+@media(max-width:700px){html{scroll-padding-top:76px}:where(button,.button,.primary-button,.secondary-button,.ec-cta,.primary,.secondary){min-height:42px}:where(input,select,textarea){font-size:16px}}
