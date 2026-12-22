@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const server = await readFile(new URL("../backend/src/server.js", import.meta.url), "utf8");
-const schema = await readFile(new URL("../backend/migrations/001_platform_core.sql", import.meta.url), "utf8");
+const schema = await readFile(new URL("../backend/migrations/001_platform_core.sql", import.meta.url), "utf8");\nconst identity = await readFile(new URL("../backend/src/identity-routes.js", import.meta.url), "utf8");\nconst provision = await readFile(new URL("../backend/src/provision-user.js", import.meta.url), "utf8");
 
 test("API uses Argon2id and server-side PostgreSQL sessions", () => {
   assert.match(server, /argon2\.hash\(password, \{ type: argon2\.argon2id \}\)/);
