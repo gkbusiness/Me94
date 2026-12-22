@@ -160,7 +160,7 @@ export function registerIdentityRoutes(app,{pool,requireAuth,requireMembership,l
         if(!token.rowCount){await client.query("ROLLBACK");return res.status(400).json({error:"reset_link_invalid_or_expired"});}
         const userId=token.rows[0].user_id;
         await client.query("UPDATE users SET password_hash=$2,updated_at=now() WHERE id=$1",[userId,passwordHash]);
-        await client.query("UPDATE auth_action_tokens SET consumed_at=now() WHERE user_id=$1 AND consumed_at IS NULL",[userId]);
+        await client.query("UPDATE auth_action_tokens SET consumed_at=now() WHERE user_id=$1 AND purpose='password_reset' AND consumed_at IS NULL",[userId]);
         await client.query("DELETE FROM user_sessions WHERE sess->>'userId'=$1",[userId]);
         await client.query("COMMIT");
         res.json({success:true,message:"Password updated. Sign in with your new password."});
