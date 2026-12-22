@@ -837,3 +837,69 @@ body.ec-standalone-studio .ec-live-frame[data-device=mobile]{width:min(390px,cal
 @keyframes bos-preview-aurora{from{filter:saturate(.9);transform:scale(1)}to{filter:saturate(1.15);transform:scale(1.025)}}
 @keyframes bos-preview-glow{from{filter:brightness(.88)}to{filter:brightness(1.12)}}
 @media(prefers-reduced-motion:reduce){.ec-live-frame .ec-site-preview *{animation:none!important;transition:none!important}}
+
+
+/* RELEASE 23 — refined live studio website design language */
+.ec-live-website{--live-radius:18px;--live-line:#e8ece8;--live-shadow:0 18px 55px rgba(20,35,27,.09);background:#fff;color:#17211d;font-family:var(--live-font,"DM Sans",Arial,sans-serif);overflow:hidden}
+.ec-live-site-nav{min-height:76px;padding:14px clamp(18px,4vw,64px);gap:22px;background:rgba(255,255,255,.94);border-bottom:1px solid var(--live-line);backdrop-filter:blur(18px)}
+.ec-live-site-nav>b,.ec-live-site-footer>b{font-size:13px;font-weight:850;letter-spacing:.055em}
+.ec-live-site-nav nav{gap:clamp(8px,1.6vw,22px)}
+.ec-live-site-nav nav button,.ec-live-site-footer button{font-size:11px;font-weight:700;color:#536158;transition:color .2s,background .2s}
+.ec-live-site-nav nav button:hover,.ec-live-site-footer button:hover{color:var(--live-accent)}
+.ec-live-nav-cta,.ec-live-primary{border-radius:999px;padding:12px 19px;font-size:11px;box-shadow:0 6px 18px color-mix(in srgb,var(--live-accent) 16%,transparent);transition:transform .2s,box-shadow .2s}
+.ec-live-nav-cta:hover,.ec-live-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px color-mix(in srgb,var(--live-accent) 24%,transparent)}
+.ec-live-home-hero{min-height:clamp(440px,58vw,680px);padding:clamp(30px,7vw,100px);gap:clamp(28px,5vw,72px)}
+.ec-live-home-copy h1{font-size:clamp(38px,6vw,76px);line-height:1.01;letter-spacing:-.065em}
+.ec-live-home-copy p{font-size:clamp(14px,1.5vw,17px);line-height:1.85}
+.ec-live-hero-visual{border-radius:var(--live-radius);overflow:hidden;box-shadow:var(--live-shadow)}
+.ec-live-hero-visual img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.ec-live-hero-visual:hover img{transform:scale(1.035)}
+.ec-live-primary,.ec-live-secondary,.ec-live-cta-band button,.ec-live-about-teaser button{border-radius:999px;font-size:11px;font-weight:750;transition:transform .2s,box-shadow .2s}
+.ec-live-card-section,.ec-live-page-heading,.ec-live-intro,.ec-live-about-teaser,.ec-live-faq-section,.ec-live-contact-layout{padding:clamp(46px,7vw,96px) clamp(20px,6vw,88px)}
+.ec-live-section-heading h2,.ec-live-page-heading h1,.ec-live-intro h2,.ec-live-about-teaser h2{font-size:clamp(30px,4.5vw,58px);line-height:1.04;letter-spacing:-.065em}
+.ec-live-card-grid{gap:18px}
+.ec-live-service-card,.ec-live-card{border:1px solid var(--live-line);border-radius:var(--live-radius);background:#fff;box-shadow:0 8px 30px rgba(20,35,27,.035);transition:transform .28s,box-shadow .28s,border-color .28s}
+.ec-live-service-card:hover,.ec-live-card:hover{transform:translateY(-5px);box-shadow:var(--live-shadow);border-color:color-mix(in srgb,var(--live-accent) 35%,white)}
+.ec-live-service-card img,.ec-live-card img{transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.ec-live-service-card:hover img,.ec-live-card:hover img{transform:scale(1.04)}
+.ec-live-cta-band{margin:24px clamp(16px,4vw,56px);padding:clamp(28px,5vw,58px);border-radius:var(--live-radius);background:#17251d;color:#fff}
+.ec-live-cta-band p{color:#c4d0c7}
+.ec-live-site-footer{padding:32px clamp(18px,4vw,64px);border-top:1px solid var(--live-line);background:#fbfcfb}
+.ec-live-website[data-style=editorial] .ec-live-home-copy h1,.ec-live-website[data-style=editorial] .ec-live-section-heading h2,.ec-live-website[data-style=editorial] .ec-live-page-heading h1,.ec-live-website[data-style=editorial] .ec-live-intro h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.055em}
+.ec-live-website[data-style=editorial] .ec-live-home-hero{background-color:#f1e9df}
+.ec-live-website[data-style=luxury]{background:#20231f;color:#f1ece2}
+.ec-live-website[data-style=luxury] .ec-live-site-nav,.ec-live-website[data-style=luxury] .ec-live-site-footer{background:#20231f;border-color:#49483f}
+.ec-live-website[data-style=luxury] .ec-live-site-nav nav button,.ec-live-website[data-style=luxury] .ec-live-site-footer button{color:#d4cbbd}
+.ec-live-website[data-style=luxury] .ec-live-intro,.ec-live-website[data-style=luxury] .ec-live-card-section,.ec-live-website[data-style=luxury] .ec-live-faq-section,.ec-live-website[data-style=luxury] .ec-live-contact-layout{background:#20231f;color:#f1ece2}
+.ec-live-website[data-style=luxury] .ec-live-service-card,.ec-live-website[data-style=luxury] .ec-live-card{background:#292d27;border-color:#49483f;color:#f1ece2}
+.ec-live-website[data-style=luxury] .ec-live-service-card p,.ec-live-website[data-style=luxury] .ec-live-card p{color:#c0b7a7}
+.ec-live-website[data-style=luxury] .ec-live-cta-band{background:#3b382f;border:1px solid #75694f}
+.ec-live-website[data-style=minimal] .ec-live-home-hero,.ec-live-website[data-style=minimal] .ec-live-intro{background:#fff}
+.ec-live-website[data-style=minimal] .ec-live-service-card,.ec-live-website[data-style=minimal] .ec-live-card,.ec-live-website[data-style=minimal] .ec-live-hero-visual{border-radius:8px;box-shadow:none}
+.ec-live-website[data-style=minimal] .ec-live-cta-band{background:#f4f6f4;color:#17211d;border:1px solid #e7ece8}
+.ec-live-website[data-style=minimal] .ec-live-cta-band p{color:#647169}
+.ec-live-website[data-style=corporate] .ec-live-home-hero{background:#edf3f7}
+.ec-live-website[data-style=corporate] .ec-live-section-heading h2,.ec-live-website[data-style=corporate] .ec-live-page-heading h1{color:#1c2d3c}
+.ec-live-website[data-style=corporate] .ec-live-service-card,.ec-live-website[data-style=corporate] .ec-live-card{border-radius:9px;box-shadow:0 8px 24px #1d3b5210}
+.ec-live-website[data-style=corporate] .ec-live-cta-band{background:#163c5a}
+.ec-live-website[data-style=bold]{background:#171c1b;color:#fff}
+.ec-live-website[data-style=bold] .ec-live-site-nav,.ec-live-website[data-style=bold] .ec-live-site-footer{background:#171c1b;border-color:#414746}
+.ec-live-website[data-style=bold] .ec-live-site-nav nav button,.ec-live-website[data-style=bold] .ec-live-site-footer button{color:#d5d9d7}
+.ec-live-website[data-style=bold] .ec-live-intro,.ec-live-website[data-style=bold] .ec-live-card-section,.ec-live-website[data-style=bold] .ec-live-faq-section,.ec-live-website[data-style=bold] .ec-live-contact-layout{background:#171c1b;color:#fff}
+.ec-live-website[data-style=bold] .ec-live-service-card,.ec-live-website[data-style=bold] .ec-live-card{background:#242a29;border-color:#414746;color:#fff}
+.ec-live-website[data-style=bold] .ec-live-service-card p,.ec-live-website[data-style=bold] .ec-live-card p{color:#d5d9d7}
+.ec-live-website[data-style=bold] .ec-live-cta-band{background:var(--live-accent)}
+.ec-live-website[data-style=playful] .ec-live-home-hero{background:linear-gradient(135deg,#eff8e9,#f7f3ff)}
+.ec-live-website[data-style=playful] .ec-live-service-card,.ec-live-website[data-style=playful] .ec-live-card,.ec-live-website[data-style=playful] .ec-live-hero-visual{border-radius:26px}
+@media(max-width:760px){
+ .ec-live-site-nav{align-items:flex-start;flex-direction:column;gap:9px;padding:13px 16px}
+ .ec-live-site-nav nav{width:100%;max-width:100%;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
+ .ec-live-site-nav nav::-webkit-scrollbar{display:none}
+ .ec-live-site-nav nav button{flex:0 0 auto;white-space:nowrap}
+ .ec-live-home-hero{min-height:0;display:grid;grid-template-columns:1fr;padding:28px 20px}
+ .ec-live-home-copy h1{font-size:clamp(36px,10vw,54px)}
+ .ec-live-hero-visual{min-height:240px}
+ .ec-live-card-grid{grid-template-columns:1fr}
+ .ec-live-card-section,.ec-live-page-heading,.ec-live-intro,.ec-live-about-teaser,.ec-live-faq-section,.ec-live-contact-layout{padding:42px 20px}
+}
+@media(prefers-reduced-motion:reduce){.ec-live-website *,.ec-live-website *:before,.ec-live-website *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
