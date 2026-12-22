@@ -7,7 +7,7 @@ import connectPgSimple from "connect-pg-simple";
 import argon2 from "argon2";
 import pg from "pg";
 import { z } from "zod";
-import rateLimit from "express-rate-limit";
+import { createPostgresAuthLimiter } from "./rate-limit.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { registerBusinessRoutes } from "./business-routes.js";
@@ -74,7 +74,7 @@ app.use((req, res, next) => {
   next();
 });
 
-const limitAuth = rateLimit({ windowMs: 60_000, limit: 20, standardHeaders: "draft-8", legacyHeaders: false });
+const limitAuth = createPostgresAuthLimiter(pool, { limit: 20, windowSeconds: 60 });
 const loginSchema = z.object({
   email: z.string().trim().email().max(254),
   password: z.string().min(1).max(128)
@@ -112,7 +112,7 @@ app.use("/assets", express.static(path.join(REPOSITORY_ROOT, "assets"), {
 }));
 app.get("/", (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, "index.html")));
 app.get("/app.html", (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, "app.html")));
-for (const page of ["sign-in.html","owner-sign-in.html","admin-sign-in.html","customer-sign-in.html","admin-control-center.html","customer-workspace.html","customer-activate.html","verify-email.html","forgot-password.html","reset-password.html","staff-activate.html","staff-workspace.html"]) {
+for (const page of ["sign-in.html","owner-sign-in.html","admin-sign-in.html","customer-sign-in.html","admin-control-center.html","customer-workspace.html","customer-activate.html","staff-sign-in.html","verify-email.html","forgot-password.html","reset-password.html","staff-activate.html","staff-workspace.html"]) {
   app.get("/" + page, (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, page)));
 }
 app.get("/manifest.webmanifest", (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, "manifest.webmanifest")));
