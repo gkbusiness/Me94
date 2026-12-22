@@ -422,7 +422,7 @@ test("Experience Center removes exactly 1800 category-specific overlapping combi
  const namesEnd=script.indexOf("];",namesStart);
  assert.ok(namesStart>=0&&namesEnd>namesStart,"Visual system catalogue must exist");
  const visualNames=[...script.slice(namesStart,namesEnd).matchAll(/"([^"]+)"/g)].map(match=>match[1]);
- assert.equal(visualNames.length,43,"All 44 visual systems must remain available");
+ assert.equal(visualNames.length,44,"All 44 visual systems must remain available");
  const layoutStart=script.indexOf("const categoryWebsiteLayouts=[");
  const layoutEnd=script.indexOf("];",layoutStart);
  assert.ok(layoutStart>=0&&layoutEnd>layoutStart,"Structural layout catalogue must exist");
