@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: businessos
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm run migrate && npm run api
+    healthCheckPath: /health
+    autoDeploy: false
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "true"
+      - key: DATABASE_SSL
+        value: "true"
+      - key: COOKIE_SAME_SITE
+        value: lax
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
