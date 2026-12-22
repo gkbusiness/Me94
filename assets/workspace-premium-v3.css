@@ -856,3 +856,5 @@ input:focus,select:focus,textarea:focus{border-color:#80a96b!important;box-shado
 .toast{border-radius:12px;box-shadow:0 14px 35px rgba(16,35,23,.15)}
 @media(max-width:760px){.topbar{height:66px}.page-shell{padding-top:23px}}
 @media(prefers-reduced-motion:reduce){.metric-card,.module-card,.primary-button{transition:none}}
+
+.staff-invite-panel{margin:22px 0}.staff-invite-form{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:end;gap:14px}.staff-invite-form label{display:grid;gap:7px}.staff-invite-form input[type=email]{width:100%;min-width:0}.staff-invite-form .permission-check{display:flex;align-items:center;gap:9px;min-height:44px;font-size:12px}.staff-invite-form .permission-check input{width:16px;height:16px;accent-color:#236b43}.staff-invite-form .muted{grid-column:1/-1;margin:0;font-size:12px}@media(max-width:760px){.staff-invite-form{grid-template-columns:1fr}.staff-invite-form .muted{grid-column:auto}}

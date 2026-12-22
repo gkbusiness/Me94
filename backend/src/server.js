@@ -7,12 +7,13 @@ import connectPgSimple from "connect-pg-simple";
 import argon2 from "argon2";
 import pg from "pg";
 import { z } from "zod";
-import rateLimit from "express-rate-limit";
+import { createPostgresAuthLimiter } from "./rate-limit.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { registerBusinessRoutes } from "./business-routes.js";
 import { registerWebsiteOrderRoutes, registerRazorpayWebhook } from "./website-orders.js";
 import { registerPortalRoutes } from "./portal-routes.js";
+import { registerIdentityRoutes } from "./identity-routes.js";
 
 const { Pool } = pg;
 const app = express();
@@ -22,7 +23,8 @@ const pool = new Pool({
   ssl: process.env.DATABASE_SSL === "true" ? { rejectUnauthorized: true } : undefined
 });
 const PORT = Number(process.env.PORT || 4000);
-const APP_ORIGIN = process.env.APP_ORIGIN || "http://localhost:5173";
+const APP_ORIGIN = process.env.APP_ORIGIN || process.env.RENDER_EXTERNAL_URL || "http://localhost:5173";
+const API_ORIGIN = process.env.PUBLIC_API_URL ? new URL(process.env.PUBLIC_API_URL).origin : APP_ORIGIN;
 const SESSION_SECRET = process.env.SESSION_SECRET;
 const isProduction = process.env.NODE_ENV === "production";
 
@@ -30,14 +32,14 @@ if (!SESSION_SECRET || SESSION_SECRET.length < 32) throw new Error("SESSION_SECR
 if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is required.");
 
 app.disable("x-powered-by");
-app.set("trust proxy", process.env.TRUST_PROXY === "true" ? 1 : false);
+app.set("trust proxy", process.env.TRUST_PROXY === "true" || Boolean(process.env.RENDER_EXTERNAL_URL) ? 1 : false);
 app.use(helmet({contentSecurityPolicy:{directives:{
 "script-src":["'self'","https://checkout.razorpay.com"],
 "style-src":["'self'","'unsafe-inline'","https://fonts.googleapis.com"],
 "font-src":["'self'","https://fonts.gstatic.com","data:"],
 "img-src":["'self'","data:","blob:","https://images.unsplash.com","https://plus.unsplash.com"],
 "frame-src":["'self'","https://checkout.razorpay.com","https://api.razorpay.com"],
-"connect-src":["'self'","https://api.razorpay.com"],
+"connect-src":["'self'",API_ORIGIN,"https://api.razorpay.com"],
 "form-action":["'self'","https://checkout.razorpay.com","https://api.razorpay.com"]
 }}}));
 app.use(cors({
@@ -73,21 +75,25 @@ app.use((req, res, next) => {
   next();
 });
 
-const limitAuth = rateLimit({ windowMs: 60_000, limit: 20, standardHeaders: "draft-8", legacyHeaders: false });
-const registerSchema = z.object({
-  name: z.string().trim().min(2).max(100),
-  email: z.string().trim().email().max(254),
-  password: z.string().min(12).max(128),
-  organizationName: z.string().trim().min(2).max(120)
-});
+const limitAuth = createPostgresAuthLimiter(pool, { limit: 20, windowSeconds: 60 });
 const loginSchema = z.object({
   email: z.string().trim().email().max(254),
   password: z.string().min(1).max(128)
 });
 
-function requireAuth(req, res, next) {
+async function requireAuth(req, res, next) {
   if (!req.session.userId) return res.status(401).json({ error: "authentication_required" });
-  next();
+  try {
+    const active = await pool.query(
+      "SELECT 1 FROM users WHERE id=$1 AND is_active=true AND email_verified_at IS NOT NULL",
+      [req.session.userId]
+    );
+    if (!active.rowCount) {
+      req.session.destroy(() => {});
+      return res.status(401).json({ error: "authentication_required" });
+    }
+    next();
+  } catch (error) { next(error); }
 }
 
 async function requireMembership(req, res, next) {
@@ -106,6 +112,7 @@ async function requireMembership(req, res, next) {
 }
 
 registerPortalRoutes(app, { pool, requireAuth, requireMembership, limitAuth });
+registerIdentityRoutes(app, { pool, requireAuth, requireMembership, limitAuth });
 registerBusinessRoutes(app, { pool, requireAuth, requireMembership });
 registerWebsiteOrderRoutes(app, { pool, requireAuth, requireMembership });
 // Serve the product UI and API from one origin in production.
@@ -115,10 +122,24 @@ app.use("/assets", express.static(path.join(REPOSITORY_ROOT, "assets"), {
   setHeaders(res) { res.setHeader("X-Content-Type-Options", "nosniff"); }
 }));
 app.get("/", (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, "index.html")));
-app.get("/app.html", (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, "app.html")));
-for (const page of ["sign-in.html","owner-sign-in.html","admin-sign-in.html","customer-sign-in.html","admin-control-center.html","customer-workspace.html","customer-activate.html"]) {
+const publicPages = [
+  "admin-control-center.html","admin-sign-in.html","app.html","customer-activate.html",
+  "customer-sign-in.html","customer-workspace.html","experience-center.html","experience-editor.html",
+  "experience-lab.html","experience-tool.html","forgot-password.html","index.html",
+  "owner-sign-in.html","reset-password.html","sign-in.html","special-features.html",
+  "staff-activate.html","staff-sign-in.html","staff-workspace.html","terms.html",
+  "verify-email.html","website-orders.html"
+];
+for (const page of publicPages) {
   app.get("/" + page, (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, page)));
 }
+// Only the public product directories are exposed; backend source, migrations, tests and docs stay private.
+app.use("/platform", express.static(path.join(REPOSITORY_ROOT, "platform"), {
+  index: "index.html",
+  dotfiles: "deny",
+  fallthrough: false,
+  maxAge: isProduction ? "1h" : 0
+}));
 app.get("/manifest.webmanifest", (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, "manifest.webmanifest")));
 app.get("/service-worker.js", (_req, res) => {
   res.setHeader("Service-Worker-Allowed", "/");
@@ -133,57 +154,9 @@ app.get("/health", async (_req, res, next) => {
   } catch (error) { next(error); }
 });
 
-app.post("/api/v1/auth/register", limitAuth, async (req, res, next) => {
-  const parsed = registerSchema.safeParse(req.body);
-  if (!parsed.success) return res.status(400).json({ error: "invalid_input" });
-
-  const { name, email, password, organizationName } = parsed.data;
-  let passwordHash;
-  try {
-    passwordHash = await argon2.hash(password, { type: argon2.argon2id });
-  } catch (error) { return next(error); }
-
-  const client = await pool.connect();
-  try {
-    await client.query("BEGIN");
-    const user = await client.query(
-      "INSERT INTO users (full_name, email_normalized, password_hash) VALUES ($1, $2, $3) RETURNING id, full_name, email_normalized",
-      [name, email.toLowerCase(), passwordHash]
-    );
-    const organization = await client.query(
-      "INSERT INTO organizations (name, created_by) VALUES ($1, $2) RETURNING id, name",
-      [organizationName, user.rows[0].id]
-    );
-    await client.query(
-      "INSERT INTO organization_memberships (organization_id, user_id, role) VALUES ($1, $2, 'owner')",
-      [organization.rows[0].id, user.rows[0].id]
-    );
-    await client.query(
-      "INSERT INTO audit_events (organization_id, actor_user_id, action, entity_type) VALUES ($1, $2, 'organization.created', 'organization')",
-      [organization.rows[0].id, user.rows[0].id]
-    );
-    await client.query("COMMIT");
-
-    req.session.regenerate((sessionError) => {
-      if (sessionError) return next(sessionError);
-      req.session.userId = user.rows[0].id;
-      req.session.portal = "owner";
-      req.session.organizationId = organization.rows[0].id;
-      req.session.save((saveError) => {
-        if (saveError) return next(saveError);
-        res.status(201).json({
-          user: { id: user.rows[0].id, name: user.rows[0].full_name, email: user.rows[0].email_normalized },
-          organization: organization.rows[0]
-        });
-      });
-    });
-  } catch (error) {
-    await client.query("ROLLBACK");
-    if (error.code === "23505") return res.status(409).json({ error: "email_already_registered" });
-    next(error);
-  } finally {
-    client.release();
-  }
+// Public registration is customer-only. Owner accounts are provisioned through the operator CLI.
+app.post("/api/v1/auth/register", limitAuth, (_req,res) => {
+  res.status(403).json({ error:"public_owner_registration_disabled" });
 });
 
 app.post("/api/v1/auth/login", limitAuth, async (req, res, next) => {
@@ -191,7 +164,7 @@ app.post("/api/v1/auth/login", limitAuth, async (req, res, next) => {
   if (!parsed.success) return res.status(400).json({ error: "invalid_input" });
   try {
     const result = await pool.query(
-      "SELECT id, full_name, email_normalized, password_hash, is_active FROM users WHERE email_normalized = $1",
+      "SELECT id, full_name, email_normalized, password_hash, is_active, email_verified_at FROM users WHERE email_normalized = $1",
       [parsed.data.email.toLowerCase()]
     );
     const user = result.rows[0];

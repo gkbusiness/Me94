@@ -149,6 +149,20 @@
     }catch(error){showToast(error.message);}
     finally{button.disabled=false;}
   }
+  async function inviteStaff(form){
+    const status=$("#staffInviteMessage");
+    if(!remoteMode||!organizationId()){status.textContent="Connect a live Owner workspace before sending invitations.";return;}
+    const data=new FormData(form),email=String(data.get("email")||"").trim();
+    const permissions=["tasks.read"];if(data.get("updateStatus")==="yes")permissions.push("tasks.update_status");
+    const button=form.querySelector("button[type=submit]");button.disabled=true;status.textContent="Sending invitation…";
+    try{
+      const result=await api("/api/v1/organizations/"+encodeURIComponent(organizationId())+"/staff-invitations",{method:"POST",body:JSON.stringify({email,permissions})});
+      if(result.developmentActionUrl)window.prompt("Development staff invitation link (single-use, expires in 48 hours):",result.developmentActionUrl);
+      status.textContent=result.developmentActionUrl?"Development invitation created. Share the link securely.":"Invitation email sent to "+email+".";
+      form.reset();showToast("Staff invitation created.");
+    }catch(error){status.textContent=error.message;showToast(error.message);}
+    finally{button.disabled=false;}
+  }
   function renderCustomers(){
     const query=$("#customerSearch").value.trim().toLowerCase();
     const list=state.customers.filter(c=>[c.name,c.company,c.email].join(" ").toLowerCase().includes(query));
@@ -278,6 +292,7 @@
   $("#taskForm").addEventListener("submit",event=>{event.preventDefault();addTask(event.currentTarget);});
   $("#projectForm").addEventListener("submit",event=>{event.preventDefault();addProject(event.currentTarget);});
   $("#customerSearch").addEventListener("input",renderCustomers);
+  $("#staffInviteForm")?.addEventListener("submit",event=>{event.preventDefault();inviteStaff(event.currentTarget);});
 
   const experienceDomains = [
     ["Platform & identity","Accounts, organizations, branches, teams, roles, permissions and audit","Foundation"],
