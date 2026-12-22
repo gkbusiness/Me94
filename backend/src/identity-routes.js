@@ -40,6 +40,7 @@ export function registerIdentityRoutes(app,{pool,requireAuth,requireMembership,l
     const passwordHash=await argon2.hash(password,{type:argon2.argon2id});
     const client=await pool.connect();
     let userId;
+    let createdUser=false;
     try {
       await client.query("BEGIN");
       const inserted=await client.query(
@@ -72,6 +73,7 @@ export function registerIdentityRoutes(app,{pool,requireAuth,requireMembership,l
         return res.status(202).json({message:"If this address can be registered, a verification email will be sent."});
       }
       userId=inserted.rows[0].id;
+      createdUser=true;
       const token=createAuthToken();
       await client.query(
         "INSERT INTO auth_action_tokens(user_id,purpose,token_hash,expires_at) VALUES($1,'verify_email',$2,now()+interval '30 minutes')",
@@ -90,7 +92,7 @@ export function registerIdentityRoutes(app,{pool,requireAuth,requireMembership,l
       });
     } catch(error) {
       await client.query("ROLLBACK");
-      if(userId)await pool.query("DELETE FROM users WHERE id=$1 AND email_verified_at IS NULL",[userId]).catch(()=>{});
+      if(createdUser&&userId)await pool.query("DELETE FROM users WHERE id=$1 AND email_verified_at IS NULL",[userId]).catch(()=>{});
       if(error?.code==="EMAIL_DELIVERY_FAILED")return res.status(202).json({message:"If this address can be registered, a verification email will be sent."});
       tokenError(error,next,res);
     } finally {client.release();}
