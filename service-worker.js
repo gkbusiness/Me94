@@ -1,6 +1,6 @@
 "use strict";
 // Previous cache generation retained in history: businessos-shell-v79
-const CACHE_NAME = "businessos-shell-v85";
+const CACHE_NAME = "businessos-shell-v86";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -18,13 +18,13 @@ const APP_SHELL = [
   "./assets/enquiry-thankyou.css",
   "./assets/enquiry-thankyou.js",
   "./assets/experience-center.css?v=ec-50",
-  "./assets/experience-preview-plus.css?v=epx-5",
+  "./assets/experience-preview-plus.css?v=epx-6",
   "./assets/experience-center.css",
   "./assets/experience-center.js?v=ec-50",
-  "./assets/experience-preview-plus.js?v=epx-5",
-  "./assets/experience-playground.css?v=epg-5",
-  "./assets/experience-playground.js?v=epg-5",
-  "./assets/experience-preview-plus.css?v=epx-5",
+  "./assets/experience-preview-plus.js?v=epx-6",
+  "./assets/experience-playground.css?v=epg-6",
+  "./assets/experience-playground.js?v=epg-6",
+  "./assets/experience-preview-plus.css?v=epx-6",
   "./assets/experience-center.js",
   "./assets/experience-language.js",
   "./assets/experience-language.css",
@@ -39,9 +39,9 @@ const APP_SHELL = [
   "./assets/experience-enterprise.css",
   "./assets/experience-enterprise.js",
   "./assets/experience-live-studio.css",
-  "./assets/experience-live-studio.js?v=live-27",
+  "./assets/experience-live-studio.js?v=live-28",
   "./assets/experience-center.css?v=ec-50",
-  "./assets/experience-live-studio.css?v=live-27",
+  "./assets/experience-live-studio.css?v=live-28",
   "./assets/experience-live-studio.js",
   "./app.html",
   "./assets/styles.css",
