@@ -198,3 +198,5 @@ body.ec-feature-modal-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.ec-feature-modal-backdrop,.ec-feature-modal-dialog{animation:none}}
 
 .ec-guide-specific p{font-size:11px;line-height:1.85;color:#68766d;margin:0}.ec-guide-specific{background:linear-gradient(135deg,#fff,#f7faf6)}
+
+.ec-feature-check-row{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:7px 9px;border:1px solid #e5ece3;border-radius:9px;background:#fff}.ec-feature-check-row>label{display:flex;align-items:center;gap:8px;flex:1;min-width:0}.ec-addon-guide-button{flex:0 0 auto;border:1px solid #dce8da;border-radius:8px;background:#f6faf4;color:#3e7047;padding:7px 9px;font-size:9px;font-weight:800;cursor:pointer}.ec-addon-guide-button:hover{background:#eaf4e8;border-color:#b9d0b6}
