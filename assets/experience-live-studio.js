@@ -125,7 +125,6 @@ renderPage=function(page,scroll=true){
     }
    }
   }
-  }
   if(scroll)stage.scrollTo({top:0,behavior:"auto"});
   return;
  }
