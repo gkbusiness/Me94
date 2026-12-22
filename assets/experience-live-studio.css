@@ -417,3 +417,9 @@
 .ec-live-frame .ec-site-preview .ec-motion-showcase{margin-top:0}
 @media(max-width:760px){.ec-editor-combination-grid{grid-template-columns:1fr 1fr}.ec-live-gallery-image img,.ec-live-blog-image img{min-height:120px}.ec-live-blog-image{height:120px}}
 @media(prefers-reduced-motion:reduce){.ec-editor-choice,.ec-live-gallery-image img,.ec-live-blog-image img{transition:none!important}.ec-editor-choice:hover{transform:none}}
+
+.ec-live-secondary-visual{height:clamp(150px,22vw,250px);position:relative;overflow:hidden;background:#e8eee9}
+.ec-live-secondary-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#12251c9c,transparent 75%)}
+.ec-live-secondary-visual img{display:block;width:100%;height:100%;object-fit:cover;animation:bos-hero-image-settle 1s ease both}
+.ec-live-secondary-visual span{position:absolute;z-index:1;left:clamp(18px,5vw,60px);bottom:20px;color:#fff;font:800 9px Manrope,Arial,sans-serif;letter-spacing:.15em}
+@media(prefers-reduced-motion:reduce){.ec-live-secondary-visual img{animation:none!important}}
