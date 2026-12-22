@@ -26,3 +26,28 @@
  .bos-search-trigger-hint{font-size:8px;gap:5px}
  .bos-search-trigger-hint span{width:23px;height:23px}
 }
+
+
+/* Search belongs in the page flow, below the opening introduction — never in the top navigation line. */
+.bos-search-trigger{
+  position:relative!important;inset:auto!important;display:flex!important;
+  width:min(700px,calc(100% - 40px));min-height:56px;
+  margin:clamp(22px,3vw,34px) auto clamp(26px,4vw,44px)!important;
+  padding:0 18px;border:1px solid #e3eae2;border-radius:14px;
+  background:#fff;color:#425548;text-align:left;
+  box-shadow:0 7px 24px rgba(25,55,34,.055);
+}
+.bos-search-trigger-label{display:grid!important;gap:4px;min-width:0;flex:1}
+.bos-search-trigger-label b{font-size:12px;font-weight:750;color:#304b38}
+.bos-search-trigger-label small{font-size:10px;color:#89968c}
+.bos-search-trigger-hint{font-size:10px}
+.bos-search-trigger kbd,.bos-search-input-wrap kbd{display:none!important}
+.bos-search-footer{justify-content:flex-end}
+.auth-shell>.bos-search-trigger{position:relative!important;top:auto!important;right:auto!important}
+@media(max-width:760px){
+  .bos-search-trigger{width:calc(100% - 32px);min-height:52px;margin:20px auto 28px!important;padding:0 13px;gap:10px}
+  .bos-search-trigger-label{display:grid!important}
+  .bos-search-trigger-label b{font-size:11px}
+  .bos-search-trigger-label small{font-size:9px;white-space:normal}
+  .bos-search-trigger-hint{font-size:8px}
+}
