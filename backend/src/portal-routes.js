@@ -88,9 +88,9 @@ export function registerPortalRoutes(app,{pool,requireAuth,requireMembership,lim
       if(!customer.rowCount)return res.status(404).json({error:"customer_not_found"});
       const row=customer.rows[0];if(!row.email)return res.status(400).json({error:"customer_email_required"});
       if(row.portal_user_id)return res.status(409).json({error:"customer_portal_already_active"});
-      const token=randomBytes(32).toString("base64url");const expiresAt=new Date(Date.now()+48*60*60*1000);
+      const token=randomBytes(32).toString("base64url");inviteTokenHash=hashToken(token);const expiresAt=new Date(Date.now()+48*60*60*1000);
       await pool.query("UPDATE customer_portal_invitations SET accepted_at=now() WHERE customer_id=$1 AND organization_id=$2 AND accepted_at IS NULL",[row.id,req.organizationId]);
-      await pool.query("INSERT INTO customer_portal_invitations(organization_id,customer_id,email_normalized,token_hash,expires_at,created_by) VALUES($1,$2,$3,$4,$5,$6)",[req.organizationId,row.id,row.email.toLowerCase(),hashToken(token),expiresAt,req.session.userId]);
+      await pool.query("INSERT INTO customer_portal_invitations(organization_id,customer_id,email_normalized,token_hash,expires_at,created_by) VALUES($1,$2,$3,$4,$5,$6)",[req.organizationId,row.id,row.email.toLowerCase(),inviteTokenHash,expiresAt,req.session.userId]);
       await pool.query("INSERT INTO audit_events(organization_id,actor_user_id,action,entity_type,entity_id) VALUES($1,$2,'customer.portal_invited','customer',$3)",[req.organizationId,req.session.userId,row.id]);
       const publicUrl=(process.env.PUBLIC_APP_URL||req.get("origin")||"").replace(/\/$/,"");
       const apiUrl=(process.env.PUBLIC_API_URL||((req.protocol||"https")+"://"+req.get("host"))).replace(/\/$/,"");
@@ -102,7 +102,13 @@ export function registerPortalRoutes(app,{pool,requireAuth,requireMembership,lim
         actionUrl:activationUrl,actionLabel:"Activate customer workspace"
       });
       res.status(201).json({customerName:row.name,email:row.email,expiresAt,activationUrl,delivery:delivery.delivered?"email_sent":"development_link"});
-    }catch(error){next(error);}
+    }catch(error){
+      if(inviteTokenHash&&(error?.code==="EMAIL_DELIVERY_NOT_CONFIGURED"||error?.code==="EMAIL_DELIVERY_FAILED")){
+        await pool.query("UPDATE customer_portal_invitations SET accepted_at=now() WHERE token_hash=$1",[inviteTokenHash]).catch(()=>{});
+        return res.status(error.code==="EMAIL_DELIVERY_NOT_CONFIGURED"?503:502).json({error:error.code==="EMAIL_DELIVERY_NOT_CONFIGURED"?"email_delivery_not_configured":"email_delivery_failed"});
+      }
+      next(error);
+    }
   });
 
   app.get("/api/v1/customer/portal",requireAuth,portalGuard("customer",pool),async(req,res,next)=>{
