@@ -467,3 +467,35 @@ body{background:#fbfcfb;color:var(--ecx-ink);font-family:Inter,"DM Sans",system-
 .ec-preview-stage,.ec-preview-page-selector,.ec-preview-combination-bar{display:none!important}
 
 .ec-image-fallback-exhausted{display:none!important}
+
+/* BusinessOS Experience Center — expanded live capability showcase (ec-33) */
+.ec-preview-capability-showcase{padding:clamp(28px,5vw,58px);background:#f7faf8;border-top:1px solid #e8eee9}
+.ec-preview-capability-heading{max-width:850px;margin:0 auto 26px;text-align:left}
+.ec-preview-capability-heading>span{font-size:9px;letter-spacing:.16em;font-weight:850;color:var(--site-accent,#176b45)}
+.ec-preview-capability-heading h2{font:750 clamp(25px,3.6vw,42px)/1.06 Manrope,Inter,Arial,sans-serif;letter-spacing:-.055em;color:#1d3026;margin:12px 0}
+.ec-preview-capability-heading>p{max-width:700px;font:450 13px/1.8 Inter,Arial,sans-serif;color:#68776d}
+.ec-preview-capability-meta{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:18px}
+.ec-preview-capability-meta b,.ec-preview-capability-meta span{font:750 9px Inter,Arial,sans-serif;border:1px solid #dce8df;background:#fff;color:#345440;border-radius:99px;padding:8px 11px}
+.ec-preview-capability-meta span{font-weight:600;color:#77877c}
+.ec-preview-capability-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1240px;margin:0 auto}
+.ec-preview-capability-card{min-width:0;overflow:hidden;background:#fff;border:1px solid #e4ebe5;border-radius:14px;box-shadow:0 8px 24px #233b2b08;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.ec-preview-capability-card:hover{transform:translateY(-4px);border-color:#c7d9cb;box-shadow:0 16px 34px #233b2b12}
+.ec-preview-capability-image{height:145px;position:relative;overflow:hidden;background:#e9f0eb}
+.ec-preview-capability-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.ec-preview-capability-card:hover .ec-preview-capability-image img{transform:scale(1.045)}
+.ec-preview-capability-image>span{position:absolute;left:12px;top:12px;background:#ffffffed;color:#284b35;border-radius:7px;padding:6px 8px;font:800 9px Inter,Arial,sans-serif}
+.ec-preview-capability-body{padding:16px}
+.ec-preview-capability-body>small{font:800 8px Inter,Arial,sans-serif;letter-spacing:.12em;color:#789080}
+.ec-preview-capability-body h3{font:750 17px/1.2 Manrope,Inter,Arial,sans-serif;letter-spacing:-.025em;color:#263b2e;margin:8px 0}
+.ec-preview-capability-body>p{font:450 11px/1.7 Inter,Arial,sans-serif;color:#6e7c72;min-height:56px;margin:0 0 13px}
+.ec-preview-capability-body details{border-top:1px solid #edf1ed;padding-top:11px}
+.ec-preview-capability-body summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px;font:750 10px Inter,Arial,sans-serif;color:var(--site-accent,#176b45)}
+.ec-preview-capability-body summary::-webkit-details-marker{display:none}
+.ec-preview-capability-body details[open] summary span{transform:rotate(45deg)}
+.ec-preview-capability-detail{padding-top:10px}
+.ec-preview-capability-detail b{display:block;margin-top:10px;font:800 8px Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#557260}
+.ec-preview-capability-detail p{font:450 10px/1.65 Inter,Arial,sans-serif;color:#68766c;margin:4px 0}
+.ec-preview-capability-note{max-width:1240px;margin:22px auto 0;padding:12px 14px;border:1px solid #e1e9e3;border-radius:9px;background:#fff;font:500 9px/1.7 Inter,Arial,sans-serif;color:#718076}
+@media(max-width:900px){.ec-preview-capability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ec-preview-capability-showcase{padding:24px 14px}.ec-preview-capability-grid{grid-template-columns:1fr;gap:12px}.ec-preview-capability-image{height:175px}.ec-preview-capability-body>p{min-height:0}.ec-preview-capability-heading h2{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.ec-preview-capability-card,.ec-preview-capability-image img{transition:none!important}.ec-preview-capability-card:hover{transform:none}}
