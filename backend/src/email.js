@@ -24,11 +24,18 @@ export async function sendBusinessOSEmail({to,subject,text,actionUrl,actionLabel
     <p><a href="${escapeHtml(actionUrl)}" style="display:inline-block;padding:13px 18px;background:#236b43;color:#fff;text-decoration:none;border-radius:8px">${escapeHtml(actionLabel)}</a></p>
     <p style="font-size:12px;color:#68766d">If you did not request this, you can ignore this email.</p>
   </div>`;
-  const response = await fetch("https://api.resend.com/emails", {
-    method:"POST",
-    headers:{"Authorization":"Bearer "+apiKey,"Content-Type":"application/json"},
-    body:JSON.stringify({from,to:[to],subject,text:text+"\n\n"+actionUrl,html})
-  });
+  let response;
+  try {
+    response = await fetch("https://api.resend.com/emails", {
+      method:"POST",
+      headers:{"Authorization":"Bearer "+apiKey,"Content-Type":"application/json"},
+      body:JSON.stringify({from,to:[to],subject,text:text+"\\n\\n"+actionUrl,html})
+    });
+  } catch {
+    const error = new Error("Email delivery failed.");
+    error.code = "EMAIL_DELIVERY_FAILED";
+    throw error;
+  }
   if (!response.ok) {
     const error = new Error("Email delivery failed.");
     error.code = "EMAIL_DELIVERY_FAILED";
