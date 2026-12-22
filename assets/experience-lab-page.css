@@ -14,3 +14,9 @@
 }
 .el-open-lab:hover{background:#244b30;transform:translateY(-2px);box-shadow:0 12px 25px rgba(37,83,49,.2)}
 .el-open-lab:focus-visible{outline:3px solid #c5ddc8;outline-offset:3px}
+
+/* Make the Experience Lab's navigation actions look intentional and consistent. */
+.el-back-link,.el-transparency>a,.el-open-dedicated{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:11px 15px;border:1px solid #d7e5d8;border-radius:999px;background:#fff;color:#2d6943!important;text-decoration:none!important;font-size:10px;font-weight:850;box-shadow:0 4px 13px rgba(25,55,34,.05);transition:transform .2s,box-shadow .2s,background .2s;}
+.el-back-link:hover,.el-transparency>a:hover,.el-open-dedicated:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(25,55,34,.1);background:#f6faf6;}
+.el-transparency>a{background:#2d6943;color:#fff!important;border-color:#2d6943;}
+.el-open-dedicated{margin-top:14px;}
