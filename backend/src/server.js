@@ -24,6 +24,7 @@ const pool = new Pool({
 });
 const PORT = Number(process.env.PORT || 4000);
 const APP_ORIGIN = process.env.APP_ORIGIN || "http://localhost:5173";
+const API_ORIGIN = process.env.PUBLIC_API_URL ? new URL(process.env.PUBLIC_API_URL).origin : APP_ORIGIN;
 const SESSION_SECRET = process.env.SESSION_SECRET;
 const isProduction = process.env.NODE_ENV === "production";
 
@@ -38,7 +39,7 @@ app.use(helmet({contentSecurityPolicy:{directives:{
 "font-src":["'self'","https://fonts.gstatic.com","data:"],
 "img-src":["'self'","data:","blob:","https://images.unsplash.com","https://plus.unsplash.com"],
 "frame-src":["'self'","https://checkout.razorpay.com","https://api.razorpay.com"],
-"connect-src":["'self'","https://api.razorpay.com"],
+"connect-src":["'self'",API_ORIGIN,"https://api.razorpay.com"],
 "form-action":["'self'","https://checkout.razorpay.com","https://api.razorpay.com"]
 }}}));
 app.use(cors({
