@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_NAME = "businessos-shell-v39";
+const CACHE_NAME = "businessos-shell-v40";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -56,8 +56,8 @@ const APP_SHELL = [
   "./assets/landing.js",
   "./manifest.webmanifest",
   "./assets/icon.svg",
-  "./assets/universal-search.js?v=search-1",
-  "./assets/universal-search.css?v=search-1",
+  "./assets/universal-search.js?v=search-3",
+  "./assets/universal-search.css?v=search-3",
 ];
 
 self.addEventListener("install", event => {
