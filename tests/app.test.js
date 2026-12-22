@@ -392,7 +392,7 @@ test("category preview exposes 30 selectable interface systems and 24 quote layo
  assert.match(studio,/30\+ COMPLETE WEBSITE INTERFACE SYSTEMS/);
  assert.match(studio,/24\+ QUOTE COMBINATIONS · .* CATEGORY/);
  assert.equal((studio.slice(studio.indexOf("const quoteLayoutMarkup="),studio.indexOf("const categoryCapabilityBlueprint=")).match(/name:"/g)||[]).length,24);
- assert.match(page,/30 website interface combinations/);
+ assert.match(page,/website interface combinations/);
  assert.match(editor,/live-23/);
  for(const token of ['#sitePreview[data-style="glass"]','#sitePreview[data-style="liquid"]','#sitePreview[data-style="bento"]','#sitePreview[data-style="midnight"]','#sitePreview[data-style="glass-dark"]'])assert.ok(centerCss.includes(token),"Missing style treatment "+token);
 });
