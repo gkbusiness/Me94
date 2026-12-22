@@ -798,3 +798,42 @@ body.ec-standalone-studio .ec-live-frame[data-device=mobile]{width:min(390px,cal
 .ec-live-quote-card:is(.ec-quote-carousel,.ec-quote-video,.ec-quote-dark,.ec-quote-banner) .ec-live-quote-avatar{background:#ffffff24;color:inherit}
 .ec-live-quote-card:is(.ec-quote-spotlight,.ec-quote-masonry,.ec-quote-profile,.ec-quote-case-study):hover{transform:translateY(-5px) scale(1.01)}
 @media(max-width:680px){.ec-live-quote-card.ec-quote-banner{grid-column:span 1}}
+
+
+/* RELEASE 20 — each interface direction now drives its own motion language and typography rhythm. */
+.ec-live-frame .ec-site-preview{--preview-motion-duration:.72s;--preview-motion-ease:cubic-bezier(.2,.7,.2,1)}
+.ec-live-frame .ec-site-preview .ec-site-hero,.ec-live-frame .ec-site-preview .ec-multipage-hero,.ec-live-frame .ec-site-preview .ec-site-sections,.ec-live-frame .ec-site-preview .ec-multipage-grid,.ec-live-frame .ec-site-preview .ec-multipage-gallery,.ec-live-frame .ec-site-preview .ec-multipage-pricing,.ec-live-frame .ec-site-preview .ec-multipage-about,.ec-live-frame .ec-site-preview .ec-multipage-faq,.ec-live-frame .ec-site-preview .ec-multipage-form{animation:bos-preview-enter var(--preview-motion-duration) var(--preview-motion-ease) both}
+.ec-live-frame .ec-site-preview .ec-service,.ec-live-frame .ec-site-preview .ec-multipage-card,.ec-live-frame .ec-site-preview .ec-live-pricing-card,.ec-live-frame .ec-site-preview .ec-live-capability-card,.ec-live-frame .ec-site-preview .ec-live-quote-card{animation:bos-preview-card .68s var(--preview-motion-ease) both}
+.ec-live-frame .ec-site-preview .ec-service:nth-child(2),.ec-live-frame .ec-site-preview .ec-multipage-card:nth-child(2),.ec-live-frame .ec-site-preview .ec-live-quote-card:nth-child(2){animation-delay:.08s}
+.ec-live-frame .ec-site-preview .ec-service:nth-child(3),.ec-live-frame .ec-site-preview .ec-multipage-card:nth-child(3),.ec-live-frame .ec-site-preview .ec-live-quote-card:nth-child(3){animation-delay:.16s}
+.ec-live-frame .ec-site-preview .ec-service:nth-child(4),.ec-live-frame .ec-site-preview .ec-multipage-card:nth-child(4),.ec-live-frame .ec-site-preview .ec-live-quote-card:nth-child(4){animation-delay:.24s}
+.ec-live-frame .ec-site-preview[data-motion=luxury]{--preview-motion-duration:1.15s;--preview-motion-ease:cubic-bezier(.2,.65,.25,1)}
+.ec-live-frame .ec-site-preview[data-motion=luxury] .ec-site-hero-photo{animation:bos-preview-luxury 1.5s ease both}
+.ec-live-frame .ec-site-preview[data-motion=bold] .ec-service,.ec-live-frame .ec-site-preview[data-motion=bold] .ec-multipage-card{animation-name:bos-preview-impact}
+.ec-live-frame .ec-site-preview[data-motion=glass] .ec-site-hero-photo,.ec-live-frame .ec-site-preview[data-motion=glass] .ec-multipage-card{animation-name:bos-preview-float}
+.ec-live-frame .ec-site-preview[data-motion=liquid] .ec-site-hero-photo{animation:bos-preview-liquid 1.3s ease both}
+.ec-live-frame .ec-site-preview[data-motion=swiss] .ec-site-hero,.ec-live-frame .ec-site-preview[data-motion=swiss] .ec-multipage-hero{animation-name:bos-preview-slide}
+.ec-live-frame .ec-site-preview[data-motion=brutalist] .ec-service,.ec-live-frame .ec-site-preview[data-motion=brutalist] .ec-multipage-card{animation-name:bos-preview-impact;animation-duration:.38s}
+.ec-live-frame .ec-site-preview[data-motion=bento] .ec-service,.ec-live-frame .ec-site-preview[data-motion=bento] .ec-multipage-card{animation-name:bos-preview-bento}
+.ec-live-frame .ec-site-preview[data-motion=aurora] .ec-site-hero-photo{animation:bos-preview-aurora 5s ease-in-out infinite alternate}
+.ec-live-frame .ec-site-preview[data-motion=midnight] .ec-site-hero-photo{animation:bos-preview-glow 4s ease-in-out infinite alternate}
+.ec-live-frame .ec-site-preview[data-motion=organic] .ec-service,.ec-live-frame .ec-site-preview[data-motion=organic] .ec-multipage-card{animation-name:bos-preview-float}
+.ec-live-frame .ec-site-preview[data-motion=portfolio] .ec-multipage-gallery{animation-name:bos-preview-slide}
+.ec-live-frame .ec-site-preview[data-text-style=editorial] h1,.ec-live-frame .ec-site-preview[data-text-style=editorial] h2,.ec-live-frame .ec-site-preview[data-text-style=editorial] h3,.ec-live-frame .ec-site-preview[data-text-style=classic] h1,.ec-live-frame .ec-site-preview[data-text-style=classic] h2,.ec-live-frame .ec-site-preview[data-text-style=classic] h3{font-family:Georgia,"Times New Roman",serif!important;font-weight:500!important;letter-spacing:-.045em!important;line-height:1.08!important}
+.ec-live-frame .ec-site-preview[data-text-style=geometric] h1,.ec-live-frame .ec-site-preview[data-text-style=geometric] h2,.ec-live-frame .ec-site-preview[data-text-style=geometric] h3{font-family:"Trebuchet MS",Arial,sans-serif!important;font-weight:800!important;letter-spacing:-.065em!important;line-height:1.02!important}
+.ec-live-frame .ec-site-preview[data-text-style=humanist] p,.ec-live-frame .ec-site-preview[data-text-style=humanist] li{font-family:"Segoe UI",Tahoma,sans-serif!important;line-height:1.8!important;letter-spacing:.005em}
+.ec-live-frame .ec-site-preview[data-text-style=rounded] h1,.ec-live-frame .ec-site-preview[data-text-style=rounded] h2{font-weight:800!important;letter-spacing:-.055em!important;line-height:1.12!important}
+.ec-live-frame .ec-site-preview[data-text-style=mono] h1,.ec-live-frame .ec-site-preview[data-text-style=mono] h2,.ec-live-frame .ec-site-preview[data-text-style=mono] h3{font-family:"Courier New",monospace!important;text-transform:uppercase;letter-spacing:-.035em!important}
+.ec-live-frame .ec-site-preview[data-text-style=condensed] h1,.ec-live-frame .ec-site-preview[data-text-style=condensed] h2,.ec-live-frame .ec-site-preview[data-text-style=condensed] h3{font-family:"Arial Narrow","Trebuchet MS",sans-serif!important;font-stretch:condensed;letter-spacing:-.045em!important;text-transform:uppercase}
+.ec-live-frame .ec-site-preview[data-text-style=neo-grotesk] h1,.ec-live-frame .ec-site-preview[data-text-style=neo-grotesk] h2,.ec-live-frame .ec-site-preview[data-text-style=neo-grotesk] h3{font-family:Arial,Helvetica,sans-serif!important;font-weight:650!important;letter-spacing:-.06em!important;line-height:1.06!important}
+@keyframes bos-preview-enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bos-preview-card{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes bos-preview-luxury{from{opacity:.5;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
+@keyframes bos-preview-impact{0%{opacity:0;transform:translateY(14px) scale(.97)}75%{transform:translateY(-2px) scale(1.01)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes bos-preview-float{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bos-preview-liquid{from{opacity:.5;transform:translateY(16px) scale(.97);border-radius:38% 12% 34% 16%}to{opacity:1;transform:translateY(0) scale(1);border-radius:inherit}}
+@keyframes bos-preview-slide{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:translateX(0)}}
+@keyframes bos-preview-bento{from{opacity:0;transform:translateY(20px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes bos-preview-aurora{from{filter:saturate(.9);transform:scale(1)}to{filter:saturate(1.15);transform:scale(1.025)}}
+@keyframes bos-preview-glow{from{filter:brightness(.88)}to{filter:brightness(1.12)}}
+@media(prefers-reduced-motion:reduce){.ec-live-frame .ec-site-preview *{animation:none!important;transition:none!important}}
