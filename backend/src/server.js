@@ -13,6 +13,7 @@ import { fileURLToPath } from "node:url";
 import { registerBusinessRoutes } from "./business-routes.js";
 import { registerWebsiteOrderRoutes, registerRazorpayWebhook } from "./website-orders.js";
 import { registerPortalRoutes } from "./portal-routes.js";
+import { registerIdentityRoutes } from "./identity-routes.js";
 
 const { Pool } = pg;
 const app = express();
@@ -74,12 +75,6 @@ app.use((req, res, next) => {
 });
 
 const limitAuth = rateLimit({ windowMs: 60_000, limit: 20, standardHeaders: "draft-8", legacyHeaders: false });
-const registerSchema = z.object({
-  name: z.string().trim().min(2).max(100),
-  email: z.string().trim().email().max(254),
-  password: z.string().min(12).max(128),
-  organizationName: z.string().trim().min(2).max(120)
-});
 const loginSchema = z.object({
   email: z.string().trim().email().max(254),
   password: z.string().min(1).max(128)
@@ -106,6 +101,7 @@ async function requireMembership(req, res, next) {
 }
 
 registerPortalRoutes(app, { pool, requireAuth, requireMembership, limitAuth });
+registerIdentityRoutes(app, { pool, requireAuth, requireMembership, limitAuth });
 registerBusinessRoutes(app, { pool, requireAuth, requireMembership });
 registerWebsiteOrderRoutes(app, { pool, requireAuth, requireMembership });
 // Serve the product UI and API from one origin in production.
@@ -116,7 +112,7 @@ app.use("/assets", express.static(path.join(REPOSITORY_ROOT, "assets"), {
 }));
 app.get("/", (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, "index.html")));
 app.get("/app.html", (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, "app.html")));
-for (const page of ["sign-in.html","owner-sign-in.html","admin-sign-in.html","customer-sign-in.html","admin-control-center.html","customer-workspace.html","customer-activate.html"]) {
+for (const page of ["sign-in.html","owner-sign-in.html","admin-sign-in.html","customer-sign-in.html","admin-control-center.html","customer-workspace.html","customer-activate.html","verify-email.html","forgot-password.html","reset-password.html","staff-activate.html","staff-workspace.html"]) {
   app.get("/" + page, (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, page)));
 }
 app.get("/manifest.webmanifest", (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, "manifest.webmanifest")));
@@ -133,57 +129,9 @@ app.get("/health", async (_req, res, next) => {
   } catch (error) { next(error); }
 });
 
-app.post("/api/v1/auth/register", limitAuth, async (req, res, next) => {
-  const parsed = registerSchema.safeParse(req.body);
-  if (!parsed.success) return res.status(400).json({ error: "invalid_input" });
-
-  const { name, email, password, organizationName } = parsed.data;
-  let passwordHash;
-  try {
-    passwordHash = await argon2.hash(password, { type: argon2.argon2id });
-  } catch (error) { return next(error); }
-
-  const client = await pool.connect();
-  try {
-    await client.query("BEGIN");
-    const user = await client.query(
-      "INSERT INTO users (full_name, email_normalized, password_hash) VALUES ($1, $2, $3) RETURNING id, full_name, email_normalized",
-      [name, email.toLowerCase(), passwordHash]
-    );
-    const organization = await client.query(
-      "INSERT INTO organizations (name, created_by) VALUES ($1, $2) RETURNING id, name",
-      [organizationName, user.rows[0].id]
-    );
-    await client.query(
-      "INSERT INTO organization_memberships (organization_id, user_id, role) VALUES ($1, $2, 'owner')",
-      [organization.rows[0].id, user.rows[0].id]
-    );
-    await client.query(
-      "INSERT INTO audit_events (organization_id, actor_user_id, action, entity_type) VALUES ($1, $2, 'organization.created', 'organization')",
-      [organization.rows[0].id, user.rows[0].id]
-    );
-    await client.query("COMMIT");
-
-    req.session.regenerate((sessionError) => {
-      if (sessionError) return next(sessionError);
-      req.session.userId = user.rows[0].id;
-      req.session.portal = "owner";
-      req.session.organizationId = organization.rows[0].id;
-      req.session.save((saveError) => {
-        if (saveError) return next(saveError);
-        res.status(201).json({
-          user: { id: user.rows[0].id, name: user.rows[0].full_name, email: user.rows[0].email_normalized },
-          organization: organization.rows[0]
-        });
-      });
-    });
-  } catch (error) {
-    await client.query("ROLLBACK");
-    if (error.code === "23505") return res.status(409).json({ error: "email_already_registered" });
-    next(error);
-  } finally {
-    client.release();
-  }
+// Public registration is customer-only. Owner accounts are provisioned through the operator CLI.
+app.post("/api/v1/auth/register", limitAuth, (_req,res) => {
+  res.status(403).json({ error:"public_owner_registration_disabled" });
 });
 
 app.post("/api/v1/auth/login", limitAuth, async (req, res, next) => {
