@@ -1097,3 +1097,31 @@ body{background:#fbfcfb;color:var(--ecx-ink);font-family:Inter,"DM Sans",system-
 .ec-concept-midnight-panels b{font-size:9px;color:#a9c8ff}
 .ec-concept-midnight-panels small{font-size:4px;color:#aebed0}
 @media(max-width:620px){.ec-variant-card .ec-card-art{height:190px}.ec-card-art-variant .ec-concept-browser{height:170px}.ec-concept-editorial-main,.ec-concept-studio-main{height:120px}.ec-concept-bento-grid,.ec-concept-swiss-grid{height:143px}}
+
+
+/* 516 unique category combinations: visual-system tokens apply to each structural composition. */
+.ec-card-art-variant[data-variation] .ec-concept-browser{background:var(--variant-paper)!important;color:var(--variant-ink)!important;border-color:var(--variant-line)!important;border-radius:var(--variant-radius)!important;box-shadow:var(--variant-shadow)!important;font-family:var(--variant-font)!important}
+.ec-card-art-variant[data-variation] .ec-concept-browser header,.ec-card-art-variant[data-variation] .ec-concept-browser footer{border-color:var(--variant-line)!important}
+.ec-card-art-variant[data-variation] .ec-concept-browser header b,.ec-card-art-variant[data-variation] .ec-concept-browser strong{font-family:var(--variant-display)!important}
+.ec-card-art-variant[data-variation] .ec-concept-browser strong{color:var(--variant-ink)!important}
+.ec-card-art-variant[data-variation] .ec-concept-browser p{color:var(--variant-muted)!important}
+.ec-card-art-variant[data-variation] .ec-concept-browser small,.ec-card-art-variant[data-variation] .ec-concept-browser i{color:var(--variant-accent)!important}
+.ec-card-art-variant[data-variation] .ec-concept-browser img{filter:var(--variant-image-filter)}
+.ec-card-art-variant[data-variation] .ec-concept-bento-accent,.ec-card-art-variant[data-variation] .ec-concept-bold-copy i,.ec-card-art-variant[data-variation] .ec-concept-studio-main i,.ec-card-art-variant[data-variation] .ec-concept-midnight-main i{background:var(--variant-accent)!important;color:var(--variant-accent-ink)!important}
+.ec-card-art-variant[data-variation] .ec-concept-corporate aside,.ec-card-art-variant[data-variation] .ec-concept-midnight-panels span{background:var(--variant-ink)!important;color:var(--variant-paper)!important}
+.ec-card-art-variant[data-variation] .ec-concept-metrics span,.ec-card-art-variant[data-variation] .ec-concept-bento-hero,.ec-card-art-variant[data-variation] .ec-concept-bento-tile{background:var(--variant-paper)!important;color:var(--variant-ink)!important;border:1px solid var(--variant-line)!important;border-radius:var(--variant-radius)!important}
+#sitePreview[data-variation]{background:var(--site-paper)!important;color:var(--site-ink)!important;font-family:var(--site-body)!important}
+#sitePreview[data-variation] h1,#sitePreview[data-variation] h2,#sitePreview[data-variation] h3,#sitePreview[data-variation] h4{font-family:var(--site-display)!important;color:var(--site-ink)!important}
+#sitePreview[data-variation] p{color:var(--site-muted)!important}
+#sitePreview[data-variation] .ec-site-nav{background:var(--site-paper)!important;color:var(--site-ink)!important;border-color:var(--site-line)!important}
+#sitePreview[data-variation] .ec-live-motion-ribbon{background:var(--site-accent)!important;color:var(--site-accent-ink)!important}
+#sitePreview[data-variation] .ec-site-bottom button,#sitePreview[data-variation] button[data-preview-page="Contact"]{background:var(--site-accent)!important;color:var(--site-accent-ink)!important;border-radius:var(--site-radius)!important}
+#sitePreview[data-variation] .ec10-service-card,#sitePreview[data-variation] .ec10-gallery-item,#sitePreview[data-variation] .ec10-price-card,#sitePreview[data-variation] .ec10-value-card{border-color:var(--site-line)!important;border-radius:var(--site-radius)!important}
+.ec-variant-pagination{display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 0 28px}
+.ec-variant-page-summary{font-size:11px;color:#68766c;font-weight:600}
+.ec-variant-page-controls{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
+.ec-variant-page-controls button{min-width:34px;height:34px;padding:0 9px;border:1px solid #dfe6df;border-radius:9px;background:#fff;color:#35483b;font-size:11px;font-weight:700}
+.ec-variant-page-controls button[aria-current="page"]{background:#244b31;color:#fff;border-color:#244b31}
+.ec-variant-page-controls button:disabled{opacity:.38;cursor:not-allowed}
+.ec-variant-page-controls button:focus-visible{outline:3px solid #7ba8df;outline-offset:2px}
+@media(max-width:560px){.ec-variant-pagination{padding:14px 0 22px}.ec-variant-page-controls{gap:3px}.ec-variant-page-controls button{min-width:30px;height:32px;padding:0 7px;font-size:10px}}
