@@ -171,3 +171,28 @@ body.ec-motion-off *,body.ec-motion-off *::before,body.ec-motion-off *::after{an
 
 /* Detailed bilingual feature guides */
 .ec-guide-kicker{font-size:9px;letter-spacing:.12em;font-weight:800;color:#71816f;margin-bottom:8px}.ec-guide-context{font-size:11px;line-height:1.7;color:#718075;margin:0 0 14px}.ec-guide-card{padding:14px 15px;margin:10px 0;border:1px solid #e4eae2;border-radius:12px;background:#fff}.ec-guide-card h5{font:750 12px Manrope,sans-serif;color:#263b2d;margin:0 0 9px}.ec-guide-card ul{margin:0;padding-left:18px;display:grid;gap:7px}.ec-guide-card li{font-size:10px;line-height:1.75;color:#68766d}.ec-guide-source{margin:12px 0;padding:12px;border:1px dashed #d9e1d7;border-radius:10px}.ec-guide-source summary{font-size:10px;font-weight:800;color:#536458;cursor:pointer}.ec-guide-source li{font-size:9px;line-height:1.7;color:#7a877e;margin:7px 0}.ec-guide-disclaimer{font-size:9px;line-height:1.7;color:#89948b;padding:10px 12px;background:#f3f6f1;border-radius:9px}.ec-language-toggle{border:1px solid #dce5dc;background:#fff;color:#294a37;border-radius:9px;padding:9px 12px;font-size:10px;font-weight:800;cursor:pointer;white-space:nowrap}.ec-language-toggle:hover{background:#eff5ed;border-color:#b9cdb7}.ec-feature-detail{max-height:760px;overflow:auto}@media(max-width:620px){.ec-language-toggle{padding:8px 9px;font-size:9px}.ec-guide-card{padding:12px}}
+
+/* Individual feature explanation window */
+body.ec-feature-modal-open{overflow:hidden}
+.ec-feature-modal{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:clamp(10px,3vw,34px)}
+.ec-feature-modal[hidden]{display:none}
+.ec-feature-modal-backdrop{position:absolute;inset:0;background:rgba(15,27,20,.62);backdrop-filter:blur(7px);animation:ecFeatureFade .18s ease both}
+.ec-feature-modal-dialog{position:relative;display:flex;flex-direction:column;width:min(900px,100%);max-height:min(90dvh,940px);overflow:hidden;background:#f8faf7;border:1px solid #e1e9df;border-radius:22px;box-shadow:0 30px 100px rgba(8,24,14,.28);animation:ecFeatureRise .24s cubic-bezier(.2,.8,.2,1) both;outline:none}
+.ec-feature-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:clamp(18px,3vw,30px);background:linear-gradient(135deg,#fff 0%,#f0f6ee 100%);border-bottom:1px solid #e3ebe1}
+.ec-feature-modal-head>div>span{font-size:9px;letter-spacing:.14em;font-weight:850;color:#66816a}
+.ec-feature-modal-head h3{font:750 clamp(22px,3vw,32px)/1.15 Manrope,sans-serif;letter-spacing:-.045em;color:#203629;margin:9px 0 5px}
+.ec-feature-modal-head p{font-size:11px;line-height:1.6;color:#748277;margin:0}
+.ec-feature-modal-close{flex:0 0 38px;width:38px;height:38px;border:1px solid #dce6da;border-radius:12px;background:#fff;color:#36543d;font-size:25px;cursor:pointer}
+.ec-feature-modal-content{overflow:auto;padding:clamp(15px,3vw,30px);overscroll-behavior:contain}
+.ec-feature-modal-content .ec-guide-card{padding:18px;margin:0 0 13px;border-color:#e0e9de;border-radius:14px;box-shadow:0 7px 22px rgba(29,58,35,.035)}
+.ec-feature-modal-content .ec-guide-card h5{font-size:13px}
+.ec-feature-modal-content .ec-guide-card li{font-size:11px;line-height:1.8}
+.ec-feature-modal-content .ec-guide-context{font-size:12px}
+.ec-feature-modal-content .ec-guide-disclaimer{font-size:10px}
+.ec-feature-modal-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px;background:#fff;border-top:1px solid #e5ece3}
+.ec-feature-modal-foot span{font-size:9px;line-height:1.5;color:#829087}
+.ec-feature-modal-foot button{border:0;border-radius:10px;background:#315d3b;color:#fff;padding:11px 17px;font-size:10px;font-weight:800;cursor:pointer}
+@keyframes ecFeatureFade{from{opacity:0}to{opacity:1}}
+@keyframes ecFeatureRise{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:620px){.ec-feature-modal{padding:0;place-items:stretch}.ec-feature-modal-dialog{width:100%;height:100dvh;max-height:100dvh;border:0;border-radius:0}.ec-feature-modal-head{padding:18px 16px}.ec-feature-modal-content{padding:15px 14px}.ec-feature-modal-foot{padding:12px 15px}.ec-feature-modal-foot span{max-width:65%}}
+@media(prefers-reduced-motion:reduce){.ec-feature-modal-backdrop,.ec-feature-modal-dialog{animation:none}}
