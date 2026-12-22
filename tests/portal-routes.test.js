@@ -7,7 +7,7 @@ const migration=await readFile(new URL("../backend/migrations/005_customer_porta
 const ui=await readFile(new URL("../assets/portal-workspace.js",import.meta.url),"utf8");
 
 test("portal login enforces separate owner, admin and invited-customer identity",()=>{
-  assert.ok(routes.includes('portal:z.enum(["owner","admin","customer"])'));
+  assert.ok(routes.includes('portal:z.enum(["owner","admin","customer","staff"])'));
   assert.ok(routes.includes("role='owner'"));
   assert.ok(routes.includes("PLATFORM_OPERATOR_EMAILS"));
   assert.ok(routes.includes("customer_invitation_required"));
