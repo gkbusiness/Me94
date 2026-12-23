@@ -1650,3 +1650,28 @@ body[data-ec-view="preview"] #closeDetail{background:#fff;color:#31523a;border:1
 @media(max-width:850px){.ec-style-art{height:145px}.ec-style-grid{gap:11px}}
 @media(max-width:560px){.ec-style-art{height:132px;padding:22px 12px 12px}.ec-style-art b{font-size:10px}.ec-style-art i{height:58%}.ec-style-card strong{font-size:11px}.ec-style-card small{font-size:9px;min-height:0}.ec-style-open{font-size:8px;min-height:34px}.ec-direction-page{grid-template-columns:1fr}.ec-direction-heroimage{min-height:210px;order:-1}.ec-direction-meta{grid-template-columns:1fr}.ec-direction-nav{padding-bottom:10px}}
 @media(prefers-reduced-motion:reduce){.ec-style-card,.ec-direction-gallery img{transition:none!important}}
+
+/* Deep feature specifications for each Visual Design System direction. */
+.ec-direction-blueprint{margin:20px 0 16px;padding:19px;border:1px solid #e2e9e1;border-radius:15px;background:linear-gradient(145deg,#f7faf6,#fff)}
+.ec-direction-blueprint-head>span{font-size:8px;font-weight:850;letter-spacing:.14em;color:#708773}
+.ec-direction-blueprint-head h4{font:750 19px/1.2 Manrope,sans-serif;letter-spacing:-.035em;color:#263a2d;margin:8px 0}
+.ec-direction-blueprint-head p{font-size:11px;line-height:1.75;color:#65756a;max-width:900px;margin:0 0 14px}
+.ec-direction-blueprint-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:12px}
+.ec-direction-blueprint-grid article{padding:14px;border:1px solid #e4ebe3;border-radius:11px;background:#fff}
+.ec-direction-blueprint-grid article>span{font-size:8px;letter-spacing:.1em;font-weight:850;color:#77877a}
+.ec-direction-blueprint-grid article p,.ec-direction-blueprint-grid li{font-size:10px;line-height:1.8;color:#68766b}
+.ec-direction-blueprint-grid article p{margin:10px 0 0}
+.ec-direction-blueprint-grid ul{padding-left:17px;margin:9px 0 0}
+.ec-direction-blueprint-grid li{margin:5px 0}
+.ec-direction-detail-grid .ec-direction-deep-card{background:#fff;border-color:#dfe9df}
+.ec-direction-detail-grid .ec-direction-deep-card:nth-child(odd){background:#f8faf7}
+.ec-direction-detail-grid .ec-direction-deep-card>span{color:#718a75}
+.ec-direction-detail-grid .ec-direction-deep-card h4{font-size:14px;line-height:1.35}
+.ec-direction-detail-grid .ec-direction-deep-card li{font-size:10px;line-height:1.85}
+.ec-direction-deep-card{position:relative;overflow:hidden}
+.ec-direction-deep-card:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#557a5b,#c3d4bd)}
+.ec-direction-deep-card ul{margin-top:10px}
+.ec-direction-gallery-head p{font-size:10px;line-height:1.7;color:#718075}
+@media(max-width:760px){.ec-direction-blueprint-grid{grid-template-columns:1fr}.ec-direction-blueprint{padding:14px}.ec-direction-blueprint-head h4{font-size:17px}}
+@media(max-width:560px){.ec-direction-blueprint-grid article{padding:12px}.ec-direction-blueprint-grid li,.ec-direction-blueprint-grid article p{font-size:10px}.ec-direction-detail-grid .ec-direction-deep-card li{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.ec-direction-deep-card{transition:none!important}}
