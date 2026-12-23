@@ -2697,3 +2697,18 @@ body[data-ec-view="preview"] #closeDetail{background:#fff;color:#31523a;border:1
   grid-template-columns:1fr;
  }
 }
+
+/* Category-specific capability catalogue: readable, scannable and actionable. */
+#sitePreview .ec10-category-feature-catalog{padding-top:clamp(52px,7vw,104px);padding-bottom:clamp(52px,7vw,104px);background:color-mix(in srgb,var(--site-soft) 38%,var(--site-paper));}
+#sitePreview .ec10-category-feature-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border:0;align-items:stretch;}
+#sitePreview .ec10-category-feature{grid-template-columns:34px minmax(0,1fr);align-items:start;gap:12px;padding:20px;border:1px solid var(--ec10-line);border-radius:var(--site-radius,16px);background:var(--site-paper);min-width:0;box-shadow:0 8px 28px rgba(20,32,28,.035);}
+#sitePreview .ec10-category-feature>span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--site-soft);font-size:10px;}
+#sitePreview .ec10-category-feature>div{min-width:0;}
+#sitePreview .ec10-category-feature b{display:block;font-size:14px;line-height:1.35;}
+#sitePreview .ec10-category-feature p{font-size:12px;line-height:1.7;margin:7px 0 12px;}
+#sitePreview .ec10-category-feature>i{display:none;}
+#sitePreview .ec10-category-feature button{border:0;background:transparent;color:var(--site-accent);padding:4px 0;font:700 11px inherit;cursor:pointer;text-align:left;}
+#sitePreview .ec10-category-feature button:hover{text-decoration:underline;text-underline-offset:3px;}
+#sitePreview .ec10-category-feature button:focus-visible{outline:2px solid var(--site-accent);outline-offset:4px;border-radius:3px;}
+@media(max-width:680px){#sitePreview .ec10-category-feature-list{grid-template-columns:1fr;gap:9px}#sitePreview .ec10-category-feature{padding:16px;}}
+@media(prefers-reduced-motion:no-preference){#sitePreview .ec10-category-feature{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}#sitePreview .ec10-category-feature:hover{transform:translateY(-2px);border-color:var(--site-accent);box-shadow:0 14px 34px rgba(20,32,28,.07);}}
