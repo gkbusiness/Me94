@@ -2440,3 +2440,86 @@ body.ec-standalone-studio .ec-live-frame[data-device=mobile]{width:min(390px,cal
   grid-template-columns:1fr;
  }
 }
+
+
+/* 100x preview experience upgrade — richer homepage, complete navigation and responsive capability sections */
+.ec-live-website{--live-ink:#17211c;--live-muted:#68766e;--live-line:#e4eae5;--live-section-space:clamp(54px,7vw,104px);color:var(--live-ink);overflow:hidden}
+.ec-live-website .ec-live-site-nav{position:sticky;top:0;z-index:30;min-height:68px;padding:14px clamp(18px,5vw,72px);background:rgba(255,255,255,.94);backdrop-filter:blur(18px);border-bottom:1px solid rgba(20,40,28,.09);gap:22px}
+.ec-live-website .ec-live-site-nav>b{font-size:clamp(16px,1.5vw,21px);letter-spacing:-.045em;white-space:nowrap}
+.ec-live-website .ec-live-site-nav nav{display:flex;align-items:center;justify-content:center;gap:clamp(7px,1.2vw,18px);flex:1;flex-wrap:wrap}
+.ec-live-website .ec-live-site-nav nav button{font-size:11px;font-weight:650;color:#526158;padding:8px 2px;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.ec-live-website .ec-live-site-nav nav button:hover,.ec-live-website .ec-live-site-nav nav button[aria-pressed="true"]{color:var(--live-accent);border-color:var(--live-accent)}
+.ec-live-website .ec-live-nav-cta{border-radius:999px;padding:12px 18px;background:var(--live-accent);color:white;font-size:11px;font-weight:750;white-space:nowrap}
+.ec-live-proof-ribbon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:0 clamp(18px,5vw,72px);background:var(--live-line);border:1px solid var(--live-line);border-radius:18px;overflow:hidden}
+.ec-live-proof-ribbon>div{display:flex;flex-direction:column;gap:8px;padding:22px clamp(14px,2.4vw,32px);background:#f8faf8}
+.ec-live-proof-ribbon span,.ec-live-process-intro>span,.ec-live-home-faq>div>span,.ec-live-final-cta>div>span{font-size:9px;letter-spacing:.15em;font-weight:800;color:var(--live-accent)}
+.ec-live-proof-ribbon b{font-size:clamp(13px,1.5vw,17px);letter-spacing:-.025em}
+.ec-live-capability-section,.ec-live-home-faq{padding:var(--live-section-space) clamp(18px,6vw,88px)}
+.ec-live-capability-section .ec-live-section-heading{max-width:720px;margin:0 auto 32px;text-align:center}
+.ec-live-capability-section .ec-live-section-heading h2,.ec-live-home-faq h2{font-size:clamp(30px,4.5vw,58px);line-height:1.02;letter-spacing:-.065em;margin:12px 0}
+.ec-live-capability-section .ec-live-section-heading p,.ec-live-home-faq>div>p{font-size:14px;line-height:1.8;color:var(--live-muted);max-width:560px}
+.ec-live-capability-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ec-live-capability-card{display:flex;flex-direction:column;align-items:flex-start;min-height:205px;padding:22px;border:1px solid var(--live-line);border-radius:var(--live-card-radius,16px);background:linear-gradient(155deg,#fff,#f8faf8);box-shadow:var(--live-card-shadow,0 8px 24px rgba(20,35,25,.04));transition:transform .25s,border-color .25s}
+.ec-live-capability-card:hover{transform:translateY(-5px);border-color:var(--live-accent)}
+.ec-live-capability-card>span{font-size:10px;color:var(--live-accent);font-weight:800;letter-spacing:.12em}
+.ec-live-capability-card>b{font-size:16px;line-height:1.25;letter-spacing:-.035em;margin:18px 0 8px}
+.ec-live-capability-card>p{font-size:11px;line-height:1.65;color:var(--live-muted);margin:0 0 16px}
+.ec-live-capability-card>button,.ec-live-process-intro>button,.ec-live-home-faq>div>button{margin-top:auto;font-size:10px;font-weight:800;color:var(--live-accent);padding:8px 0}
+.ec-live-process-section{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,7vw,100px);padding:var(--live-section-space) clamp(18px,6vw,88px);background:var(--live-soft,#f3f6f2)}
+.ec-live-process-intro h2{font-size:clamp(30px,4vw,52px);line-height:1.02;letter-spacing:-.065em;margin:14px 0}
+.ec-live-process-intro p{font-size:13px;line-height:1.8;color:var(--live-muted)}
+.ec-live-process-section ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ec-live-process-section li{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:24px;border:1px solid rgba(30,60,40,.12);background:rgba(255,255,255,.78);border-radius:var(--live-card-radius,16px)}
+.ec-live-process-section li i{font-style:normal;font-size:10px;color:var(--live-accent);font-weight:850}
+.ec-live-process-section li b{font-size:19px;letter-spacing:-.04em}
+.ec-live-process-section li span{font-size:11px;line-height:1.7;color:var(--live-muted)}
+.ec-live-home-faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,7vw,90px);align-items:start}
+.ec-live-home-faq-list{border-top:1px solid var(--live-line)}
+.ec-live-home-faq-list details{border-bottom:1px solid var(--live-line);padding:19px 2px}
+.ec-live-home-faq-list summary{cursor:pointer;list-style:none;font-size:14px;font-weight:750;display:flex;justify-content:space-between;gap:16px}
+.ec-live-home-faq-list summary:after{content:"+";color:var(--live-accent);font-size:20px;line-height:1}
+.ec-live-home-faq-list details[open] summary:after{content:"−"}
+.ec-live-home-faq-list details p{font-size:12px;line-height:1.8;color:var(--live-muted);max-width:620px}
+.ec-live-final-cta,.ec-live-service-next{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(28px,5vw,60px);margin:0 clamp(18px,5vw,72px) var(--live-section-space);background:#17251d;color:#fff;border-radius:24px}
+.ec-live-final-cta h2,.ec-live-service-next h2{font-size:clamp(27px,4vw,46px);letter-spacing:-.06em;line-height:1.04;margin:10px 0}
+.ec-live-final-cta p,.ec-live-service-next p{font-size:12px;line-height:1.7;color:#c2cec5}
+.ec-live-final-cta>div>span,.ec-live-service-next>div>span{color:#a9d4b6}
+.ec-live-final-cta>button,.ec-live-service-next>button{flex:none;padding:15px 20px;background:#fff;color:#17251d;border-radius:999px;font-size:11px;font-weight:850}
+.ec-live-service-detail{padding:var(--live-section-space) clamp(18px,6vw,88px)}
+.ec-live-service-detail .ec-live-section-heading{margin-bottom:28px}
+.ec-live-service-detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ec-live-service-detail-grid article{padding:22px;border:1px solid var(--live-line);border-radius:var(--live-card-radius,16px);background:#fff;display:flex;flex-direction:column;align-items:flex-start;min-height:180px}
+.ec-live-service-detail-grid article>span{font-size:9px;letter-spacing:.12em;color:var(--live-accent);font-weight:850}
+.ec-live-service-detail-grid article>b{font-size:16px;margin:15px 0 7px}
+.ec-live-service-detail-grid article>p{font-size:11px;line-height:1.7;color:var(--live-muted)}
+.ec-live-service-detail-grid article>button{margin-top:auto;color:var(--live-accent);font-size:10px;font-weight:800}
+.ec-live-service-next{margin-top:10px}
+.ec-live-site-map nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.ec-live-site-map nav button{min-width:0}
+@media(max-width:1050px){
+ .ec-live-website .ec-live-site-nav{align-items:flex-start;flex-wrap:wrap}
+ .ec-live-website .ec-live-site-nav nav{order:3;flex-basis:100%;justify-content:flex-start}
+ .ec-live-capability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .ec-live-website .ec-live-site-nav{padding:12px 16px;gap:10px}
+ .ec-live-website .ec-live-site-nav nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+ .ec-live-website .ec-live-site-nav nav button{font-size:9px;padding:8px 1px}
+ .ec-live-website .ec-live-nav-cta{margin-left:auto;padding:10px 12px;font-size:10px}
+ .ec-live-proof-ribbon{grid-template-columns:1fr;margin-inline:16px}
+ .ec-live-proof-ribbon>div{padding:15px 18px}
+ .ec-live-process-section,.ec-live-home-faq{grid-template-columns:1fr}
+ .ec-live-process-section ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ec-live-service-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ec-live-final-cta,.ec-live-service-next{margin-inline:16px;align-items:flex-start;flex-direction:column;border-radius:18px}
+ .ec-live-site-map nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+ .ec-live-capability-grid,.ec-live-process-section ol,.ec-live-service-detail-grid{grid-template-columns:1fr}
+ .ec-live-capability-card{min-height:0}
+ .ec-live-website .ec-live-site-nav nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+ .ec-live-capability-card{transition:none}
+ .ec-live-capability-card:hover{transform:none}
+}
