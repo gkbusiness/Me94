@@ -2086,3 +2086,45 @@ body[data-ec-view="preview"] #closeDetail{background:#fff;color:#31523a;border:1
 #sitePreview [data-preview-lightbox][hidden]{display:none!important}
 #sitePreview [data-preview-lightbox]:not([hidden]){overscroll-behavior:contain}
 @media(prefers-reduced-motion:reduce){#sitePreview .ec-preview-anchor-directory nav button{transition:none!important;scroll-behavior:auto!important}}
+
+/* Industry capability library: dense, searchable and responsive */
+#sitePreview .ec-preview-capability-showcase{padding:clamp(30px,5vw,68px) clamp(16px,4vw,54px);background:linear-gradient(180deg,#f5f7f5 0%,#fff 100%);border-top:1px solid #e4eae5}
+#sitePreview .ec-preview-capability-heading{max-width:850px;margin:0 auto 26px;text-align:center}
+#sitePreview .ec-preview-capability-heading>span,#sitePreview .ec-preview-capability-controls label>span{font-size:9px;letter-spacing:.16em;font-weight:850;color:var(--site-accent)}
+#sitePreview .ec-preview-capability-heading h2{font-size:clamp(28px,4vw,48px);line-height:1.04;letter-spacing:-.055em;margin:12px 0;color:#18251e}
+#sitePreview .ec-preview-capability-heading>p{max-width:650px;margin:0 auto;color:#647168;font-size:13px;line-height:1.75}
+#sitePreview .ec-preview-capability-meta{display:flex;justify-content:center;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+#sitePreview .ec-preview-capability-meta b{font-size:11px;background:#e7efe9;color:#234b35;border-radius:999px;padding:7px 12px}
+#sitePreview .ec-preview-capability-meta span{font-size:9px;color:#76847a;letter-spacing:.1em;font-weight:800}
+#sitePreview .ec-preview-capability-controls{max-width:1120px;margin:0 auto 20px;display:grid;grid-template-columns:minmax(180px,1fr) minmax(180px,.55fr) auto;gap:12px;align-items:end;padding:14px;border:1px solid #e3e9e4;border-radius:14px;background:#fff;box-shadow:0 8px 28px #1b38210a}
+#sitePreview .ec-preview-capability-controls label{display:grid;gap:6px;min-width:0}
+#sitePreview .ec-preview-capability-controls input,#sitePreview .ec-preview-capability-controls select{width:100%;min-width:0;height:42px;padding:0 12px;border:1px solid #dfe6e0;border-radius:8px;background:#fbfcfb;color:#243329;font:inherit;font-size:12px;outline-offset:2px}
+#sitePreview .ec-preview-capability-controls>[data-capability-count]{font-size:10px;color:#68766c;white-space:nowrap;padding:0 4px 12px}
+#sitePreview .ec-preview-capability-grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+#sitePreview .ec-preview-capability-card{min-width:0;overflow:hidden;border:1px solid #e5eae6;border-radius:12px;background:#fff;box-shadow:0 6px 20px #182b1d08;transition:transform .22s ease,box-shadow .22s ease}
+#sitePreview .ec-preview-capability-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px #182b1d12}
+#sitePreview .ec-preview-capability-card[hidden]{display:none!important}
+#sitePreview .ec-preview-capability-image{height:118px;position:relative;overflow:hidden;background:#e9eee9}
+#sitePreview .ec-preview-capability-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+#sitePreview .ec-preview-capability-card:hover .ec-preview-capability-image img{transform:scale(1.045)}
+#sitePreview .ec-preview-capability-image>span{position:absolute;left:10px;top:10px;background:#14251dcc;color:#fff;border:1px solid #ffffff45;border-radius:5px;padding:4px 7px;font-size:9px;font-weight:800}
+#sitePreview .ec-preview-capability-body{padding:14px}
+#sitePreview .ec-preview-capability-body>small{font-size:8px;letter-spacing:.1em;font-weight:850;color:var(--site-accent)}
+#sitePreview .ec-preview-capability-body h3{font-size:16px;line-height:1.25;margin:8px 0;color:#1c2a21;letter-spacing:-.025em}
+#sitePreview .ec-preview-capability-body>p{font-size:11px;line-height:1.65;color:#68756c;margin:0 0 12px}
+#sitePreview .ec-preview-capability-body details{border-top:1px solid #e9eee9;padding-top:10px}
+#sitePreview .ec-preview-capability-body summary{display:flex;justify-content:space-between;gap:8px;cursor:pointer;list-style:none;color:#315c40;font-size:10px;font-weight:800}
+#sitePreview .ec-preview-capability-body summary::-webkit-details-marker{display:none}
+#sitePreview .ec-preview-capability-detail{padding-top:10px;display:grid;gap:4px}
+#sitePreview .ec-preview-capability-detail b{font-size:9px;color:#26382c;margin-top:5px}
+#sitePreview .ec-preview-capability-detail p{font-size:10px;line-height:1.65;color:#68756c;margin:0}
+#sitePreview .ec-preview-capability-empty{max-width:700px;margin:24px auto;padding:24px;text-align:center;border:1px dashed #cbd7ce;border-radius:12px;color:#657369;font-size:12px}
+#sitePreview .ec-preview-capability-foot{max-width:1200px;margin:22px auto 0;padding:18px 20px;border-radius:12px;background:#17271e;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:15px}
+#sitePreview .ec-preview-capability-foot div{display:grid;gap:4px}
+#sitePreview .ec-preview-capability-foot b{font-size:13px}
+#sitePreview .ec-preview-capability-foot span{font-size:10px;color:#c0cec3}
+#sitePreview .ec-preview-capability-foot button{border:0;border-radius:7px;background:#e7f0e9;color:#1d3b28;padding:11px 14px;font-size:10px;font-weight:850;cursor:pointer}
+#sitePreview .ec-preview-capability-note{max-width:1200px;margin:14px auto 0;color:#7b877e;font-size:9px;line-height:1.6}
+@media(max-width:900px){#sitePreview .ec-preview-capability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#sitePreview .ec-preview-capability-controls{grid-template-columns:1fr 1fr}#sitePreview .ec-preview-capability-controls>[data-capability-count]{grid-column:1/-1;padding:0}}
+@media(max-width:560px){#sitePreview .ec-preview-capability-grid{grid-template-columns:1fr}#sitePreview .ec-preview-capability-controls{grid-template-columns:1fr}#sitePreview .ec-preview-capability-foot{align-items:flex-start;flex-direction:column}#sitePreview .ec-preview-capability-image{height:150px}}
+@media(prefers-reduced-motion:reduce){#sitePreview .ec-preview-capability-card,#sitePreview .ec-preview-capability-image img{transition:none!important}}
