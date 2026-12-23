@@ -33,7 +33,7 @@ function enhance(store){
  });
  refreshTray(store);
 }
-function allStores(){const root=$("#sitePreview");if(!root)return;$$(".ec10-category-customer-commerce",root).forEach(enhance);}
+function allStores(){const root=$("#sitePreview")||$("#ecLiveClone");if(!root)return;$$(".ec10-category-customer-commerce",root).forEach(enhance);}
 function filterStore(store){
  const q=($("[data-real-search]",store)?.value||"").trim().toLowerCase();
  const sort=$("[data-real-sort]",store)?.value||"default";
