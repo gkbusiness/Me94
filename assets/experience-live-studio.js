@@ -343,7 +343,7 @@ function applyAdvancedPresentation(){
  site.style.setProperty("--live-glass-blur",Math.max(0,Number(state.glassBlur)||0)+"px");
  site.style.setProperty("--live-background",state.backgroundColor||"#fff");
  site.dataset.buttonStyle=state.buttonStyle||"solid";site.dataset.cardStyle=state.cardStyle||"elevated";
- site.dataset.motion=state.motionLevel||"subtle";site.dataset.background=state.backgroundEffect||"plain";site.dataset.micro=String(state.microInteractions!==false);site.dataset.scrollReveal=String(state.scrollReveal!==false);
+ site.dataset.motionLevel=state.motionLevel||"subtle";site.dataset.background=state.backgroundEffect||"plain";site.dataset.micro=String(state.microInteractions!==false);site.dataset.scrollReveal=String(state.scrollReveal!==false);
  site.dataset.glass=String(!!state.glassEnabled);site.dataset.contrast=state.contrastMode||"standard";
  site.classList.toggle("ec-live-high-contrast",state.contrastMode==="high");
  const nav=site.querySelector(".ec-site-nav nav,.ec-live-site-nav nav");
@@ -364,7 +364,7 @@ function applyAdvancedPresentation(){
  const selected=state.selectedElement&&site.querySelector('[data-editable-element="'+CSS.escape(state.selectedElement)+'"]');site.querySelectorAll("[data-editable-element]").forEach(n=>n.classList.toggle("ec-live-selected-element",n===selected));
  if(state.seoTitle)document.title=state.seoTitle;
  let meta=document.querySelector('meta[name="description"]');if(meta&&state.seoDescription)meta.setAttribute("content",state.seoDescription);
- if(state.accentGradient)site.style.setProperty("--live-accent","linear-gradient(110deg,"+state.accent+","+state.soft+")");
+ if(state.accentGradient)site.style.setProperty("--live-accent-gradient","linear-gradient(110deg,"+state.accent+","+state.soft+")");else site.style.removeProperty("--live-accent-gradient");
  site.querySelectorAll("section,article,header,footer").forEach((node,i)=>{if(!node.dataset.editableElement)node.dataset.editableElement="layer-"+i;});
  if(state.scrollReveal&&"IntersectionObserver" in window){site.querySelectorAll("section,article").forEach(node=>{node.classList.add("ec-live-reveal");if(!node.dataset.revealBound){node.dataset.revealBound="true";const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");observer.unobserve(entry.target);}}),{threshold:.08});observer.observe(node);}});}
  if(state.autosaveEnabled&&dirty){try{localStorage.setItem("businessos-experience-autosave",JSON.stringify({savedAt:new Date().toISOString(),state}));}catch(e){}}
