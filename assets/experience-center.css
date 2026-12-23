@@ -3432,3 +3432,27 @@ body.ec-category-options-open{overflow:hidden;}
  #sitePreview .ec10-category-options-open{width:100%;max-width:none;}
 }
 @media(prefers-reduced-motion:reduce){#sitePreview .ec10-category-options-entry-thumb img{transition:none}#sitePreview .ec10-category-options-entry:hover .ec10-category-options-entry-thumb img{transform:none}}
+
+
+/* Category options: compact thumbnail above the transparent card content */
+#sitePreview .ec10-category-options-entry{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-start;
+  gap:12px;
+}
+#sitePreview .ec10-category-options-entry-thumb{
+  width:104px;
+  max-width:104px;
+  height:64px;
+  flex:0 0 64px;
+  border-radius:11px;
+}
+#sitePreview .ec10-category-options-entry-thumb:after{inset:45% 0 0;}
+#sitePreview .ec10-category-options-entry-thumb>span{left:7px;bottom:6px;font-size:7px;}
+#sitePreview .ec10-category-options-entry-copy{width:100%;}
+@media(max-width:640px){
+  #sitePreview .ec10-category-options-entry{gap:10px;}
+  #sitePreview .ec10-category-options-entry-thumb{width:92px;max-width:92px;height:56px;flex-basis:56px;}
+}
