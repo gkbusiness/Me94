@@ -96,7 +96,7 @@
  function onClick(e){
   const tool=e.target.closest("[data-tool]");if(tool){active=tool.dataset.tool;refresh();return}
   const b=e.target.closest("[data-action]");if(!b)return;const action=b.dataset.action,s=site();if(!s)return;
-  if(action.startsWith("device:")){const v=action.split(":")[1],w={desktop:1440,laptop:1280,tablet:820,mobile:390}[v];s.style.width=w+"px";s.style.maxWidth="none";s.style.margin="0 auto";s.dataset.device=v;$(".ec-preview-stage").style.overflowX="auto";refresh()}
+  if(action.startsWith("device:")){const v=action.split(":")[1],w={desktop:1440,laptop:1280,tablet:820,mobile:390}[v];s.style.width=w+"px";s.style.maxWidth="none";s.style.margin="0 auto";s.dataset.device=v;if($(".ec-preview-stage"))$(".ec-preview-stage").style.overflowX="auto";refresh()}
   else if(action==="custom-device"){const w=Math.max(280,Math.min(2400,Number($("#epgWidth",root).value)||390));s.style.width=w+"px";s.style.maxWidth="none";s.style.margin="0 auto";$(".ec-preview-stage").style.overflowX="auto";s.dataset.device="custom";refresh()}
   else if(action.startsWith("page:")){$$("#previewPageBar [data-preview-page]").find(x=>x.dataset.previewPage===action.slice(5))?.click()}
   else if(action.startsWith("theme:")){applyTheme(action.split(":")[1]);refresh()}
