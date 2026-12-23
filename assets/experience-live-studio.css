@@ -1426,3 +1426,6 @@ body.ec-standalone-studio .ec-live-frame[data-device=mobile]{width:min(390px,cal
 @media(prefers-reduced-motion:reduce){.ec-live-reveal{opacity:1;transform:none;transition:none}}
 
 .ec-live-contact-form label[hidden]{display:none!important}
+
+/* Hidden layers and optional form fields must remain hidden in every preview theme. */
+.ec-live-website [hidden],.ec-site-preview [hidden]{display:none!important}
