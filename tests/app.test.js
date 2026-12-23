@@ -462,7 +462,7 @@ test("Visual design system cards use distinct detailed mini-site thumbnails and 
  for(const key of ["editorial","luxury","minimal","corporate","bold","playful"]){
   assert.ok(page.includes('data-style="'+key+'"'),"Missing design system card "+key);
   assert.ok(styles.includes(".style-"+key),"Missing visual thumbnail treatment "+key);
-  assert.ok(script.includes(key+':["'),"Missing direction page enhancement "+key);
+  assert.ok(script.includes(key+':{'),"Missing direction page enhancement "+key);
   assert.ok(script.includes("directionFeatureCards"),"Missing direction-specific feature guide");
  }
  for(const pageName of ["Pricing","FAQ","Blog","Reviews","Booking"])assert.ok(script.includes(pageName+":["),"Missing dedicated sample page "+pageName);
