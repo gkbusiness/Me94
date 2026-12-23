@@ -2066,3 +2066,16 @@ body[data-ec-view="preview"] #closeDetail{background:#fff;color:#31523a;border:1
 #sitePreview .ec-preview-site-map-foot{position:relative;display:flex;align-items:center;gap:16px;margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:11px;color:#aebdb4}
 #sitePreview .ec-preview-site-map-foot b{color:#fff;letter-spacing:.06em}#sitePreview .ec-preview-site-map-foot span{flex:1}#sitePreview .ec-preview-site-map-foot button{border:0;background:transparent;color:#fff;font-weight:700;cursor:pointer}
 @media(max-width:760px){#sitePreview .ec-preview-site-map nav{grid-template-columns:repeat(2,minmax(0,1fr))}#sitePreview .ec-preview-site-map nav button{padding:13px 10px}#sitePreview .ec-preview-site-map-foot{align-items:flex-start;flex-wrap:wrap}#sitePreview .ec-preview-site-map-foot span{flex-basis:100%;order:3}}
+
+/* Page-specific section directory */
+#sitePreview .ec-preview-anchor-directory{display:grid;grid-template-columns:minmax(180px,.7fr) minmax(0,1.5fr);gap:22px;padding:24px 0 22px;margin-top:24px;border-top:1px solid rgba(255,255,255,.14)}
+#sitePreview .ec-preview-anchor-directory>div>span{font-size:9px;font-weight:850;letter-spacing:.16em;color:#a9c7b4}
+#sitePreview .ec-preview-anchor-directory h3{font-size:clamp(18px,2vw,25px);line-height:1.15;margin:9px 0;color:#fff}
+#sitePreview .ec-preview-anchor-directory p{font-size:12px;line-height:1.6;color:#b8c7bd;margin:0}
+#sitePreview .ec-preview-anchor-directory nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#sitePreview .ec-preview-anchor-directory nav button{display:flex;align-items:center;gap:9px;min-width:0;text-align:left;padding:11px 12px;border:1px solid rgba(255,255,255,.13);border-radius:9px;background:rgba(255,255,255,.045);color:#fff;font-size:11px;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+#sitePreview .ec-preview-anchor-directory nav button:hover{background:rgba(255,255,255,.11);border-color:rgba(180,220,195,.55);transform:translateY(-2px)}
+#sitePreview .ec-preview-anchor-directory nav button span{color:#a9c7b4;font-size:15px}
+#sitePreview .ec10-preview>section[data-preview-anchor]{scroll-margin-top:24px}
+@media(max-width:760px){#sitePreview .ec-preview-anchor-directory{grid-template-columns:1fr;gap:14px;padding-top:20px}#sitePreview .ec-preview-anchor-directory nav{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){#sitePreview .ec-preview-anchor-directory nav{grid-template-columns:1fr}}
