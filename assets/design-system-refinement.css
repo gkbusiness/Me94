@@ -47,3 +47,109 @@ body{overflow-x:clip}
 @keyframes bos-orders-pulse{0%{transform:scale(.94);opacity:.65}75%,100%{transform:scale(1.28);opacity:0}}
 @media(max-width:600px){.bos-orders-float{width:56px;height:56px;right:14px;bottom:88px}.bos-orders-float-label{right:63px;font-size:10px;padding:6px 9px}}
 @media(prefers-reduced-motion:reduce){.bos-orders-float::before{animation:none;display:none}.bos-orders-float{transition:none}}
+
+
+/* Button language refinement — rounded, tactile and intentionally varied. */
+:root{
+ --bos-button-radius:11px;
+ --bos-button-radius-compact:9px;
+ --bos-button-dark:#172f27;
+ --bos-button-dark-hover:#24483a;
+ --bos-button-line:rgba(35,65,49,.22);
+}
+/* Primary actions stay confidently dark for clear hierarchy. */
+:where(.button-dark,.primary-button,.primary,.cta-button,.action-button,.submit-button,.wo-button-dark,.suite-button:not(.secondary)){
+ border-radius:var(--bos-button-radius)!important;
+ background:var(--bos-button-dark)!important;
+ border:1px solid var(--bos-button-dark)!important;
+ color:#fff!important;
+ box-shadow:0 5px 14px rgba(23,47,39,.13);
+}
+/* Secondary actions are transparent with a fine outline, not another solid block. */
+:where(.button-quiet,.secondary-button,.secondary,.header-login,.ec-cta.secondary,.wo-button:not(.wo-button-dark),.suite-button.secondary){
+ border-radius:var(--bos-button-radius)!important;
+ background:transparent!important;
+ border:1px solid var(--bos-button-line)!important;
+ color:var(--bos-ink,#24372d)!important;
+ box-shadow:none!important;
+}
+/* Quiet text actions remain visually light and do not acquire a filled background. */
+:where(.text-button,.underlined-link,.portal-link,.back-link){
+ border-radius:var(--bos-button-radius-compact);
+}
+/* Consistent geometry for native controls and compact icon actions. */
+:where(button,.button,.primary-button,.secondary-button,.ec-cta,.action-button,.cta-button,.primary,.secondary,.submit-button,.wo-button,.suite-button,.header-login){
+ min-height:42px;
+ border-radius:var(--bos-button-radius);
+ font-weight:650;
+}
+:where(.button-dark,.primary-button,.primary,.cta-button,.action-button,.submit-button,.wo-button-dark,.suite-button:not(.secondary)):hover{
+ background:var(--bos-button-dark-hover)!important;
+ border-color:var(--bos-button-dark-hover)!important;
+ box-shadow:0 8px 20px rgba(23,47,39,.18);
+}
+:where(.button-quiet,.secondary-button,.secondary,.header-login,.ec-cta.secondary,.wo-button:not(.wo-button-dark),.suite-button.secondary):hover{
+ background:rgba(39,75,55,.055)!important;
+ border-color:rgba(35,65,49,.38)!important;
+}
+:where(.button,.primary-button,.secondary-button,.ec-cta,.header-login,.action-button,.cta-button,.primary,.secondary,.submit-button,.wo-button,.suite-button){
+ transition:transform 180ms cubic-bezier(.2,.72,.2,1),background 180ms ease,border-color 180ms ease,box-shadow 180ms ease,color 180ms ease;
+}
+@media(max-width:700px){
+ :where(.button,.primary-button,.secondary-button,.ec-cta,.action-button,.cta-button,.primary,.secondary,.submit-button,.wo-button,.suite-button){min-height:44px}
+}
+
+
+/* Selective translucent surfaces and calm, consistent motion. */
+:root{
+ --bos-glass:rgba(255,255,255,.76);
+ --bos-glass-strong:rgba(255,255,255,.88);
+ --bos-glass-line:rgba(255,255,255,.72);
+ --bos-glass-blur:blur(16px) saturate(145%);
+}
+:where(.site-header,.ec-header,.portal-top,.topbar){
+ background:var(--bos-glass-strong);
+ -webkit-backdrop-filter:var(--bos-glass-blur);
+ backdrop-filter:var(--bos-glass-blur);
+ border-bottom:1px solid rgba(28,55,39,.08);
+}
+:where(.mega-menu,.dropdown-menu,.popover,.modal,.dialog,.search-panel,.universal-search-panel){
+ background:rgba(255,255,255,.91);
+ -webkit-backdrop-filter:blur(20px) saturate(150%);
+ backdrop-filter:blur(20px) saturate(150%);
+ border:1px solid rgba(255,255,255,.82);
+ box-shadow:0 18px 55px rgba(20,43,29,.12);
+}
+:where(.metric-card,.feature-card,.solution-card,.platform-card,.ec-card,.tool-card,.demo-card,.showcase-card,.workspace-card){
+ transition:transform 260ms var(--bos-ease),background 260ms var(--bos-ease),border-color 260ms var(--bos-ease),box-shadow 300ms var(--bos-ease);
+}
+:where(.metric-card,.feature-card,.solution-card,.platform-card,.ec-card,.tool-card,.demo-card,.showcase-card,.workspace-card):hover{
+ transform:translateY(-3px);
+}
+:where(.secondary-button,.secondary,.button-quiet,.header-login,.ec-cta.secondary,.wo-button:not(.wo-button-dark),.suite-button.secondary){
+ -webkit-backdrop-filter:blur(8px);
+ backdrop-filter:blur(8px);
+}
+:where(.primary-button,.primary,.button-dark,.cta-button,.action-button,.submit-button,.wo-button-dark){
+ transition:transform 190ms var(--bos-ease),filter 220ms ease,box-shadow 260ms var(--bos-ease);
+}
+:where(.primary-button,.primary,.button-dark,.cta-button,.action-button,.submit-button,.wo-button-dark):hover{
+ filter:brightness(1.08);
+}
+:where(.site-header a,.primary-nav a,.topbar a,.footer-link){
+ transition:color 180ms ease,opacity 180ms ease,background 220ms ease;
+}
+:where(.site-header a,.primary-nav a,.topbar a,.footer-link):hover{opacity:.82}
+:where(.modal,.dialog,.popover,.dropdown-menu){animation:bos-surface-in 220ms var(--bos-ease) both}
+@keyframes bos-surface-in{
+ from{opacity:0;transform:translateY(7px) scale(.99)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+@media(max-width:700px){
+ :where(.site-header,.ec-header,.portal-top,.topbar){-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+}
+@media(prefers-reduced-transparency:reduce){
+ :where(.site-header,.ec-header,.portal-top,.topbar,.mega-menu,.dropdown-menu,.popover,.modal,.dialog,.search-panel,.universal-search-panel){
+  -webkit-backdrop-filter:none;backdrop-filter:none;background:#fff;
+ }
+}
