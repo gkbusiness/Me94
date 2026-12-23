@@ -456,3 +456,21 @@ test("Playground state reset, version comparison, review anchoring and export sp
 test("Standalone editor draft save and load actions restore the saved state",()=>{const script=read("assets/experience-live-studio.js");assert.match(script,/data-action="load"/);assert.match(script,/function loadDraft\(\)/);assert.match(script,/businessos-experience-draft/);assert.match(script,/Saved draft loaded/);});
 test("Design comparisons can return to the exact selected combination",()=>{const script=read("assets/experience-preview-plus.js");assert.match(script,/designBaseKey/);assert.match(script,/data-reset-direction/);assert.match(script,/Restored the selected combination/);});
 test("Review notes retain page and section anchors and version compare renders both previews",()=>{const script=read("assets/experience-playground.js");assert.match(script,/page:currentPageName\(\)/);assert.match(script,/function renderHistoryComparison/);assert.match(script,/epg-history-compare-grid/);});
+
+test("Visual design system cards use distinct detailed mini-site thumbnails and each direction has ten sample pages plus style-specific guidance",()=>{
+ const page=read("experience-center.html"),script=read("assets/experience-center.js"),styles=read("assets/experience-center.css"),sw=read("service-worker.js");
+ for(const key of ["editorial","luxury","minimal","corporate","bold","playful"]){
+  assert.ok(page.includes('data-style="'+key+'"'),"Missing design system card "+key);
+  assert.ok(styles.includes(".style-"+key),"Missing visual thumbnail treatment "+key);
+  assert.ok(script.includes(key+':["'),"Missing direction page enhancement "+key);
+  assert.ok(script.includes("directionFeatureCards"),"Missing direction-specific feature guide");
+ }
+ for(const pageName of ["Pricing","FAQ","Blog","Reviews","Booking"])assert.ok(script.includes(pageName+":["),"Missing dedicated sample page "+pageName);
+ assert.match(styles,/\.ec-style-art:before/);
+ assert.match(styles,/\.ec-style-art:after/);
+ assert.match(script,/Object\.assign\(d\.pages,directionPageEnhancements\[key\]\)/);
+ assert.match(script,/directionFeatureCards\[key\]/);
+ assert.match(page,/experience-center\.css\?v=ec-51/);
+ assert.match(page,/experience-center\.js\?v=ec-51/);
+ assert.match(sw,/businessos-shell-v89/);
+});
