@@ -56,3 +56,53 @@
  #sitePreview .ec10-category-pricing button:hover,
  #sitePreview .ec10-category-pricing a:hover{transform:none!important}
 }
+
+
+/* CATEGORY OPTIONS — READABLE COMPARISON TABLE AND COST GUIDE */
+#sitePreview .ec10-category-pricing{max-width:100%;overflow:hidden}
+#sitePreview .ec10-category-pricing .ec10-category-pricing-intro{margin:18px 0 22px;padding:17px 19px;border:1px solid color-mix(in srgb,var(--site-accent,#176b45) 18%,transparent);border-radius:16px;background:color-mix(in srgb,var(--site-soft,#edf4ef) 62%,white)}
+#sitePreview .ec10-category-pricing .ec10-category-pricing-intro>span,
+#sitePreview .ec10-category-pricing .ec10-category-matrix-head>div>span,
+#sitePreview .ec10-category-pricing .ec10-category-cost-guide>div>span,
+#sitePreview .ec10-category-pricing .ec10-category-order-panel>div>span{display:block!important;margin-bottom:8px!important;font-size:9px!important;font-weight:850!important;letter-spacing:.12em!important;color:var(--site-accent,#176b45)!important}
+#sitePreview .ec10-category-pricing .ec10-category-pricing-intro p{margin:0!important;max-width:850px;font-size:12px!important;line-height:1.75!important}
+#sitePreview .ec10-category-pricing .ec10-category-feature-matrix{padding:clamp(14px,2.4vw,25px)!important;border-radius:20px!important;background:rgba(255,255,255,.58)!important}
+#sitePreview .ec10-category-pricing .ec10-category-matrix-head{align-items:flex-end!important;padding-bottom:16px!important;border-bottom:1px solid rgba(105,132,116,.18)!important}
+#sitePreview .ec10-category-pricing .ec10-category-matrix-head h3{font-size:clamp(19px,2vw,25px)!important;line-height:1.2!important}
+#sitePreview .ec10-category-pricing .ec10-category-matrix-scroll{width:100%!important;max-width:100%!important;overflow-x:auto!important;border:1px solid rgba(105,132,116,.18)!important;border-radius:14px!important;background:rgba(255,255,255,.72)!important}
+#sitePreview .ec10-category-pricing .ec10-category-matrix-scroll table{width:100%!important;min-width:880px!important;table-layout:fixed!important;border-collapse:separate!important;border-spacing:0!important}
+#sitePreview .ec10-category-pricing .ec10-category-matrix-scroll thead th{position:sticky!important;top:0!important;z-index:2!important;padding:15px 13px!important;background:color-mix(in srgb,var(--site-soft,#edf4ef) 78%,white)!important;color:var(--site-ink,#24332a)!important;font-size:10px!important;font-weight:850!important;text-align:left!important;white-space:normal!important}
+#sitePreview .ec10-category-pricing .ec10-category-matrix-scroll thead th:first-child{width:46%!important}
+#sitePreview .ec10-category-pricing .ec10-category-matrix-scroll thead th:nth-child(2),
+#sitePreview .ec10-category-pricing .ec10-category-matrix-scroll thead th:nth-child(3),
+#sitePreview .ec10-category-pricing .ec10-category-matrix-scroll thead th:nth-child(4){width:18%!important}
+#sitePreview .ec10-category-pricing .ec10-category-matrix-scroll tbody tr:nth-child(even){background:rgba(238,245,239,.42)!important}
+#sitePreview .ec10-category-pricing .ec10-category-matrix-scroll tbody th,
+#sitePreview .ec10-category-pricing .ec10-category-matrix-scroll tbody td{padding:14px 13px!important;border-bottom:1px solid rgba(105,132,116,.13)!important;vertical-align:middle!important;text-align:left!important;white-space:normal!important}
+#sitePreview .ec10-category-pricing .ec10-category-matrix-scroll tbody th{width:46%!important;font-weight:600!important}
+#sitePreview .ec10-category-pricing .ec10-category-matrix-scroll tbody th b{display:block!important;margin:0 0 5px!important;color:var(--site-ink,#24332a)!important;font-size:12px!important;font-weight:850!important;line-height:1.4!important}
+#sitePreview .ec10-category-pricing .ec10-category-matrix-scroll tbody th small{display:block!important;margin:0!important;color:var(--site-muted,#66756a)!important;font-size:10px!important;font-weight:450!important;line-height:1.6!important}
+#sitePreview .ec10-category-pricing .ec10-category-matrix-scroll tbody td{font-size:10px!important;line-height:1.45!important}
+#sitePreview .ec10-category-pricing .ec10-plan-included,
+#sitePreview .ec10-category-pricing .ec10-plan-optional,
+#sitePreview .ec10-category-pricing .ec10-plan-review{display:inline-flex!important;align-items:center!important;max-width:100%!important;padding:6px 9px!important;border-radius:8px!important;font-size:9px!important;font-weight:800!important;line-height:1.35!important;white-space:normal!important}
+#sitePreview .ec10-category-pricing .ec10-category-cost-guide{align-items:start!important;gap:clamp(18px,3vw,34px)!important;padding:clamp(17px,2.6vw,26px)!important;background:color-mix(in srgb,var(--site-soft,#edf4ef) 45%,white)!important}
+#sitePreview .ec10-category-pricing .ec10-category-cost-guide h3{font-size:clamp(19px,2vw,24px)!important;line-height:1.25!important}
+#sitePreview .ec10-category-pricing .ec10-category-cost-guide p{max-width:420px!important;font-size:12px!important}
+#sitePreview .ec10-category-pricing .ec10-category-cost-guide ul{gap:0!important;padding:0!important}
+#sitePreview .ec10-category-pricing .ec10-category-cost-guide li{display:block!important;padding:13px 12px!important;border-bottom:1px solid rgba(105,132,116,.15)!important;border-radius:9px!important}
+#sitePreview .ec10-category-pricing .ec10-category-cost-guide li:nth-child(odd){background:rgba(255,255,255,.58)!important}
+#sitePreview .ec10-category-pricing .ec10-category-cost-guide li b{display:block!important;margin:0 0 5px!important;font-size:12px!important;font-weight:850!important;line-height:1.4!important}
+#sitePreview .ec10-category-pricing .ec10-category-cost-guide li small{display:block!important;margin:0!important;font-size:10px!important;line-height:1.6!important}
+#sitePreview .ec10-category-pricing .ec10-category-order-panel{padding:clamp(18px,3vw,30px)!important}
+#sitePreview .ec10-category-pricing .ec10-category-order-panel h3{font-size:clamp(20px,2.2vw,26px)!important;line-height:1.2!important}
+#sitePreview .ec10-category-pricing .ec10-category-order-panel p{font-size:12px!important;max-width:680px!important}
+#sitePreview .ec10-category-pricing .ec10-note{padding:13px 16px!important;border-left:3px solid var(--site-accent,#176b45)!important;border-radius:0 10px 10px 0!important;background:rgba(255,255,255,.5)!important;font-size:10px!important;line-height:1.65!important}
+@media(max-width:760px){
+ #sitePreview .ec10-category-pricing .ec10-category-matrix-head{align-items:stretch!important}
+ #sitePreview .ec10-category-pricing .ec10-category-matrix-scroll table{min-width:820px!important}
+ #sitePreview .ec10-category-pricing .ec10-category-cost-guide{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #sitePreview .ec10-category-pricing *{scroll-behavior:auto!important}
+}
