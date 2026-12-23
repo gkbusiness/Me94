@@ -2792,3 +2792,12 @@ body[data-ec-view="preview"] #closeDetail{background:#fff;color:#31523a;border:1
 @media(max-width:900px){#sitePreview .ec-biz-workspace-grid{grid-template-columns:1fr}#sitePreview .ec-biz-role{padding:15px}#sitePreview .ec-biz-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){#sitePreview .ec-online-workspace{padding:18px 12px;border-radius:16px}#sitePreview .ec-biz-profile,#sitePreview .ec-biz-launch,#sitePreview .ec-biz-help{grid-template-columns:1fr;padding:15px}#sitePreview .ec-biz-profile-grid,#sitePreview .ec-biz-checklist{grid-template-columns:1fr}#sitePreview .ec-biz-service-grid{grid-template-columns:1fr}#sitePreview .ec-online-workspace-stats span{font-size:10px}}
 @media(prefers-reduced-motion:reduce){#sitePreview .ec-biz-module,#sitePreview .ec-biz-service{scroll-behavior:auto}}
+/* Category-tailored booking and enquiry fields */
+#sitePreview .ec-category-request-fields{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:17px;background:#f3f7fa;border:1px solid #dce6ee;border-radius:13px}
+#sitePreview .ec-category-request-fields>div{grid-column:1/-1;display:grid;gap:5px}
+#sitePreview .ec-category-request-fields>div span{font-size:9px;letter-spacing:.14em;font-weight:850;color:#637c90}
+#sitePreview .ec-category-request-fields>div b{font-size:14px;color:#29475e}
+#sitePreview .ec-category-request-fields label{font-size:11px;font-weight:700;color:#405c72;display:grid;gap:6px}
+#sitePreview .ec-category-request-fields input{width:100%;min-width:0;padding:11px 12px;border:1px solid #d5e0e9;border-radius:8px;background:#fff;color:#233b4d;font:inherit;font-size:12px}
+#sitePreview .ec-category-request-fields input:focus{outline:2px solid #7198b5;outline-offset:1px}
+@media(max-width:600px){#sitePreview .ec-category-request-fields{grid-template-columns:1fr;padding:13px}#sitePreview .ec-category-request-fields>div{grid-column:auto}}
