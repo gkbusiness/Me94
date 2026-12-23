@@ -106,3 +106,27 @@
 @media(prefers-reduced-motion:reduce){
  #sitePreview .ec10-category-pricing *{scroll-behavior:auto!important}
 }
+
+/* CATEGORY-SPECIFIC OPTIONS — ON-DEMAND DIALOG */
+#sitePreview .ec10-category-options-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:22px;margin:clamp(28px,4vw,52px) 0;padding:clamp(20px,3vw,32px);border:1px solid color-mix(in srgb,var(--site-accent,#176b45) 22%,transparent);border-radius:22px;background:linear-gradient(125deg,color-mix(in srgb,var(--site-soft,#edf4ef) 78%,white),rgba(255,255,255,.94));box-shadow:0 14px 36px rgba(25,45,32,.07)}
+#sitePreview .ec10-category-options-entry-copy>span,#sitePreview .ec10-category-options-dialog-head>div>span{display:block;margin-bottom:9px;color:var(--site-accent,#176b45);font-size:9px;font-weight:850;letter-spacing:.13em}
+#sitePreview .ec10-category-options-entry-copy h2{margin:0 0 8px;font-size:clamp(20px,2.5vw,28px);line-height:1.2;color:var(--site-ink,#17271d)}
+#sitePreview .ec10-category-options-entry-copy p{margin:0;max-width:650px;color:var(--site-muted,#66736a);font-size:12px;line-height:1.75}
+#sitePreview .ec10-category-options-open,#sitePreview .ec10-category-options-close{appearance:none!important;display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:46px;padding:12px 18px;border:1px solid var(--site-accent,#176b45);border-radius:999px;background:var(--site-accent,#176b45);color:#fff;font:800 11px/1.3 inherit;cursor:pointer;text-decoration:none}
+#sitePreview .ec10-category-options-open span{font-size:16px}
+#sitePreview .ec10-category-options-backdrop[hidden]{display:none!important}
+#sitePreview .ec10-category-options-backdrop{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:clamp(10px,3vw,28px);background:rgba(12,22,16,.68);backdrop-filter:blur(8px);overflow:auto}
+#sitePreview .ec10-category-options-dialog{display:flex;flex-direction:column;width:min(1120px,100%);max-height:min(92vh,1050px);overflow:hidden;border:1px solid rgba(255,255,255,.72);border-radius:22px;background:#f8faf8;color:#17271d;box-shadow:0 28px 90px rgba(0,0,0,.28)}
+#sitePreview .ec10-category-options-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:clamp(17px,2.8vw,28px);border-bottom:1px solid #e3eae4;background:rgba(255,255,255,.96)}
+#sitePreview .ec10-category-options-dialog-head h2{margin:0 0 7px;color:#17271d;font-size:clamp(20px,2.5vw,28px);line-height:1.2}
+#sitePreview .ec10-category-options-dialog-head p{margin:0;color:#65736a;font-size:12px;line-height:1.6}
+#sitePreview .ec10-category-options-close{flex:0 0 42px;width:42px;min-height:42px;padding:0;border-color:#dce5dd;background:#fff;color:#25382b;font-size:25px}
+#sitePreview .ec10-category-options-dialog-body{overflow:auto;padding:clamp(12px,2.2vw,24px);overscroll-behavior:contain}
+#sitePreview .ec10-category-options-dialog-body .ec10-category-pricing{margin:0!important;max-width:none!important;overflow:visible!important}
+#sitePreview .ec10-category-options-dialog-body .ec10-category-feature-matrix{overflow:hidden}
+#sitePreview .ec10-category-options-dialog-body .ec10-category-matrix-scroll{max-width:100%;overflow-x:auto}
+#sitePreview .ec10-category-options-dialog-body .ec10-category-matrix-scroll table{min-width:650px}
+#sitePreview .ec10-category-options-dialog-body .ec10-category-cost-guide ul{padding-left:20px}
+#sitePreview .ec10-category-options-open:focus-visible,#sitePreview .ec10-category-options-close:focus-visible{outline:3px solid color-mix(in srgb,var(--site-accent,#176b45) 40%,white);outline-offset:3px}
+@media(max-width:700px){#sitePreview .ec10-category-options-entry{grid-template-columns:1fr;gap:16px}#sitePreview .ec10-category-options-open{width:100%}#sitePreview .ec10-category-options-dialog{max-height:94vh;border-radius:17px}#sitePreview .ec10-category-options-dialog-head{padding:16px}#sitePreview .ec10-category-options-dialog-body{padding:10px}}
+@media(prefers-reduced-motion:reduce){#sitePreview .ec10-category-options-backdrop{scroll-behavior:auto}}
