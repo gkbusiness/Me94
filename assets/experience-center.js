@@ -607,48 +607,52 @@ function initialiseReveal(){
 }
 
 function initialiseCombinationFlow(){
- const params=new URLSearchParams(location.search),view=params.get("view")||"categories",categoryId=params.get("category")||"",combinationKey=params.get("combination")||"";
+ const params=new URLSearchParams(location.search);
+ const view=params.get("view")||"categories";
+ let categoryId=(params.get("category")||"").trim().toLowerCase();
+ const combinationKey=params.get("combination")||"";
  document.body.dataset.ecView=view;
  const main=document.querySelector("main");
  if(!main)return;
  let bar=$("ecFlowNavigation");
  if(!bar){bar=document.createElement("section");bar.id="ecFlowNavigation";bar.className="ec-flow-navigation";main.insertAdjacentElement("afterbegin",bar);}
- const selectedCategory=demos.find(item=>item.id===categoryId);
+ let selectedCategory=demos.find(item=>item.id.toLowerCase()===categoryId);
+ if(!selectedCategory&&view==="preview"&&combinationKey){
+  selectedCategory=demos.find(item=>combinationKey.toLowerCase().startsWith(item.id.toLowerCase()+"-"));
+  if(selectedCategory)categoryId=selectedCategory.id;
+ }
  const backCategories='<a class="ec-flow-back" href="experience-center.html">← All business categories</a>';
  if(view==="combinations"&&selectedCategory){
   businessType=categoryId;category="all";variantPage=1;
-  bar.innerHTML='<div class="ec-flow-inner">'+backCategories+'<div class="ec-flow-title"><span>STEP 2 OF 3 · WEBSITE COMBINATIONS</span><h1>'+esc(demos.find(item=>item.id===categoryId).name)+' <em>website concepts</em></h1><p>Choose one of '+getCategoryWebsiteVariants(selectedCategory).length+' curated combinations. Each card has its own structural layout and visual-system configuration. Open any card to see its dedicated full website preview.</p><div class="ec-flow-count"><b>'+getCategoryWebsiteVariants(selectedCategory).length+'</b> combinations <i>·</i> 12 structural layouts <i>·</i> 44 visual systems</div></div></div>';
-  const section=$("catalog");section.querySelector(".ec-section-head").hidden=true;section.querySelector(".ec-toolbar").hidden=true;section.querySelector(".ec-category-heading").hidden=true;$("businessCategoryGrid").hidden=true;section.querySelector(".ec-family-filter").hidden=true;section.querySelector(".ec-style-library").hidden=true;const count=$("resultCount");count.innerHTML="<b>"+getCategoryWebsiteVariants(selectedCategory).length+"</b> unique website combinations · Select a design to open its preview";count.parentElement.querySelector("span:last-child").textContent="Each card opens a separate website preview";
-  renderGrid();
-  section.scrollIntoView({block:"start"});
+  bar.innerHTML='<div class="ec-flow-inner">'+backCategories+'<div class="ec-flow-title"><span>STEP 2 OF 3 · WEBSITE COMBINATIONS</span><h1>'+esc(selectedCategory.name)+' <em>website concepts</em></h1><p>Choose one of '+getCategoryWebsiteVariants(selectedCategory).length+' curated combinations. Each card has its own structural layout and visual-system configuration. Open any card to see its dedicated full website preview.</p><div class="ec-flow-count"><b>'+getCategoryWebsiteVariants(selectedCategory).length+'</b> combinations <i>·</i> 12 structural layouts <i>·</i> 44 visual systems</div></div></div>';
+  const section=$("catalog");
+  if(section){section.querySelector(".ec-section-head").hidden=true;section.querySelector(".ec-toolbar").hidden=true;section.querySelector(".ec-category-heading").hidden=true;$("businessCategoryGrid").hidden=true;section.querySelector(".ec-family-filter").hidden=true;section.querySelector(".ec-style-library").hidden=true;const count=$("resultCount");count.innerHTML="<b>"+getCategoryWebsiteVariants(selectedCategory).length+"</b> unique website combinations · Select a design to open its preview";count.parentElement.querySelector("span:last-child").textContent="Each card opens a separate website preview";}
+  renderGrid();section?.scrollIntoView({block:"start"});
  }else if(view==="preview"&&selectedCategory){
   bar.innerHTML='<div class="ec-flow-inner">'+backCategories+'<a class="ec-flow-back" href="experience-center.html?view=combinations&category='+encodeURIComponent(categoryId)+'">← Back to '+esc(selectedCategory.name)+' combinations</a><div class="ec-flow-title"><span>STEP 3 OF 3 · INDIVIDUAL WEBSITE PREVIEW</span><h1>Explore this <em>website design.</em></h1><p>Preview the selected combination on desktop, tablet and mobile. This is an individual design preview, not the combination list.</p></div></div>';
   main.querySelectorAll(":scope > section").forEach(section=>{if(section.id!=="demoDetail"&&section.id!=="ecFlowNavigation")section.hidden=true;});
-  $("demoDetail").classList.add("is-open");
-  const selected=getCategoryWebsiteVariants(selectedCategory).find(item=>item[0]===combinationKey);
-  if(!selected){
-   $("detailTitle").textContent="Combination not found";
-   $("detailDescription").textContent="This design combination could not be found. Return to the category list and select another combination.";
-  }else{
-   openDemo(categoryId,combinationKey);
+  const detail=$("demoDetail");detail.hidden=false;detail.classList.add("is-open");detail.style.display="block";
+  const variants=getCategoryWebsiteVariants(selectedCategory);
+  const selected=variants.find(item=>item[0]===combinationKey)||variants[0];
+  try{
+   if(!selected)throw new Error("No website combinations are available for this category.");
+   openDemo(categoryId,selected[0]);
    const profile=selected[6],site=$("sitePreview");
    const layoutMap={"editorial":"stacked","luxury":"immersive","minimal":"classic","corporate":"classic","bold":"stacked","bento":"grid","swiss":"split","glass":"immersive","commerce":"grid","portfolio":"immersive","studio":"stacked","midnight":"immersive"};
-   site.dataset.variation=profile.id;
-   site.dataset.style=selected[3];
-   site.dataset.layout=layoutMap[selected[3]]||"split";
-   site.dataset.font=selected[4];
-   site.dataset.textStyle=selected[4];
+   site.dataset.variation=profile.id;site.dataset.style=selected[3];site.dataset.layout=layoutMap[selected[3]]||"split";site.dataset.font=selected[4];site.dataset.textStyle=selected[4];
    [["--site-accent",profile.accent],["--site-soft",profile.paper],["--site-paper",profile.paper],["--site-ink",profile.ink],["--site-muted",profile.muted],["--site-line",profile.line],["--site-radius",profile.radius],["--site-display",profile.display],["--site-body",profile.body],["--site-accent-ink",profile.accentInk]].forEach(([name,value])=>site.style.setProperty(name,value));
-   $("detailEyebrow").textContent="03 / "+selected[1].toUpperCase();
-   $("detailTitle").textContent=selected[1];
-   $("detailDescription").textContent=selected[2]+" · "+profile.description+" · Combination "+combinationKey;
+   $("detailEyebrow").textContent="03 / "+selected[1].toUpperCase();$("detailTitle").textContent=selected[1];$("detailDescription").textContent=selected[2]+" · "+profile.description+" · Combination "+selected[0];
+  }catch(error){
+   $("detailEyebrow").textContent="WEBSITE PREVIEW";$("detailTitle").textContent="Preview loaded with the standard design";$("detailDescription").textContent="A selected design variation could not be applied ("+(error&&error.message?error.message:"unknown issue")+"). The category preview is available; return to combinations to choose another design.";
+   try{openDemo(categoryId);}catch(fallbackError){$("detailDescription").textContent="The preview could not be rendered. Please return to the category list and reopen a design. "+(fallbackError&&fallbackError.message?fallbackError.message:"");}
   }
   $("closeDetail").textContent="← Back to combinations";$("closeDetail").onclick=()=>{location.href="experience-center.html?view=combinations&category="+encodeURIComponent(categoryId)};
-  $("demoDetail").scrollIntoView({block:"start"});
+  requestAnimationFrame(()=>detail.scrollIntoView({block:"start",behavior:"auto"}));
+ }else if(view==="preview"&&!selectedCategory){
+  bar.innerHTML='<div class="ec-flow-inner">'+backCategories+'<div class="ec-flow-title"><span>WEBSITE PREVIEW</span><h1>Choose a business category first.</h1><p>This preview link is missing a valid category. Return to the Experience Center and select a website combination.</p></div></div>';
+  main.querySelectorAll(":scope > section").forEach(section=>{if(section.id!=="ecFlowNavigation")section.hidden=true;});
  }else{
-  document.body.dataset.ecView="categories";
-  bar.remove();
-  renderCategories();renderGrid();
+  document.body.dataset.ecView="categories";bar.remove();renderCategories();renderGrid();
  }
 }
 window.addEventListener('businessos:language-change',e=>{ecLanguage=e.detail.language;applyEcLanguage();});renderCategories();renderGrid();initialiseCombinationFlow();
