@@ -38,7 +38,7 @@ const APP_SHELL = [
   "./assets/experience-conversion.js",
   "./assets/experience-enterprise.css",
   "./assets/experience-enterprise.js",
-  "./assets/experience-live-studio.css",
+  "./assets/experience-live-studio.css?v=live-32",
   "./assets/experience-live-studio.js?v=live-32",
   "./assets/experience-center.css?v=ec-53",
   "./assets/experience-live-studio.css?v=live-32",
