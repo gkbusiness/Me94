@@ -1946,3 +1946,22 @@ body.ec-standalone-studio .ec-live-frame[data-device=mobile]{width:min(390px,cal
 #ecLiveClone .ec-live-site-map nav button{display:grid;grid-template-columns:22px 1fr 12px;align-items:center;text-align:left;min-width:0}
 @media(max-width:760px){#ecLiveClone .ec-preview-capability-controls{grid-template-columns:1fr!important}#ecLiveClone .ec-preview-capability-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#ecLiveClone .ec-live-site-map nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){#ecLiveClone .ec-preview-capability-grid{grid-template-columns:1fr!important}#ecLiveClone .ec-live-site-map nav{grid-template-columns:1fr}}
+
+
+/* PREMIUM PREVIEW UPGRADE — journey section inside standalone website editor */
+#ecLiveClone .ec10-journey{position:relative;isolation:isolate;display:block;padding:clamp(30px,5vw,68px) clamp(16px,5vw,64px);margin:0;background:linear-gradient(135deg,#f4f7ff 0%,#f8fafc 48%,#eef5f3 100%);overflow:hidden}
+#ecLiveClone .ec10-journey-heading{max-width:720px;margin:0 auto 26px;text-align:center}
+#ecLiveClone .ec10-journey-heading>span{display:inline-block;color:#526b9a;font-size:10px;letter-spacing:.17em;font-weight:800;margin-bottom:12px}
+#ecLiveClone .ec10-journey-heading h2{font-size:clamp(26px,4vw,44px);line-height:1.08;letter-spacing:-.04em;margin:0 0 12px;color:#17243a}
+#ecLiveClone .ec10-journey-heading p{max-width:600px;margin:0 auto;color:#637087;font-size:13px;line-height:1.8}
+#ecLiveClone .ec10-journey-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;max-width:1100px;margin:auto}
+#ecLiveClone .ec10-journey-grid article{display:flex;flex-direction:column;min-height:225px;padding:22px;border:1px solid rgba(105,125,160,.2);border-radius:17px;background:rgba(255,255,255,.88);box-shadow:0 12px 35px rgba(31,48,77,.055);transition:transform .24s ease,box-shadow .24s ease}
+#ecLiveClone .ec10-journey-grid article:hover{transform:translateY(-4px);box-shadow:0 20px 45px rgba(31,48,77,.11)}
+#ecLiveClone .ec10-journey-grid article>span{font-size:28px;font-weight:800;color:#a6b4cc;margin-bottom:16px}
+#ecLiveClone .ec10-journey-grid article small{font-size:9px;letter-spacing:.13em;color:#6078a3;font-weight:800}
+#ecLiveClone .ec10-journey-grid article h3{font-size:18px;line-height:1.25;color:#1d2b42;margin:9px 0}
+#ecLiveClone .ec10-journey-grid article p{font-size:12px;line-height:1.7;color:#647188;margin:0 0 16px}
+#ecLiveClone .ec10-journey-grid article button{margin-top:auto;align-self:flex-start;border:0;background:#172b4d;color:#fff;border-radius:999px;padding:10px 15px;font-size:11px;font-weight:750;cursor:pointer}
+@media(max-width:760px){#ecLiveClone .ec10-journey-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){#ecLiveClone .ec10-journey-grid{grid-template-columns:1fr}#ecLiveClone .ec10-journey-grid article{min-height:0}}
+@media(prefers-reduced-motion:reduce){#ecLiveClone .ec10-journey-grid article{transition:none!important}}
