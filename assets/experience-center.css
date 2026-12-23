@@ -2161,3 +2161,30 @@ body[data-ec-view="preview"] #closeDetail{background:#fff;color:#31523a;border:1
 #sitePreview .ec-preview-site-map{display:block!important;clear:both;width:100%}
 #sitePreview .ec-preview-site-map nav{display:grid!important;visibility:visible!important}
 #sitePreview .ec-preview-site-map nav button{display:grid!important;visibility:visible!important}
+
+
+/* PREMIUM PREVIEW UPGRADE — category-led customer journey and refined interaction */
+#sitePreview .ec10-journey{position:relative;isolation:isolate;display:block;padding:clamp(34px,6vw,82px) clamp(20px,6vw,88px);margin:0;background:linear-gradient(135deg,#f4f7ff 0%,#f8fafc 48%,#eef5f3 100%);overflow:hidden}
+#sitePreview .ec10-journey:before{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(60,90,150,.12);border-radius:50%;right:-150px;top:-220px;box-shadow:0 0 0 45px rgba(60,90,150,.025),0 0 0 90px rgba(60,90,150,.02);z-index:-1}
+#sitePreview .ec10-journey-heading{max-width:760px;margin:0 auto 30px;text-align:center}
+#sitePreview .ec10-journey-heading>span{display:inline-block;color:#526b9a;font-size:10px;letter-spacing:.18em;font-weight:800;margin-bottom:12px}
+#sitePreview .ec10-journey-heading h2{font-size:clamp(28px,4vw,48px);line-height:1.08;letter-spacing:-.045em;margin:0 0 12px;color:#17243a}
+#sitePreview .ec10-journey-heading p{max-width:620px;margin:0 auto;color:#637087;font-size:14px;line-height:1.8}
+#sitePreview .ec10-journey-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1180px;margin:auto}
+#sitePreview .ec10-journey-grid article{position:relative;display:flex;flex-direction:column;min-height:245px;padding:24px;border:1px solid rgba(105,125,160,.2);border-radius:18px;background:rgba(255,255,255,.82);box-shadow:0 12px 35px rgba(31,48,77,.055);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+#sitePreview .ec10-journey-grid article:hover{transform:translateY(-5px);border-color:rgba(80,110,175,.48);box-shadow:0 20px 48px rgba(31,48,77,.11)}
+#sitePreview .ec10-journey-grid article>span{font-size:30px;font-weight:800;letter-spacing:-.06em;color:#a6b4cc;margin-bottom:18px}
+#sitePreview .ec10-journey-grid article small{font-size:9px;letter-spacing:.14em;color:#6078a3;font-weight:800}
+#sitePreview .ec10-journey-grid article h3{font-size:19px;line-height:1.2;letter-spacing:-.025em;color:#1d2b42;margin:9px 0}
+#sitePreview .ec10-journey-grid article p{font-size:12px;line-height:1.7;color:#647188;margin:0 0 18px}
+#sitePreview .ec10-journey-grid article button{margin-top:auto;align-self:flex-start;border:0;background:#172b4d;color:#fff;border-radius:999px;padding:11px 16px;font-size:11px;font-weight:750;cursor:pointer;transition:transform .2s ease,background .2s ease}
+#sitePreview .ec10-journey-grid article button:hover{background:#355a96;transform:translateY(-2px)}
+#sitePreview .ec10-service-card,#sitePreview .ec10-capability,#sitePreview .ec10-value-grid article,#sitePreview .ec10-price-grid article{transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+#sitePreview .ec10-service-card:hover,#sitePreview .ec10-value-grid article:hover,#sitePreview .ec10-price-grid article:hover{transform:translateY(-4px);box-shadow:0 18px 42px rgba(20,35,60,.12)}
+#sitePreview .ec10-home-hero img,#sitePreview .ec10-page-hero img,#sitePreview .ec10-gallery-item img{transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .35s ease}
+#sitePreview .ec10-home-hero:hover img,#sitePreview .ec10-page-hero:hover img{transform:scale(1.025)}
+#sitePreview button{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+#sitePreview button:focus-visible,#sitePreview a:focus-visible,#sitePreview input:focus-visible,#sitePreview select:focus-visible{outline:3px solid #7398e6;outline-offset:3px}
+@media(max-width:760px){#sitePreview .ec10-journey-grid{grid-template-columns:1fr 1fr}#sitePreview .ec10-journey-grid article{min-height:220px;padding:19px}}
+@media(max-width:520px){#sitePreview .ec10-journey-grid{grid-template-columns:1fr}#sitePreview .ec10-journey-grid article{min-height:0}#sitePreview .ec10-journey{padding:36px 16px}}
+@media(prefers-reduced-motion:reduce){#sitePreview .ec10-journey-grid article,#sitePreview button,#sitePreview img{transition:none!important}}
