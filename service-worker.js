@@ -9,7 +9,7 @@ const APP_SHELL = [
   "./experience-editor.html",
   "./special-features.html",
   "./assets/special-features.css",
-  "./assets/special-features.js",
+  "./assets/special-features.js?v=sf-2",
   "./experience-lab.html",
   "./experience-tool.html",
   "./website-orders.html",
