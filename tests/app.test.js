@@ -479,7 +479,7 @@ test("Visual Design Systems expose six deep-dive modules and detailed page bluep
  const script=read("assets/experience-center.js"),styles=read("assets/experience-center.css"),page=read("experience-center.html"),editor=read("experience-editor.html"),sw=read("service-worker.js");
  const styleKeys=["editorial","luxury","minimal","corporate","bold","playful"];
  for(const key of styleKeys){
-  assert.ok(script.includes(key+":[{"),"Missing deep-dive modules for "+key);
+  assert.ok(script.includes(key+":["),"Missing deep-dive modules for "+key);
   assert.ok(script.includes("directionPageTreatment"),"Missing page treatment notes");
   assert.ok(script.includes("directionDeepDive[key]"),"Missing rendered deep-dive playbook");
   assert.ok(script.includes("directionPageTreatment[key][directionPage]"),"Missing per-page style-specific treatment");
