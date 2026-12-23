@@ -3055,3 +3055,56 @@ body[data-ec-view="preview"] #closeDetail{background:#fff;color:#31523a;border:1
 #sitePreview .ec10-category-feature-button{display:inline-flex!important;border-radius:999px!important;}
 @media(max-width:760px){#sitePreview .ec10-category-feature-grid{grid-template-columns:1fr!important;gap:12px!important;}#sitePreview .ec10-category-feature-card{gap:13px!important;min-height:116px!important;padding:12px!important;}#sitePreview .ec10-category-feature-media{flex-basis:88px!important;width:88px!important;height:88px!important;}#sitePreview .ec10-category-feature-content h3{font-size:14px!important;}#sitePreview .ec10-category-feature-content p{font-size:10px!important;margin:6px 0 9px!important;}}
 @media(max-width:360px){#sitePreview .ec10-category-feature-card{gap:10px!important;padding:10px!important;}#sitePreview .ec10-category-feature-media{flex-basis:72px!important;width:72px!important;height:78px!important;}}
+
+/* Extra Experience Layer — accessible, consistently clickable tool controls. */
+#sitePreview .ec-preview-tools-grid>button,
+#sitePreview .ec-preview-tool-size button,
+#sitePreview .ec-preview-lightbox>button{
+ cursor:pointer!important;
+ border-radius:12px!important;
+}
+#sitePreview .ec-preview-tools-grid>button{
+ position:relative;
+ min-height:124px;
+ gap:12px;
+ box-shadow:0 5px 16px rgba(22,42,29,.045);
+}
+#sitePreview .ec-preview-tools-grid>button:hover,
+#sitePreview .ec-preview-tool-size button:hover{
+ transform:translateY(-2px);
+ border-color:var(--site-accent)!important;
+ box-shadow:0 12px 25px rgba(22,42,29,.10);
+}
+#sitePreview .ec-preview-tools-grid>button:focus-visible,
+#sitePreview .ec-preview-tool-size button:focus-visible,
+#sitePreview .ec-preview-tool-search input:focus-visible,
+#sitePreview .ec-preview-lightbox>button:focus-visible{
+ outline:3px solid color-mix(in srgb,var(--site-accent) 35%,white);
+ outline-offset:3px;
+}
+#sitePreview .ec-preview-tools-grid>button[aria-pressed=true]{
+ background:var(--site-soft)!important;
+ border-color:var(--site-accent)!important;
+}
+#sitePreview .ec-preview-tool-size button{
+ min-width:42px;min-height:38px;cursor:pointer;
+ transition:transform .18s,border-color .18s,box-shadow .18s;
+}
+#sitePreview .ec-preview-tool-search input{min-height:40px}
+#sitePreview .ec-preview-tools-grid>button>small{max-width:100%}
+#sitePreview .ec-preview-tools-grid>button:active,
+#sitePreview .ec-preview-tool-size button:active{transform:scale(.98)}
+@media(max-width:900px){
+ #sitePreview .ec-preview-tools-grid>button{min-height:116px}
+}
+@media(max-width:620px){
+ #sitePreview .ec-preview-tools-grid>button,
+ #sitePreview .ec-preview-tool-search,
+ #sitePreview .ec-preview-tool-size,
+ #sitePreview .ec-preview-tool-progress{min-height:112px}
+ #sitePreview .ec-preview-tools-grid>button{padding:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ #sitePreview .ec-preview-tools-grid>button,
+ #sitePreview .ec-preview-tool-size button{transition:none!important}
+}
