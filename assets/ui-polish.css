@@ -216,3 +216,47 @@ tbody tr:hover{background:#f8faf6}
   .workspace .metrics{grid-template-columns:minmax(0,1fr)}
   .wo-button,.suite-button{width:100%;justify-content:center}
 }
+
+
+/* Product UI consistency pass — shared across public, platform, portal and workspace pages. */
+:root{
+ --bos-ink:#18241e;--bos-muted:#68776e;--bos-line:#e4eae3;--bos-canvas:#f7f9f6;
+ --bos-surface:#fff;--bos-brand:#2c6445;--bos-brand-deep:#1b4932;
+ --bos-focus:0 0 0 4px rgba(83,133,91,.16);
+ --bos-ease:cubic-bezier(.2,.72,.2,1);
+}
+:where(.page-shell,.workspace,.auth-shell,.suite-page,.sf-wrap){text-rendering:optimizeLegibility}
+:where(.panel,.metric,.metric-card,.feature-card,.solution-card,.platform-card,.portal-card,.account-card,.suite-card,.sf-feature-card){
+ border-color:var(--bos-line);
+ box-shadow:0 2px 5px rgba(22,45,29,.025),0 12px 34px rgba(22,45,29,.035);
+}
+:where(.panel,.metric,.metric-card,.feature-card,.solution-card,.platform-card,.portal-card,.account-card,.suite-card,.sf-feature-card){
+ transition:transform .22s var(--bos-ease),box-shadow .22s ease,border-color .22s ease;
+}
+:where(.panel,.metric-card,.feature-card,.solution-card,.platform-card,.portal-card,.account-card,.suite-card,.sf-feature-card):hover{
+ border-color:#d1dfd0;
+ box-shadow:0 12px 34px rgba(22,45,29,.075);
+}
+:where(.primary-button,.secondary-button,.button,.suite-button,.submit-button,.primary,.secondary,.action-button){
+ min-height:42px;border-radius:8px;font-weight:700;
+ transition:transform .18s var(--bos-ease),box-shadow .2s ease,background .2s ease,border-color .2s ease;
+}
+:where(.primary-button,.button,.suite-button,.submit-button,.primary):hover{filter:brightness(1.035)}
+:where(input,select,textarea){border-color:#dce5dc;border-radius:9px}
+:where(input,select,textarea):focus{border-color:#83a889!important;box-shadow:var(--bos-focus)!important}
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #6f9d73!important;outline-offset:3px!important}
+:where(table) thead th{background:#f8faf7}
+:where(th,td){border-color:#e9eee8}
+:where(.notice,.availability-note){border-radius:10px}
+:where(.status-tag,.demo-pill,.role-pill){border-radius:999px}
+:where(.page-heading h1,.heading h1,.auth-intro h1,.suite-hero h1){letter-spacing:-.055em}
+@media(max-width:760px){
+ :where(.page-shell,.workspace){width:100%;padding-left:18px;padding-right:18px}
+ :where(.topbar,.portal-top){padding-inline:16px}
+ :where(.primary-nav){padding-inline:16px;gap:18px}
+ :where(.page-heading,.heading){align-items:flex-start;flex-direction:column}
+ :where(.portal-grid){grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ :where(.panel,.metric,.metric-card,.feature-card,.solution-card,.platform-card,.portal-card,.account-card,.suite-card,.sf-feature-card,.primary-button,.secondary-button,.button,.suite-button,.submit-button,.primary,.secondary,.action-button){transition:none!important}
+}
