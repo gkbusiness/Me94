@@ -967,3 +967,36 @@ body{overflow-x:clip}
  .site-header,.desktop-nav a::after,.feature-band article,.solution-grid>a,.support-hub-card{transition:none!important}
  .feature-band article:hover,.solution-grid>a:hover,.support-hub-card:hover{transform:none}
 }
+
+
+/* Horizontal application navigation in the interactive product-tour preview. */
+.demo-app-layout{display:block;min-height:390px}
+.demo-app-content{padding:0 24px 16px}
+.demo-app-rail{min-height:48px;display:flex;flex-direction:row;align-items:center;gap:8px;padding:8px 18px;background:#f8faf7;color:#718077;border-bottom:1px solid #e8eee6}
+.demo-rail-brand{flex:none;margin:0 10px 0 0}
+.demo-app-rail>span:not(.demo-rail-brand){width:auto;min-height:30px;padding:0 11px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;font-size:9px;font-weight:700;white-space:nowrap}
+.demo-app-rail>span.selected{background:#e9f1e5;color:#315d3c}
+.demo-rail-avatar{flex:none;margin:0 0 0 auto}
+.demo-sample-note{margin:14px 0 0;padding:7px 10px;border:1px solid #e8eee6;border-radius:7px;background:#fbfcfa;color:#849087;font-size:8px;letter-spacing:.025em}
+.demo-screen-head{margin-top:16px}
+.release-readiness{margin-top:34px;padding:24px;border:1px solid #e2e9df;border-radius:18px;background:linear-gradient(135deg,#f8faf6,#fff)}
+.release-readiness-head{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:17px;color:#637a67;font-size:9px;font-weight:850;letter-spacing:.13em}
+.release-readiness-head small{font-size:8px;color:#96a197;letter-spacing:.08em}
+.release-readiness-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.release-readiness-grid article{display:flex;gap:12px;align-items:flex-start;padding:15px;border:1px solid #e8eee6;border-radius:12px;background:#fff}
+.readiness-mark{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;font-size:9px;font-weight:850}
+.readiness-demo{background:#edf4e9;color:#426c45}.readiness-code{background:#eef2fa;color:#526d9a}.readiness-pending{background:#f7f1e6;color:#8a7045}
+.release-readiness-grid b{display:block;font-size:11px;color:#33463a}
+.release-readiness-grid p{margin:6px 0 9px;color:#758278;font-size:10px;line-height:1.65}
+.release-readiness-grid article small{font-size:8px;letter-spacing:.06em;color:#829087;font-weight:800}
+@media(max-width:760px){
+ .demo-app-content{padding:0 10px 12px}
+ .demo-app-rail{min-height:42px;gap:4px;padding:6px 8px;overflow-x:auto}
+ .demo-rail-brand{width:24px;height:24px;margin-right:4px}
+ .demo-app-rail>span:not(.demo-rail-brand){min-height:27px;padding:0 8px;font-size:8px}
+ .demo-rail-avatar{display:none}
+ .demo-sample-note{font-size:7px}
+ .release-readiness{padding:17px}
+ .release-readiness-head{align-items:flex-start;flex-direction:column}
+ .release-readiness-grid{grid-template-columns:1fr}
+}
