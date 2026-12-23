@@ -98,3 +98,58 @@ body{overflow-x:clip}
 @media(max-width:700px){
  :where(.button,.primary-button,.secondary-button,.ec-cta,.action-button,.cta-button,.primary,.secondary,.submit-button,.wo-button,.suite-button){min-height:44px}
 }
+
+
+/* Selective translucent surfaces and calm, consistent motion. */
+:root{
+ --bos-glass:rgba(255,255,255,.76);
+ --bos-glass-strong:rgba(255,255,255,.88);
+ --bos-glass-line:rgba(255,255,255,.72);
+ --bos-glass-blur:blur(16px) saturate(145%);
+}
+:where(.site-header,.ec-header,.portal-top,.topbar){
+ background:var(--bos-glass-strong);
+ -webkit-backdrop-filter:var(--bos-glass-blur);
+ backdrop-filter:var(--bos-glass-blur);
+ border-bottom:1px solid rgba(28,55,39,.08);
+}
+:where(.mega-menu,.dropdown-menu,.popover,.modal,.dialog,.search-panel,.universal-search-panel){
+ background:rgba(255,255,255,.91);
+ -webkit-backdrop-filter:blur(20px) saturate(150%);
+ backdrop-filter:blur(20px) saturate(150%);
+ border:1px solid rgba(255,255,255,.82);
+ box-shadow:0 18px 55px rgba(20,43,29,.12);
+}
+:where(.metric-card,.feature-card,.solution-card,.platform-card,.ec-card,.tool-card,.demo-card,.showcase-card,.workspace-card){
+ transition:transform 260ms var(--bos-ease),background 260ms var(--bos-ease),border-color 260ms var(--bos-ease),box-shadow 300ms var(--bos-ease);
+}
+:where(.metric-card,.feature-card,.solution-card,.platform-card,.ec-card,.tool-card,.demo-card,.showcase-card,.workspace-card):hover{
+ transform:translateY(-3px);
+}
+:where(.secondary-button,.secondary,.button-quiet,.header-login,.ec-cta.secondary,.wo-button:not(.wo-button-dark),.suite-button.secondary){
+ -webkit-backdrop-filter:blur(8px);
+ backdrop-filter:blur(8px);
+}
+:where(.primary-button,.primary,.button-dark,.cta-button,.action-button,.submit-button,.wo-button-dark){
+ transition:transform 190ms var(--bos-ease),filter 220ms ease,box-shadow 260ms var(--bos-ease);
+}
+:where(.primary-button,.primary,.button-dark,.cta-button,.action-button,.submit-button,.wo-button-dark):hover{
+ filter:brightness(1.08);
+}
+:where(.site-header a,.primary-nav a,.topbar a,.footer-link){
+ transition:color 180ms ease,opacity 180ms ease,background 220ms ease;
+}
+:where(.site-header a,.primary-nav a,.topbar a,.footer-link):hover{opacity:.82}
+:where(.modal,.dialog,.popover,.dropdown-menu){animation:bos-surface-in 220ms var(--bos-ease) both}
+@keyframes bos-surface-in{
+ from{opacity:0;transform:translateY(7px) scale(.99)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+@media(max-width:700px){
+ :where(.site-header,.ec-header,.portal-top,.topbar){-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+}
+@media(prefers-reduced-transparency:reduce){
+ :where(.site-header,.ec-header,.portal-top,.topbar,.mega-menu,.dropdown-menu,.popover,.modal,.dialog,.search-panel,.universal-search-panel){
+  -webkit-backdrop-filter:none;backdrop-filter:none;background:#fff;
+ }
+}
