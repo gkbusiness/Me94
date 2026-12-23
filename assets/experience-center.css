@@ -2079,3 +2079,10 @@ body[data-ec-view="preview"] #closeDetail{background:#fff;color:#31523a;border:1
 #sitePreview .ec10-preview>section[data-preview-anchor]{scroll-margin-top:24px}
 @media(max-width:760px){#sitePreview .ec-preview-anchor-directory{grid-template-columns:1fr;gap:14px;padding-top:20px}#sitePreview .ec-preview-anchor-directory nav{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){#sitePreview .ec-preview-anchor-directory nav{grid-template-columns:1fr}}
+
+/* Experience Center accessibility and section-navigation refinement */
+#sitePreview .ec-preview-anchor-directory nav button[aria-current="location"]{background:rgba(255,255,255,.17);border-color:rgba(190,225,202,.82);box-shadow:inset 3px 0 0 #b9dfc5;color:#fff}
+#sitePreview .ec-preview-anchor-directory nav button:focus-visible,#sitePreview [data-preview-lightbox] button:focus-visible{outline:3px solid #9bc9ff;outline-offset:3px}
+#sitePreview [data-preview-lightbox][hidden]{display:none!important}
+#sitePreview [data-preview-lightbox]:not([hidden]){overscroll-behavior:contain}
+@media(prefers-reduced-motion:reduce){#sitePreview .ec-preview-anchor-directory nav button{transition:none!important;scroll-behavior:auto!important}}
