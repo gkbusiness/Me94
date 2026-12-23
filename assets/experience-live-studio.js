@@ -344,7 +344,7 @@ function applyAdvancedPresentation(){
  site.style.setProperty("--live-background",state.backgroundColor||"#fff");
  site.dataset.buttonStyle=state.buttonStyle||"solid";site.dataset.cardStyle=state.cardStyle||"elevated";
  site.dataset.motionLevel=state.motionLevel||"subtle";site.dataset.background=state.backgroundEffect||"plain";site.dataset.micro=String(state.microInteractions!==false);site.dataset.scrollReveal=String(state.scrollReveal!==false);
- site.dataset.glass=String(!!state.glassEnabled);site.dataset.contrast=state.contrastMode||"standard";
+ site.dataset.glass=String(!!state.glassEnabled);site.dataset.contrast=state.contrastMode||"standard";site.dataset.accentGradient=String(!!state.accentGradient);
  site.classList.toggle("ec-live-high-contrast",state.contrastMode==="high");
  const nav=site.querySelector(".ec-site-nav nav,.ec-live-site-nav nav");
  if(nav){const labels=String(state.navLabels||"Home, Services, About, FAQ, Contact").split(",").map(x=>x.trim()).filter(Boolean);[...nav.querySelectorAll("button")].forEach((b,i)=>{if(labels[i])b.textContent=labels[i];});}
