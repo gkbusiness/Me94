@@ -2143,3 +2143,12 @@ body[data-ec-view="preview"] #closeDetail{background:#fff;color:#31523a;border:1
 #sitePreview .ec-preview-capability-image img{object-position:center}
 @media(max-width:560px){#sitePreview .ec-preview-capability-blueprint{padding:11px}}
 @media(prefers-reduced-motion:reduce){#sitePreview .ec-preview-capability-card{transform:none!important}}
+
+
+/* Preview canvas sizing and guaranteed visible section directory */
+#sitePreview{height:auto!important;min-height:0!important;max-height:none!important}
+#sitePreview .ec10-preview{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+#sitePreview .ec-preview-capability-showcase{display:block!important;visibility:visible!important;min-height:0;height:auto}
+#sitePreview .ec-preview-site-map{display:block!important;visibility:visible!important;position:relative;clear:both;min-height:230px;height:auto;max-height:none;opacity:1!important;z-index:1}
+#sitePreview .ec-preview-site-map nav{display:grid!important;visibility:visible!important}
+#sitePreview .ec-preview-site-map nav button{display:grid!important;visibility:visible!important}
