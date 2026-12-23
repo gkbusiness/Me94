@@ -33,7 +33,7 @@ function enhance(store){
  });
  refreshTray(store);
 }
-function allStores(){const root=$("#sitePreview")||$("#ecLiveClone");if(!root)return;$$(".ec10-category-customer-commerce",root).forEach(enhance);}
+function allStores(){["#sitePreview","#ecLiveClone"].forEach(selector=>{const root=$(selector);if(root)$(".ec10-category-customer-commerce",root).forEach(enhance);});}
 function filterStore(store){
  const q=($("[data-real-search]",store)?.value||"").trim().toLowerCase();
  const sort=$("[data-real-sort]",store)?.value||"default";
@@ -43,12 +43,12 @@ function filterStore(store){
  const visible=cards.filter(c=>!c.hidden).length;const count=$("[data-real-count]",store);if(count)count.textContent=visible+" options";
 }
 function draftRequest(){
- const names=[...selected.values()].map(x=>"• "+x.name).join("\n");
- pendingRequest="Website enquiry shortlist:\n"+names+"\n\nPlease confirm current pricing, availability, inclusions and next steps.";
- const contact=[...$$('#previewPageBar [data-preview-page]')].find(b=>b.dataset.previewPage==="Contact");
+ const names=[...selected.values()].map(x=>"• "+x.name).join("\\n");
+ pendingRequest="Website enquiry shortlist:\\n"+names+"\\n\\nPlease confirm current pricing, availability, inclusions and next steps.";
+ const root=$("#ecLiveClone")||$("#sitePreview");
+ const contact=root?.querySelector('[data-page="contact"],[data-preview-page="Contact"]');
  if(contact)contact.click();
- else{const contactLink=$('#sitePreview [data-preview-page="Contact"]');if(contactLink)contactLink.click();}
- setTimeout(()=>fillRequest(),120);
+ setTimeout(()=>fillRequest(),180);
 }
 function fillRequest(){
  if(!pendingRequest)return;
@@ -74,8 +74,8 @@ document.addEventListener("click",e=>{
  if(clear){selected.clear();const store=clear.closest(".ec10-category-customer-commerce");if(store){$$("[data-add-to-enquiry]",store).forEach(b=>{b.textContent="Add to enquiry +";b.classList.remove("is-added");});refreshTray(store);}return;}
  if(e.target.closest("[data-review-request]")){draftRequest();return;}
 });
-const root=$("#sitePreview");
-if(root){new MutationObserver(()=>{allStores();fillRequest();}).observe(root,{childList:true,subtree:true});}
+const observedRoots=["#sitePreview","#ecLiveClone"].map(selector=>$(selector)).filter(Boolean);
+observedRoots.forEach(root=>new MutationObserver(()=>{allStores();fillRequest();}).observe(root,{childList:true,subtree:true}));
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",allStores);else allStores();
 window.addEventListener("businessos:language-change",()=>setTimeout(allStores,0));
 })();
