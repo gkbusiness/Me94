@@ -273,7 +273,7 @@ renderPage=function(page,scroll=true){
    const setVisible=(selector,visible)=>site.querySelectorAll(selector).forEach(node=>{node.hidden=!visible;node.setAttribute("aria-hidden",String(!visible));});
    site.style.setProperty("--site-accent",state.accent);
    site.style.setProperty("--site-soft",state.soft);
-   site.dataset.style=state.style||d.style||"editorial";site.dataset.motion=state.style||d.style||"editorial";site.dataset.layout=state.layout||d.layout||"split";site.dataset.font=state.font||d.font||"modern";site.dataset.textStyle=state.textStyle||d.textStyle||"modern";
+   site.dataset.style=state.style||d.style||"editorial";site.dataset.motion=state.style||d.style||"editorial";site.dataset.layout=state.layout||d.layout||"split";site.dataset.architecture=d.architecture||"conversion";site.dataset.font=state.font||d.font||"modern";site.dataset.textStyle=state.textStyle||d.textStyle||"modern";
    const brand=site.querySelector(".ec-site-nav b");if(brand)brand.textContent=state.brand;
    const hero=site.querySelector(".ec-site-hero h3");if(hero)hero.textContent=state.hero;
    const intro=site.querySelector(".ec-site-hero p");if(intro)intro.textContent=state.intro;
