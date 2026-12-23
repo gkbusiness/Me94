@@ -499,3 +499,5 @@ test("Visual Design Systems expose six deep-dive modules and detailed page bluep
  assert.match(sw,/businessos-shell-v90/);
  assert.match(sw,/experience-center\.js\?v=ec-52/);
 });
+
+// Deep visual-system playbook test coverage is maintained above.
