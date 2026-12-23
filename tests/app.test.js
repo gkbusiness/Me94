@@ -476,7 +476,7 @@ test("Visual design system cards use distinct detailed mini-site thumbnails and 
 });
 
 test("Visual Design Systems expose six deep-dive modules and detailed page blueprints for every sample page",()=>{
- const script=read("assets/experience-center.js"),styles=read("assets/experience-center.css"),page=read("assets/experience-center.html"),editor=read("experience-editor.html"),sw=read("service-worker.js");
+ const script=read("assets/experience-center.js"),styles=read("assets/experience-center.css"),page=read("experience-center.html"),editor=read("experience-editor.html"),sw=read("service-worker.js");
  const styleKeys=["editorial","luxury","minimal","corporate","bold","playful"];
  for(const key of styleKeys){
   assert.ok(script.includes(key+":[{"),"Missing deep-dive modules for "+key);
