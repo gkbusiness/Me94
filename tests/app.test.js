@@ -506,7 +506,7 @@ test("Visual Design Systems expose six deep-dive modules and detailed page bluep
 test("All 24 review and quote presentation systems apply immediately in the standalone editor",()=>{
  const script=read("assets/experience-live-studio.js"),styles=read("assets/experience-live-studio.css"),page=read("experience-editor.html"),center=read("experience-center.html"),sw=read("service-worker.js");
  const keys=["editorial","spotlight","minimal","split","carousel","metric","video","logo","timeline","masonry","magazine","chat","dark","borderless","outlined","stacked","profile","rating","case-study","highlight","minimalist","side-note","grid","banner"];
- for(const key of keys)assert.ok(script.includes(key+":"),"Missing preview structure "+key);
+ for(const key of keys){const token=(key==="case-study"||key==="side-note")?'"'+key+'":':key+":";assert.ok(script.includes(token),"Missing preview structure "+key);}
  for(const token of ["ec-quote-live-editorial","ec-quote-live-spotlight","ec-quote-live-split","ec-quote-live-carousel","ec-quote-live-metric","ec-quote-live-video","ec-quote-live-logo","ec-quote-live-timeline","ec-quote-live-masonry","ec-quote-live-magazine","ec-quote-live-chat","ec-quote-live-dark","ec-quote-live-borderless","ec-quote-live-outlined","ec-quote-live-stacked","ec-quote-live-profile","ec-quote-live-rating","ec-quote-live-case","ec-quote-live-highlight","ec-quote-live-large-type","ec-quote-live-side","ec-quote-live-grid","ec-quote-live-banner"])assert.ok(styles.includes(token),"Missing layout style "+token);
  assert.match(script,/function selectedQuotePreviewMarkup\(\)/);
  assert.match(script,/data-live-quote-layout=/);
