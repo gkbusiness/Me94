@@ -2786,3 +2786,34 @@ body.ec-standalone-studio .ec-live-frame[data-device=mobile]{width:min(390px,cal
 .ec-live-website .ec-live-industry-workflow button{border-radius:999px}
 @media(max-width:760px){.ec-live-website .ec-live-industry-workflow{margin:28px 12px;padding:20px 16px}.ec-live-industry-workflow-head{grid-template-columns:1fr}.ec-live-industry-workflow-grid{grid-template-columns:1fr}.ec-live-industry-workflow-foot{align-items:flex-start;flex-direction:column}.ec-live-industry-workflow-foot button{width:100%}}
 @media(prefers-reduced-motion:no-preference){.ec-live-industry-workflow-grid article{transition:transform .2s ease,box-shadow .2s ease}.ec-live-industry-workflow-grid article:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(25,50,34,.08)}}
+
+
+/* 10x page-specific industry workspace refinement — editorial, catalogue and workflow patterns. */
+.ec-live-website .ec-live-industry-workflow{position:relative;overflow:hidden}
+.ec-live-industry-workflow:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--live-accent,#176b45);opacity:.8}
+.ec-live-industry-workflow-head>div:first-child{min-width:0}
+.ec-live-industry-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;list-style:none;padding:0;margin:24px 0 0;counter-reset:journey}
+.ec-live-industry-steps li{display:flex;align-items:center;gap:10px;min-width:0;padding:12px 14px;border:1px solid color-mix(in srgb,var(--live-accent,#176b45) 16%,white);border-radius:13px;background:color-mix(in srgb,var(--live-soft,#edf4ef) 62%,white)}
+.ec-live-industry-steps li>span{display:grid;place-items:center;flex:0 0 27px;width:27px;height:27px;border-radius:50%;background:var(--live-accent,#176b45);color:white;font-size:9px;font-weight:900}
+.ec-live-industry-steps li>b{font-size:10px;line-height:1.45}
+.ec-live-industry-workflow-grid article{display:flex;flex-direction:column;gap:0}
+.ec-live-industry-workflow-grid article details{margin-top:auto;padding-top:13px}
+.ec-live-industry-workflow-grid article details summary{cursor:pointer;font-size:10px;font-weight:850;color:var(--live-accent,#176b45)}
+.ec-live-industry-workflow-grid article details p{margin:9px 0 0;padding:10px;border-radius:10px;background:var(--live-soft,#edf4ef);font-size:10px;line-height:1.65}
+.ec-live-industry-layout-gallery .ec-live-industry-workflow-grid{grid-template-columns:1.2fr .9fr .9fr}
+.ec-live-industry-layout-gallery .ec-live-industry-workflow-grid article:first-child{background:linear-gradient(145deg,rgba(255,255,255,.96),var(--live-soft,#edf4ef));}
+.ec-live-industry-layout-story .ec-live-industry-workflow-head{grid-template-columns:minmax(0,1.7fr) minmax(180px,.55fr)}
+.ec-live-industry-layout-pricing .ec-live-industry-workflow-grid article{border-top:3px solid var(--live-accent,#176b45)}
+.ec-live-industry-layout-faq .ec-live-industry-workflow-grid article{border-radius:12px 20px 12px 20px}
+.ec-live-industry-layout-reviews .ec-live-industry-workflow-grid article{background:linear-gradient(155deg,rgba(255,255,255,.92),color-mix(in srgb,var(--live-soft,#edf4ef) 70%,white))}
+.ec-live-industry-layout-journal .ec-live-industry-workflow-grid article:nth-child(2){transform:translateY(10px)}
+.ec-live-industry-layout-booking .ec-live-industry-steps li{border-radius:999px}
+.ec-live-industry-layout-contact .ec-live-industry-workflow-grid article{border-left:3px solid var(--live-accent,#176b45)}
+.ec-live-industry-workflow-foot{align-items:center}
+.ec-live-industry-workflow-foot>span{max-width:760px}
+@media(max-width:760px){
+ .ec-live-industry-steps{grid-template-columns:1fr}
+ .ec-live-industry-layout-gallery .ec-live-industry-workflow-grid{grid-template-columns:1fr}
+ .ec-live-industry-layout-journal .ec-live-industry-workflow-grid article:nth-child(2){transform:none}
+ .ec-live-industry-layout-story .ec-live-industry-workflow-head{grid-template-columns:1fr}
+}
