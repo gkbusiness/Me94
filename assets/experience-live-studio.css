@@ -1424,3 +1424,5 @@ body.ec-standalone-studio .ec-live-frame[data-device=mobile]{width:min(390px,cal
 
 .ec-live-website[data-accent-gradient="true"] .ec-live-primary,.ec-site-preview[data-accent-gradient="true"] .ec-site-action{background:var(--live-accent-gradient)}
 @media(prefers-reduced-motion:reduce){.ec-live-reveal{opacity:1;transform:none;transition:none}}
+
+.ec-live-contact-form label[hidden]{display:none!important}
