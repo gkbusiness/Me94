@@ -1880,3 +1880,15 @@ body.ec-standalone-studio .ec-live-frame[data-device=mobile]{width:min(390px,cal
 .ec-live-site-map nav button:hover{background:rgba(255,255,255,.11);border-color:rgba(180,220,195,.55);transform:translateY(-2px)}.ec-live-site-map nav button b{font-size:12px}.ec-live-site-map nav button i{font-style:normal;color:#a9c7b4}
 .ec-live-site-map-bottom{position:relative;display:flex;justify-content:space-between;gap:14px;align-items:center;margin-top:26px;padding-top:17px;border-top:1px solid rgba(255,255,255,.14);font-size:10px;letter-spacing:.08em;color:#aebdb4}.ec-live-site-map-bottom button{border:0;background:transparent;color:#fff;font-weight:700;cursor:pointer}
 @media(max-width:760px){.ec-live-site-map nav{grid-template-columns:repeat(2,minmax(0,1fr))}.ec-live-site-map nav button{padding:12px 9px}.ec-live-website .ec-live-site-footer-main{align-items:flex-start;flex-wrap:wrap}.ec-live-website .ec-live-site-footer-main>span{flex-basis:100%;order:3}.ec-live-site-map-bottom{align-items:flex-start;flex-direction:column}}
+
+/* Detailed capability cards — readable, expandable feature documentation */
+.ec-live-website .ec-live-feature-details{margin:16px 0 14px;border-top:1px solid var(--live-line,#e5e9e5);border-bottom:1px solid var(--live-line,#e5e9e5);padding:11px 0}
+.ec-live-website .ec-live-feature-details summary{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;list-style:none;font-size:11px;font-weight:800;color:var(--live-accent);padding:3px 0}
+.ec-live-website .ec-live-feature-details summary::-webkit-details-marker{display:none}
+.ec-live-website .ec-live-feature-details summary span{font-size:16px;transition:transform .2s}
+.ec-live-website .ec-live-feature-details[open] summary span{transform:rotate(45deg)}
+.ec-live-website .ec-live-feature-details>div{padding:12px 0 3px;display:grid;gap:5px}
+.ec-live-website .ec-live-feature-details b{font-size:10px;letter-spacing:.04em;color:var(--live-ink,#18231d);margin-top:7px}
+.ec-live-website .ec-live-feature-details p{font-size:11px;line-height:1.75;color:var(--live-muted,#66736a);margin:0}
+.ec-live-website .ec-live-service-card>button{margin-top:4px}
+@media(max-width:640px){.ec-live-website .ec-live-feature-details{margin-top:12px}.ec-live-website .ec-live-feature-details p{font-size:10px}}
