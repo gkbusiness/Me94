@@ -2051,3 +2051,18 @@ body[data-ec-view="preview"] #closeDetail{background:#fff;color:#31523a;border:1
 #sitePreview .ec10-preview .ec10-faq-list{max-width:900px}
 @media(max-width:760px){#sitePreview .ec10-preview .ec10-value-grid,#sitePreview .ec10-preview .ec10-process ol{grid-template-columns:1fr}#sitePreview .ec10-preview .ec10-capability{grid-template-columns:30px 1fr 16px;padding:14px}}
 @media(prefers-reduced-motion:reduce){#sitePreview .ec10-preview *{transition:none!important}}
+
+/* Experience Center — complete section directory footer */
+#sitePreview .ec-preview-site-map{position:relative;isolation:isolate;margin:0;padding:clamp(30px,5vw,68px) clamp(20px,5vw,76px) 24px;background:#101b18;color:#f5f7f2;border-top:1px solid rgba(255,255,255,.12);overflow:hidden}
+#sitePreview .ec-preview-site-map:before{content:"";position:absolute;width:460px;height:460px;right:-180px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(116,171,145,.2),transparent 68%);pointer-events:none}
+#sitePreview .ec-preview-site-map-head{position:relative;max-width:720px;margin:0 0 28px}
+#sitePreview .ec-preview-site-map-head>span,#sitePreview .ec-preview-site-map nav button>span{font-size:10px;font-weight:800;letter-spacing:.16em;color:#9dbbaa}
+#sitePreview .ec-preview-site-map-head h2{margin:10px 0;font-size:clamp(26px,4vw,44px);line-height:1.08;letter-spacing:-.045em;color:#fff}
+#sitePreview .ec-preview-site-map-head p{margin:0;color:#aebdb4;font-size:14px;line-height:1.7}
+#sitePreview .ec-preview-site-map nav{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#sitePreview .ec-preview-site-map nav button{display:grid;grid-template-columns:24px 1fr 16px;align-items:center;gap:9px;min-width:0;padding:15px 12px;text-align:left;color:#f4f7f3;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);border-radius:10px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+#sitePreview .ec-preview-site-map nav button:hover{background:rgba(255,255,255,.11);border-color:rgba(180,220,195,.55);transform:translateY(-2px)}
+#sitePreview .ec-preview-site-map nav button b{font-size:12px;font-weight:700}#sitePreview .ec-preview-site-map nav button i{font-style:normal;color:#a9c7b4}
+#sitePreview .ec-preview-site-map-foot{position:relative;display:flex;align-items:center;gap:16px;margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:11px;color:#aebdb4}
+#sitePreview .ec-preview-site-map-foot b{color:#fff;letter-spacing:.06em}#sitePreview .ec-preview-site-map-foot span{flex:1}#sitePreview .ec-preview-site-map-foot button{border:0;background:transparent;color:#fff;font-weight:700;cursor:pointer}
+@media(max-width:760px){#sitePreview .ec-preview-site-map nav{grid-template-columns:repeat(2,minmax(0,1fr))}#sitePreview .ec-preview-site-map nav button{padding:13px 10px}#sitePreview .ec-preview-site-map-foot{align-items:flex-start;flex-wrap:wrap}#sitePreview .ec-preview-site-map-foot span{flex-basis:100%;order:3}}
