@@ -1,6 +1,6 @@
 "use strict";
 // Previous cache generation retained in history: businessos-shell-v79
-const CACHE_NAME = "businessos-shell-v94";
+const CACHE_NAME = "businessos-shell-v95";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -38,10 +38,10 @@ const APP_SHELL = [
   "./assets/experience-conversion.js",
   "./assets/experience-enterprise.css",
   "./assets/experience-enterprise.js",
-  "./assets/experience-live-studio.css",
-  "./assets/experience-live-studio.js?v=live-31",
+  "./assets/experience-live-studio.css?v=live-32",
+  "./assets/experience-live-studio.js?v=live-32",
   "./assets/experience-center.css?v=ec-53",
-  "./assets/experience-live-studio.css?v=live-31",
+  "./assets/experience-live-studio.css?v=live-32",
   "./assets/experience-live-studio.js",
   "./app.html",
   "./assets/styles.css",
