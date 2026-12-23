@@ -52,9 +52,10 @@ function draftRequest(){
 }
 function fillRequest(){
  if(!pendingRequest)return;
- const form=$("#previewContactForm");if(!form)return;
- const field=$("textarea",form);if(field){field.value=(field.value?field.value+"\n\n":"")+pendingRequest;field.dispatchEvent(new Event("input",{bubbles:true}));pendingRequest="";}
- const status=$("#previewContactStatus");if(status)status.textContent="Your selected options have been added to this sample enquiry. Review the details before submitting.";
+ const form=$("#ecLiveClone #ecLiveSampleForm")||$("#sitePreview #previewContactForm");
+ if(!form){pendingRequest="";return;}
+ const field=$('textarea[name="message"]',form)||$("textarea",form);if(field){field.value=(field.value?field.value+"\n\n":"")+pendingRequest;field.dispatchEvent(new Event("input",{bubbles:true}));pendingRequest="";}
+ const status=form.querySelector(".ec-live-form-feedback")||$("#previewContactStatus");if(status)status.textContent="Your selected options have been added to this sample enquiry. Review the details before submitting.";
 }
 document.addEventListener("input",e=>{if(e.target.matches("[data-real-search]"))filterStore(e.target.closest(".ec10-category-customer-commerce"));});
 document.addEventListener("change",e=>{if(e.target.matches("[data-real-sort]"))filterStore(e.target.closest(".ec10-category-customer-commerce"));});
