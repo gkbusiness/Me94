@@ -126,11 +126,36 @@
           const text=(section.innerText||section.textContent||"").replace(/\s+/g," ").trim().slice(0,900);
           entries.push({title:heading.textContent.trim(),description:text.slice(0,260),keywords,path,url:path+"#"+encodeURIComponent(section.id)});
         });
-        doc.querySelectorAll("main h2,main h3,main h4").forEach(heading=>{
-          const parent=heading.closest("section[id],article[id]");if(parent)return;
-          const text=(heading.parentElement?.innerText||heading.textContent||"").replace(/\s+/g," ").trim().slice(0,650);
-          entries.push({title:heading.textContent.trim(),description:text.slice(0,240),keywords,path,url:path+(heading.id?"#"+encodeURIComponent(heading.id):"")});
+        // Index every meaningful section, heading, FAQ answer and content card — not only top-level page names.
+        doc.querySelectorAll("main h1,main h2,main h3,main h4,main summary").forEach(heading=>{
+          const section=heading.closest("section[id],article[id],[id].pillar-card,[id].solution-card");
+          const nearest=heading.closest("section,article,li,details")||heading.parentElement;
+          const text=(nearest?.innerText||nearest?.textContent||heading.textContent||"").replace(/\\s+/g," ").trim().slice(0,1000);
+          const title=(heading.textContent||"").replace(/\\s+/g," ").trim();
+          if(!title)return;
+          const anchor=heading.id?("#"+encodeURIComponent(heading.id)):(section?.id?"#"+encodeURIComponent(section.id):"");
+          entries.push({title,description:text.slice(0,360),keywords:(keywords+" "+text).slice(0,1200),path,url:path+anchor});
         });
+        // Index landing-page navigation, footer links, feature cards, buttons and other internal destinations.
+        doc.querySelectorAll("a[href],button").forEach(node=>{
+          const label=(node.innerText||node.getAttribute("aria-label")||node.getAttribute("title")||"").replace(/\\s+/g," ").trim();
+          if(!label)return;
+          const context=(node.closest("article,section,li,nav,footer")?.innerText||node.parentElement?.innerText||label).replace(/\\s+/g," ").trim().slice(0,900);
+          const raw=node.getAttribute("href");
+          let target=path;
+          if(raw){
+            try{
+              const resolved=new URL(raw,new URL(path,siteRoot));
+              if(resolved.origin!==siteRoot.origin||!resolved.pathname.startsWith(siteRoot.pathname))return;
+              target=resolved.pathname.slice(siteRoot.pathname.length)+(resolved.hash||"");
+              if(!target)target="index.html";
+            }catch{return;}
+          }
+          entries.push({title:label,description:context.slice(0,360),keywords:(keywords+" "+context+" "+label).slice(0,1400),path,url:target});
+        });
+        // Include complete page copy so exact feature wording and bilingual text can be found.
+        const mainText=(doc.querySelector("main")?.innerText||doc.body.innerText||"").replace(/\\s+/g," ").trim();
+        if(mainText)entries.push({title:title+" — complete page content",description:mainText.slice(0,700),keywords:(keywords+" "+mainText).slice(0,5000),path,url:path});
         return entries;
       }catch{return [{title,description:keywords,keywords,path,url:path}];}
     }));
