@@ -2764,3 +2764,25 @@ body.ec-standalone-studio .ec-live-frame[data-device=mobile]{width:min(390px,cal
 .ec-live-website :where(.ec-live-home-hero,.ec-live-page-heading,.ec-live-intro,.ec-live-card-section,.ec-live-about-panel,.ec-live-gallery-grid,.ec-live-pricing-grid,.ec-live-faq-panel,.ec-live-contact-layout,.ec-live-blog-grid,.ec-live-booking-form,.ec-live-journey){scroll-margin-top:115px}
 @media(max-width:600px){.ec-live-page-guide{padding:10px 13px}.ec-live-page-guide nav button{font-size:8px;padding:7px 9px;max-width:190px}}
 @media(prefers-reduced-motion:reduce){.ec-live-page-progress i{transition:none}}
+
+
+/* Industry-aware page workspaces: every secondary page carries category context. */
+.ec-live-website .ec-live-industry-workflow{max-width:1180px;margin:clamp(34px,5vw,72px) auto;padding:clamp(22px,4vw,42px);border:1px solid color-mix(in srgb,var(--live-accent,#176b45) 17%,white);border-radius:26px;background:linear-gradient(135deg,rgba(247,250,247,.97),rgba(235,243,237,.9));box-shadow:0 18px 48px rgba(24,48,31,.055)}
+.ec-live-industry-workflow-head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(190px,.65fr);gap:24px;align-items:start}
+.ec-live-industry-workflow-head>div:first-child>span{font-size:9px;font-weight:900;letter-spacing:.16em;color:var(--live-accent,#176b45)}
+.ec-live-industry-workflow-head h2{margin:10px 0;font-size:clamp(23px,3.4vw,38px);line-height:1.08;letter-spacing:-.05em}
+.ec-live-industry-workflow-head p{max-width:690px;margin:0;color:var(--live-muted,#68756c);font-size:12px;line-height:1.8}
+.ec-live-industry-workflow-context{display:grid;gap:6px;padding:17px;border:1px solid rgba(35,61,43,.1);border-radius:17px;background:rgba(255,255,255,.64)}
+.ec-live-industry-workflow-context small{margin-top:4px;font-size:8px;font-weight:900;letter-spacing:.14em;color:#7b887e}
+.ec-live-industry-workflow-context b{font-size:12px;line-height:1.5}
+.ec-live-industry-workflow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.ec-live-industry-workflow-grid article{min-width:0;padding:19px;border:1px solid rgba(35,61,43,.11);border-radius:17px;background:rgba(255,255,255,.76);box-shadow:0 8px 24px rgba(25,50,34,.035)}
+.ec-live-industry-workflow-grid article>span{font-size:8px;font-weight:900;letter-spacing:.12em;color:var(--live-accent,#176b45)}
+.ec-live-industry-workflow-grid article>b{display:block;margin:13px 0 7px;font-size:15px;line-height:1.35}
+.ec-live-industry-workflow-grid article>p{margin:0;color:var(--live-muted,#68756c);font-size:11px;line-height:1.7}
+.ec-live-industry-workflow-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;padding-top:17px;border-top:1px solid rgba(35,61,43,.1)}
+.ec-live-industry-workflow-foot>span{color:var(--live-muted,#68756c);font-size:10px;line-height:1.65}
+.ec-live-industry-workflow-foot button{flex:0 0 auto;padding:11px 16px;border:0;border-radius:999px;background:var(--live-accent,#176b45);color:#fff;font-size:10px;font-weight:850}
+.ec-live-website .ec-live-industry-workflow button{border-radius:999px}
+@media(max-width:760px){.ec-live-website .ec-live-industry-workflow{margin:28px 12px;padding:20px 16px}.ec-live-industry-workflow-head{grid-template-columns:1fr}.ec-live-industry-workflow-grid{grid-template-columns:1fr}.ec-live-industry-workflow-foot{align-items:flex-start;flex-direction:column}.ec-live-industry-workflow-foot button{width:100%}}
+@media(prefers-reduced-motion:no-preference){.ec-live-industry-workflow-grid article{transition:transform .2s ease,box-shadow .2s ease}.ec-live-industry-workflow-grid article:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(25,50,34,.08)}}
