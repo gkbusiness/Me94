@@ -1933,3 +1933,16 @@ body.ec-standalone-studio .ec-live-frame[data-device=mobile]{width:min(390px,cal
 #ecLiveClone .ec-preview-site-map-foot button{border:0;background:none;color:#fff;cursor:pointer}
 @media(max-width:760px){#ecLiveClone .ec-preview-capability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#ecLiveClone .ec-preview-capability-controls{grid-template-columns:1fr 1fr}#ecLiveClone .ec-preview-capability-controls>[data-capability-count]{grid-column:1/-1}#ecLiveClone .ec-preview-site-map nav{grid-template-columns:repeat(2,minmax(0,1fr))}#ecLiveClone .ec-preview-site-map-foot{flex-wrap:wrap}}
 @media(max-width:480px){#ecLiveClone .ec-preview-capability-grid{grid-template-columns:1fr}#ecLiveClone .ec-preview-capability-controls{grid-template-columns:1fr}#ecLiveClone .ec-preview-capability-foot{align-items:flex-start;flex-direction:column}#ecLiveClone .ec-preview-site-map nav{grid-template-columns:1fr}}
+
+
+/* RELEASE 24 — industry capability section retained inside the standalone editor preview */
+#ecLiveClone .ec-preview-capability-showcase{display:block!important;visibility:visible!important;width:100%;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;clear:both}
+#ecLiveClone .ec-preview-capability-card[hidden]{display:none!important}
+#ecLiveClone .ec-preview-capability-empty[hidden]{display:none!important}
+#ecLiveClone .ec-preview-capability-controls [data-capability-count]{align-self:end;padding:12px 10px;color:#647168;font-size:11px;font-weight:700}
+#ecLiveClone .ec-preview-site-map{display:block!important;visibility:visible!important;width:100%;height:auto!important;max-height:none!important;overflow:visible!important;clear:both}
+#ecLiveClone .ec-live-site-footer{display:block!important;visibility:visible!important;height:auto!important;max-height:none!important;overflow:visible!important}
+#ecLiveClone .ec-live-site-map nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+#ecLiveClone .ec-live-site-map nav button{display:grid;grid-template-columns:22px 1fr 12px;align-items:center;text-align:left;min-width:0}
+@media(max-width:760px){#ecLiveClone .ec-preview-capability-controls{grid-template-columns:1fr!important}#ecLiveClone .ec-preview-capability-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#ecLiveClone .ec-live-site-map nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){#ecLiveClone .ec-preview-capability-grid{grid-template-columns:1fr!important}#ecLiveClone .ec-live-site-map nav{grid-template-columns:1fr}}
