@@ -2748,3 +2748,19 @@ body.ec-standalone-studio .ec-live-frame[data-device=mobile]{width:min(390px,cal
 @media(max-width:760px){.ec-live-journey{margin:28px 12px 0;padding:20px 16px}.ec-live-journey-grid{grid-template-columns:1fr}.ec-live-journey-card{min-height:130px}.ec-live-journey-head{align-items:flex-start;flex-direction:column}.ec-live-journey-head>small{align-self:flex-start}.ec-live-website .ec-live-site-nav{align-items:flex-start}.ec-live-website .ec-live-site-nav nav{max-width:100%;padding:7px 0}.ec-live-website .ec-live-site-nav nav button{font-size:10px;padding:8px 11px}.ec-live-website .ec-live-gallery-grid{grid-template-columns:1fr 1fr;gap:9px}.ec-live-back-top{bottom:8px;margin-right:10px}}
 @media(max-width:420px){.ec-live-website .ec-live-gallery-grid{grid-template-columns:1fr}.ec-live-page-rail button{padding:8px 11px}.ec-live-journey-card{padding:16px}}
 @media(prefers-reduced-motion:reduce){.ec-live-journey-card,.ec-live-website .ec-live-gallery-grid img{transition:none}}
+
+
+/* Page guide and section-level navigation */
+.ec-live-page-guide{position:relative;z-index:8;padding:12px clamp(16px,3vw,38px) 13px;border-bottom:1px solid rgba(29,52,36,.08);background:rgba(250,252,250,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.ec-live-page-guide-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.ec-live-page-guide-meta span{font-size:8px;font-weight:900;letter-spacing:.16em;color:#758278}
+.ec-live-page-guide-meta b{font-size:9px;letter-spacing:.1em;color:var(--live-accent,#176b45)}
+.ec-live-page-progress{height:3px;overflow:hidden;border-radius:99px;background:rgba(33,60,41,.09)}
+.ec-live-page-progress i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--live-accent,#176b45),color-mix(in srgb,var(--live-accent,#176b45) 45%,white));transition:width .25s ease}
+.ec-live-page-guide nav{display:flex;gap:7px;overflow-x:auto;padding:9px 0 1px;scrollbar-width:thin}
+.ec-live-page-guide nav button{display:flex;align-items:center;gap:7px;flex:0 0 auto;max-width:230px;padding:7px 11px;border:1px solid rgba(34,57,41,.1);border-radius:999px;background:rgba(255,255,255,.82);font-size:9px;font-weight:750;color:#425247;white-space:nowrap}
+.ec-live-page-guide nav button span{font-size:8px;font-weight:900;color:var(--live-accent,#176b45)}
+.ec-live-page-guide nav button:hover{border-color:var(--live-accent,#176b45);background:#fff}
+.ec-live-website :where(.ec-live-home-hero,.ec-live-page-heading,.ec-live-intro,.ec-live-card-section,.ec-live-about-panel,.ec-live-gallery-grid,.ec-live-pricing-grid,.ec-live-faq-panel,.ec-live-contact-layout,.ec-live-blog-grid,.ec-live-booking-form,.ec-live-journey){scroll-margin-top:115px}
+@media(max-width:600px){.ec-live-page-guide{padding:10px 13px}.ec-live-page-guide nav button{font-size:8px;padding:7px 9px;max-width:190px}}
+@media(prefers-reduced-motion:reduce){.ec-live-page-progress i{transition:none}}
