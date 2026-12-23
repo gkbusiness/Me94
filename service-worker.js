@@ -1,6 +1,6 @@
 "use strict";
 // Previous cache generation retained in history: businessos-shell-v79
-const CACHE_NAME = "businessos-shell-v93";
+const CACHE_NAME = "businessos-shell-v94";
 const APP_SHELL = [
   "./",
   "./index.html",
