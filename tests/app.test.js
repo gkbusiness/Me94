@@ -518,3 +518,6 @@ test("All 24 review and quote presentation systems apply immediately in the stan
  assert.match(sw,/businessos-shell-v91/);
  assert.match(sw,/experience-live-studio\.css\?v=live-29/);
 });
+
+
+test("Website Experience Editor exposes advanced working design, content, layer, SEO and history controls",()=>{const studio=read("assets/experience-live-studio.js"),styles=read("assets/experience-live-studio.css"),page=read("experience-editor.html"),sw=read("service-worker.js");for(const token of ["data-editor-tab=\"advanced\"","buttonRadius","cardRadius","navLabels","footerText","formEmail","pricingTitle","galleryTitle","faqTitle","contactTitle","testimonialText","glassEnabled","backgroundEffect","customCss","customHtml","seoTitle","seoDescription","contrastMode","copy-style","paste-style","variation","version","restore-version","accessibility","move-up","hide-element","autosaveEnabled","safePreviewHtml","applyAdvancedPresentation"])assert.ok(studio.includes(token),"Missing advanced editor capability: "+token);assert.match(styles,/ec-live-selected-element/);assert.match(styles,/ec-live-user-embed/);assert.match(page,/experience-live-studio\.css\?v=live-30/);assert.match(page,/experience-live-studio\.js\?v=live-30/);assert.match(sw,/businessos-shell-v92/);});
