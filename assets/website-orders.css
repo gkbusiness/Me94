@@ -213,3 +213,38 @@
   .wo-grid{grid-template-columns:minmax(0,1fr)}
   .wo-side-column{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* Compact vertical rhythm: remove artificial empty viewport space */
+.wo-workspace{
+  min-height:0;
+  padding-top:clamp(24px,3vw,40px);
+  padding-bottom:clamp(24px,3vw,40px);
+}
+.wo-grid{
+  gap:clamp(12px,1.5vw,18px);
+}
+.wo-side-column{
+  gap:clamp(10px,1.2vw,14px);
+}
+.wo-section-heading{
+  margin-bottom:16px;
+}
+.wo-order-compass{
+  margin-bottom:14px;
+}
+.wo-orders-panel{
+  min-height:0;
+  padding:clamp(20px,2.5vw,34px);
+}
+.wo-request-panel{
+  min-height:0;
+}
+@media(max-width:850px){
+  .wo-workspace{min-height:0;padding-top:24px;padding-bottom:24px}
+  .wo-orders-panel{min-height:0;padding:22px 18px}
+}
+@media(max-width:650px){
+  .wo-workspace{padding-top:20px;padding-bottom:20px}
+  .wo-orders-panel{padding:20px 14px}
+}
