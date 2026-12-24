@@ -37,7 +37,7 @@ function repairMobileCategoryGrid(){
   const set=grid.querySelector(".ec-category-set");
   if(set)cards=[...set.querySelectorAll(".ec-category-card")];
  }
- if(cards.length)grid.replaceChildren(...cards);
+ if(cards.length&&cards.some(card=>card.parentElement!==grid))grid.replaceChildren(...cards);
  grid.hidden=false;
  grid.removeAttribute("hidden");
  grid.classList.add("ec-category-mobile-grid");
