@@ -343,3 +343,16 @@
     font-size:9px;
   }
 }
+
+
+/* Plain-language ordering guide */
+.wo-order-howto{margin:0 0 18px;padding:clamp(16px,2vw,22px);border:1px solid #dfe9dc;border-radius:14px;background:#f7faf5}
+.wo-order-howto-head>span{color:#648066;font-size:9px;font-weight:800;letter-spacing:.12em}
+.wo-order-howto h4{margin:6px 0 5px;color:#20372a;font-size:clamp(17px,2vw,21px);line-height:1.25}
+.wo-order-howto-head p,.wo-order-howto-foot{margin:0;color:#667268;font-size:12px;line-height:1.6}
+.wo-order-howto ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:15px 0 12px;padding:0;list-style:none}
+.wo-order-howto li{display:flex;flex-direction:column;gap:3px;min-width:0;padding:11px 12px;border:1px solid #e5ece2;border-radius:10px;background:#fff}
+.wo-order-howto li b{color:#2c4733;font-size:11px}
+.wo-order-howto li span{color:#748076;font-size:10px;line-height:1.5}
+.wo-order-howto-foot{padding-top:10px;border-top:1px solid #e2eade}
+@media(max-width:650px){.wo-order-howto{padding:15px;margin-bottom:14px}.wo-order-howto ol{grid-template-columns:1fr;gap:7px;margin:12px 0 10px}.wo-order-howto li{padding:10px}}
