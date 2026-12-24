@@ -193,51 +193,37 @@
 </div>
 <script>
 (function(){
- const overlay=document.getElementById("staffLoginOverlay"),form=document.getElementById("staffLoginBox"),input=document.getElementById("staffLoginPassword"),error=document.getElementById("staffLoginError");
- const close=()=>{overlay.classList.remove("is-open");form.reset();error.textContent="";};
- document.addEventListener("click",e=>{const link=e.target.closest("[data-staff-login]");if(!link)return;e.preventDefault();overlay.classList.add("is-open");setTimeout(()=>input.focus(),30);});
- document.getElementById("staffLoginCancel").addEventListener("click",close);
- overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
- document.addEventListener("keydown",e=>{if(e.key==="Escape"&&overlay.classList.contains("is-open"))close();});
- form.addEventListener("submit",e=>{e.preventDefault();if(input.value==="Sagar94"){location.href="staff-marketing-playbook.html";return;}error.textContent="Incorrect password. Please try again.";input.focus();input.select();});
-})();
-</script>
-<div id="ownerPricingLoginOverlay" role="dialog" aria-modal="true" aria-labelledby="ownerPricingLoginTitle" hidden>
- <form id="ownerPricingLoginForm">
-  <span class="opl-kicker">BUSINESSOS · OWNER ACCESS</span><h2 id="ownerPricingLoginTitle">Owner Pricing Control Center</h2>
-  <p>Pricing settings kholne ke liye owner password enter karein.</p>
-  <label for="ownerPricingPassword">Password</label><input id="ownerPricingPassword" type="password" autocomplete="current-password" required placeholder="Enter owner password">
-  <div class="opl-actions"><button type="submit">Unlock control center ↗</button><button type="button" id="ownerPricingCancel">Cancel</button></div><small id="ownerPricingError" role="status"></small>
- </form>
-</div>
-<style>
-#ownerPricingLoginOverlay[hidden]{display:none!important}#ownerPricingLoginOverlay{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:18px;background:#07130edb;backdrop-filter:blur(8px)}
-#ownerPricingLoginForm{width:min(100%,430px);padding:30px;background:#fff;border:1px solid #e3e9e4;border-radius:18px;box-shadow:0 28px 90px #0005;color:#1d3023}
-#ownerPricingLoginForm .opl-kicker{font-size:10px;font-weight:900;letter-spacing:.14em;color:#46744c}
-#ownerPricingLoginForm h2{font-size:25px;letter-spacing:-.045em;margin:12px 0 7px}
-#ownerPricingLoginForm p{font-size:13px;line-height:1.6;color:#718075;margin:0 0 20px}
-#ownerPricingLoginForm label{display:block;font-size:12px;font-weight:800;margin-bottom:7px}
-#ownerPricingPassword{width:100%;height:48px;border:1px solid #d4dfd5;border-radius:10px;padding:0 13px;font:inherit}
-.opl-actions{display:flex;gap:9px;margin-top:14px}.opl-actions button{flex:1;border:1px solid #244c30;border-radius:10px;padding:12px;background:#244c30;color:#fff;font-weight:800;cursor:pointer}.opl-actions button+button{background:#fff;color:#244c30}
-#ownerPricingError{display:block;min-height:18px;margin-top:10px;color:#b42318;font-size:11px}
-</style>
-<script>
-(()=>{
- const overlay=document.getElementById("ownerPricingLoginOverlay"),form=document.getElementById("ownerPricingLoginForm"),input=document.getElementById("ownerPricingPassword"),error=document.getElementById("ownerPricingError");
- if(!overlay||!form||!input||!error)return;
- const close=()=>{overlay.hidden=true;form.reset();error.textContent="";};
- document.addEventListener("click",e=>{const link=e.target.closest("[data-owner-pricing-login]");if(!link)return;e.preventDefault();overlay.hidden=false;input.focus();});
- document.getElementById("ownerPricingCancel").addEventListener("click",close);
- overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
- document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!overlay.hidden)close();});
- form.addEventListener("submit",async e=>{
-  e.preventDefault();
+ "use strict";
+ const staffOverlay=document.getElementById("staffLoginOverlay");
+ const staffForm=document.getElementById("staffLoginBox");
+ const staffInput=document.getElementById("staffLoginPassword");
+ const staffError=document.getElementById("staffLoginError");
+ const ownerOverlay=document.getElementById("ownerPricingLoginOverlay");
+ const ownerForm=document.getElementById("ownerPricingLoginForm");
+ const ownerInput=document.getElementById("ownerPricingPassword");
+ const ownerError=document.getElementById("ownerPricingError");
+ function openStaff(e){e.preventDefault();staffOverlay.classList.add("is-open");staffInput.focus();}
+ function closeStaff(){staffOverlay.classList.remove("is-open");staffForm.reset();staffError.textContent="";}
+ function openOwner(e){e.preventDefault();ownerOverlay.hidden=false;ownerInput.focus();}
+ function closeOwner(){ownerOverlay.hidden=true;ownerForm.reset();ownerError.textContent="";}
+ document.querySelectorAll("[data-staff-login]").forEach(el=>el.addEventListener("click",openStaff));
+ document.querySelectorAll("[data-owner-pricing-login]").forEach(el=>el.addEventListener("click",openOwner));
+ document.getElementById("staffLoginCancel").addEventListener("click",closeStaff);
+ document.getElementById("ownerPricingCancel").addEventListener("click",closeOwner);
+ staffOverlay.addEventListener("click",e=>{if(e.target===staffOverlay)closeStaff();});
+ ownerOverlay.addEventListener("click",e=>{if(e.target===ownerOverlay)closeOwner();});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeStaff();closeOwner();}});
+ staffForm.addEventListener("submit",e=>{e.preventDefault();if(staffInput.value==="Sagar94"){location.href="staff-marketing-playbook.html";return;}staffError.textContent="Incorrect password. Please try again.";staffInput.focus();staffInput.select();});
+ ownerForm.addEventListener("submit",async e=>{
+  e.preventDefault();ownerError.textContent="";
   try{
-   const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(input.value));
-   const hash=[...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,"0")).join("");
-   if(hash==="87419933524246d39cf18650f3808d158170a51786dade63b2c2a373c0c1e2e9"){sessionStorage.setItem("me94-owner-pricing-unlocked","1");location.href="owner-pricing.html";}
-   else{error.textContent="Password incorrect. Dobara try karein.";input.focus();input.select();}
-  }catch(err){error.textContent="Password check unavailable. Please open over HTTPS.";}
+   if(!window.crypto||!crypto.subtle)throw new Error("Secure check unavailable");
+   const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(ownerInput.value));
+   const hash=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,"0")).join("");
+   if(hash==="87419933524246d39cf18650f3808d158170a51786dade63b2c2a373c0c1e2e9"){
+    sessionStorage.setItem("me94-owner-pricing-unlocked","1");location.href="owner-pricing.html";
+   }else{ownerError.textContent="Password incorrect. Dobara try karein.";ownerInput.focus();ownerInput.select();}
+  }catch(err){ownerError.textContent="Password verification unavailable. Please open the HTTPS website.";}
  });
 })();
 </script></body></html>
