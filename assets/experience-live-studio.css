@@ -3462,3 +3462,21 @@ body.ec-standalone-studio #ecLiveFrame #ecLiveClone .ec-site-preview .ec-biz-ope
  body.ec-standalone-studio #ecLiveFrame #ecLiveClone .ec-site-preview .ec10-commerce-order-brief{grid-template-columns:1fr!important}
  body.ec-standalone-studio #ecLiveFrame #ecLiveClone .ec-site-preview .ec10-retail-order-flow ol{grid-template-columns:1fr 1fr!important}
 }
+
+
+/* Password confirmation dialog for preview export */
+.ec-export-password-backdrop{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:20px;background:rgba(12,22,17,.62);backdrop-filter:blur(7px)}
+.ec-export-password-backdrop[hidden]{display:none!important}
+.ec-export-password-dialog{position:relative;width:min(100%,440px);padding:30px;border:1px solid #e1e9e3;border-radius:18px;background:#fff;box-shadow:0 28px 90px rgba(0,0,0,.24);color:#203329;font-family:Inter,Arial,sans-serif}
+.ec-export-password-close{position:absolute;top:13px;right:14px;width:34px;height:34px;border:1px solid #e5ebe6;border-radius:9px;background:#f7faf7;color:#53645a;font-size:21px;cursor:pointer}
+.ec-export-password-kicker{color:#176b45;font-size:9px;font-weight:850;letter-spacing:.15em}
+.ec-export-password-dialog h2{margin:12px 38px 8px 0;color:#203329;font-size:24px;letter-spacing:-.04em}
+.ec-export-password-dialog>p{margin:0 0 22px;color:#68766d;font-size:12px;line-height:1.7}
+.ec-export-password-dialog form{display:grid;gap:9px}
+.ec-export-password-dialog label{color:#3d5044;font-size:10px;font-weight:800}
+.ec-export-password-dialog input{width:100%;height:46px;padding:0 13px;border:1px solid #dce6de;border-radius:9px;background:#fff;color:#24372b;font-size:14px;outline:none}
+.ec-export-password-dialog input:focus{border-color:#176b45;box-shadow:0 0 0 3px rgba(23,107,69,.12)}
+.ec-export-password-error{min-height:16px;margin:0;color:#bd3434;font-size:10px}
+.ec-export-password-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:5px}
+.ec-export-password-actions button{min-height:40px;padding:0 15px;border:1px solid #dce5de;border-radius:8px;background:#fff;color:#4b5e51;font-size:10px;font-weight:800;cursor:pointer}
+.ec-export-password-actions button[type=submit]{border-color:#176b45;background:#176b45;color:#fff}
