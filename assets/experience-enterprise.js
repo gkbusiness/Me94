@@ -23,6 +23,36 @@ function reveal(root=doc){
  });
 }
 reveal();
+/* Mobile category repair: remove the desktop marquee wrappers on narrow screens.
+   This keeps the original category buttons and click handlers, but makes them
+   direct grid children so mobile layout cannot depend on display:contents. */
+function repairMobileCategoryGrid(){
+ const grid=doc.getElementById("businessCategoryGrid");
+ if(!grid||body.dataset.ecView==="combinations"||body.dataset.ecView==="preview")return;
+ if(!window.matchMedia||!window.matchMedia("(max-width:680px)").matches)return;
+ const firstSet=grid.querySelector(".ec-category-set:not([aria-hidden='true'])");
+ if(firstSet){
+  const cards=[...firstSet.querySelectorAll(":scope > .ec-category-card")];
+  if(cards.length)grid.replaceChildren(...cards);
+ }
+ grid.hidden=false;
+ grid.style.setProperty("display","grid","important");
+ grid.style.setProperty("grid-template-columns","repeat(2,minmax(0,1fr))","important");
+ grid.style.setProperty("gap","9px","important");
+ grid.querySelectorAll(".ec-category-card").forEach(card=>{
+  if(observer)observer.unobserve(card);
+  card.classList.add("ecx-reveal","ecx-visible");
+  card.style.setProperty("display","flex","important");
+  card.style.setProperty("opacity","1","important");
+  card.style.setProperty("visibility","visible","important");
+  card.style.setProperty("transform","none","important");
+  card.style.setProperty("width","100%","important");
+  card.style.setProperty("min-width","0","important");
+  card.style.setProperty("flex-basis","auto","important");
+ });
+}
+repairMobileCategoryGrid();
+window.addEventListener("resize",repairMobileCategoryGrid,{passive:true});
 ["businessCategoryGrid","demoGrid","styleGrid","ecLabGrid"].forEach(id=>{
  const node=doc.getElementById(id);if(node&&"MutationObserver"in window)new MutationObserver(()=>reveal(node)).observe(node,{childList:true,subtree:true});
 });
