@@ -1,1 +1,85 @@
 .wo-pricing{margin:24px 0 20px;padding:19px;border:1px solid #dfe8dc;border-radius:14px;background:linear-gradient(145deg,#fbfdfb,#f5f8f3)}.wo-pricing-head{display:flex;justify-content:space-between;gap:15px;align-items:end;margin-bottom:16px}.wo-pricing-head h3{font:700 21px Manrope,Arial;letter-spacing:-.05em;margin:7px 0}.wo-pricing-head p{font-size:9px;line-height:1.65;color:#78867b;margin:0;max-width:560px}.wo-price-note{font-size:8px;color:#7a897d;border:1px solid #e1e9df;border-radius:99px;padding:7px 10px;white-space:nowrap}.wo-plan-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.wo-plan-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:13px 11px;border:1px solid #e0e8de;border-radius:10px;background:#fff;cursor:pointer;transition:.18s}.wo-plan-card:has(input:checked){border-color:#6d956e;box-shadow:0 0 0 2px #e3eee1;background:#fbfef9}.wo-plan-card input{position:absolute;right:10px;top:10px;accent-color:#315b3a}.wo-plan-tag{font-size:7px;letter-spacing:.12em;color:#7a927b;font-weight:800}.wo-plan-card>b{font:800 13px Manrope;margin:9px 0 5px;color:#2c4030}.wo-plan-card>strong{font:800 20px Manrope;letter-spacing:-.06em;color:#315b3a}.wo-plan-card>small{font-size:7px;color:#89958b;margin:3px 0 10px}.wo-plan-card ul{list-style:none;padding:9px 0 0;margin:0;border-top:1px solid #edf1eb;display:grid;gap:7px}.wo-plan-card li{font-size:7px;line-height:1.4;color:#6e7d71;padding-left:11px;position:relative}.wo-plan-card li:before{content:'✓';position:absolute;left:0;color:#6c916d;font-weight:800}.wo-plan-card em{font-size:7px;font-style:normal;color:#47734b;font-weight:800;margin-top:auto;padding-top:9px}.wo-pricing-lower{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}.wo-price-box{min-width:0;padding:15px;border:1px solid #e2e9e0;border-radius:11px;background:#fff}.wo-price-box-head{display:flex;justify-content:space-between;align-items:end;gap:8px;margin-bottom:12px}.wo-price-box h4{font:700 15px Manrope;margin:6px 0 0;letter-spacing:-.04em}.wo-price-box-head>small{font-size:7px;color:#919b92;text-align:right}.wo-extra-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.wo-extra-grid label,.wo-domain-options label{display:flex;align-items:center;gap:7px;min-width:0;padding:9px;border:1px solid #edf0ec;border-radius:8px;cursor:pointer}.wo-extra-grid label:has(input:checked),.wo-domain-options label:has(input:checked){border-color:#9ab79b;background:#f5f9f3}.wo-extra-grid input,.wo-domain-options input{accent-color:#315b3a;flex:0 0 auto}.wo-extra-grid label>span,.wo-domain-options label>span{flex:1;min-width:0}.wo-extra-grid b,.wo-extra-grid small,.wo-domain-options b,.wo-domain-options small{display:block}.wo-extra-grid b,.wo-domain-options b{font-size:8px;color:#3e5142}.wo-extra-grid small,.wo-domain-options small{font-size:7px;line-height:1.4;color:#8a968c;margin-top:3px}.wo-extra-grid strong,.wo-domain-options strong{font-size:8px;white-space:nowrap;color:#547459}.wo-domain-intro{font-size:8px;line-height:1.6;color:#77857a;margin:0 0 10px}.wo-domain-name{display:grid;gap:6px;font-size:8px;font-weight:800;color:#58685b;margin-bottom:10px}.wo-domain-name input{width:100%;border:1px solid #dfe7dd;border-radius:7px;padding:10px;font:10px Arial;color:#26392b}.wo-domain-options{display:grid;grid-template-columns:1fr 1fr;gap:6px}.wo-domain-options label{padding:7px}.wo-domain-options b{font-size:9px}.wo-domain-options strong{font-size:7px}.wo-domain-guide{margin-top:12px;padding:11px;border-radius:8px;background:#f6f9f5}.wo-domain-guide>b{font-size:8px}.wo-domain-guide ul{padding-left:15px;margin:7px 0 0;display:grid;gap:5px}.wo-domain-guide li{font-size:7px;line-height:1.5;color:#7c887e}.wo-domain-foot{font-size:7px;line-height:1.6;color:#929b93;margin:9px 0 0}.wo-estimate{display:grid;grid-template-columns:1fr auto;gap:5px 12px;align-items:center;margin-top:13px;padding:14px 16px;border:1px solid #cddfca;border-radius:10px;background:#eef5eb}.wo-estimate>div>span,.wo-estimate>div>small{display:block}.wo-estimate>div>span{font-size:8px;font-weight:900;letter-spacing:.1em;color:#58745b}.wo-estimate>div>small{font-size:7px;color:#849287;margin-top:4px}.wo-estimate>strong{font:800 23px Manrope;letter-spacing:-.05em;color:#2d5836}.wo-estimate>p{grid-column:1/-1;font-size:7px;line-height:1.5;color:#7e8c80;margin:3px 0 0}@media(max-width:900px){.wo-plan-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wo-pricing-lower{grid-template-columns:1fr}}@media(max-width:600px){.wo-pricing{padding:13px;margin:18px 0}.wo-pricing-head{align-items:flex-start;flex-direction:column}.wo-pricing-head h3{font-size:18px}.wo-plan-grid{grid-template-columns:1fr 1fr}.wo-plan-card{padding:11px 9px}.wo-plan-card>strong{font-size:18px}.wo-extra-grid,.wo-domain-options{grid-template-columns:1fr}.wo-price-box{padding:12px}.wo-price-box-head{align-items:flex-start;flex-direction:column}.wo-price-box-head>small{text-align:left}.wo-estimate>strong{font-size:20px}}
+/* Pricing planner refinement — additive layer */
+.wo-pricing{padding:clamp(16px,2.2vw,28px);border:1px solid #dce6da;border-radius:18px;background:linear-gradient(145deg,#fbfdfb 0%,#f4f8f2 100%);box-shadow:0 12px 34px rgba(33,57,37,.045);scroll-margin-top:24px}
+.wo-pricing-head{align-items:flex-start;gap:22px;margin-bottom:22px}
+.wo-pricing-head h3{font-size:clamp(22px,2.2vw,30px);line-height:1.12;letter-spacing:-.045em;color:#233b29}
+.wo-pricing-head p{font-size:13px;line-height:1.7;max-width:690px;color:#66776a}
+.wo-price-note{font-size:10px;line-height:1.45;white-space:normal;max-width:210px;text-align:center;background:#fff}
+.wo-plan-grid{gap:11px;align-items:stretch}
+.wo-plan-card{padding:16px 14px;border-radius:13px;border-color:#e0e8de;box-shadow:0 3px 12px rgba(25,48,31,.025)}
+.wo-plan-card:hover{transform:translateY(-3px);border-color:#a9c2a8;box-shadow:0 12px 25px rgba(31,61,37,.08)}
+.wo-plan-card:focus-within{outline:3px solid #b8d1b5;outline-offset:2px}
+.wo-plan-card:has(input:checked){border:1.5px solid #5f8c63;box-shadow:0 0 0 3px #e4efe1,0 12px 25px rgba(31,61,37,.07)}
+.wo-plan-tag{font-size:9px;letter-spacing:.13em}
+.wo-plan-card>b{font-size:16px;margin:13px 0 7px}
+.wo-plan-card>strong{font-size:clamp(22px,2vw,27px)}
+.wo-plan-card>small{font-size:10px;margin:5px 0 13px}
+.wo-plan-card ul{gap:9px;padding-top:12px}
+.wo-plan-card li{font-size:10px;line-height:1.5;padding-left:15px}
+.wo-plan-card li:before{font-size:11px}
+.wo-plan-card em{font-size:9px;line-height:1.4}
+.wo-pricing-lower{gap:14px;margin-top:16px}
+.wo-price-box{padding:clamp(14px,1.8vw,21px);border-radius:14px;box-shadow:0 4px 15px rgba(25,48,31,.025)}
+.wo-price-box h4{font-size:18px}
+.wo-price-box-head>small{font-size:10px;line-height:1.5}
+.wo-extra-grid{gap:9px}
+.wo-extra-grid label{padding:11px;border-radius:10px;min-height:66px}
+.wo-extra-grid label:hover,.wo-domain-options label:hover{border-color:#b6cbb3;background:#fbfdfb}
+.wo-extra-grid b{font-size:11px}
+.wo-extra-grid small{font-size:9px;line-height:1.45}
+.wo-extra-grid strong{font-size:10px}
+.wo-domain-intro{font-size:11px;line-height:1.75;color:#647467}
+.wo-domain-name{font-size:11px}
+.wo-domain-name input{font-size:13px;padding:12px;border-radius:9px}
+.wo-domain-options{gap:8px}
+.wo-domain-options label{padding:10px;border-radius:9px;min-height:57px}
+.wo-domain-options b{font-size:12px}
+.wo-domain-options small{font-size:9px}
+.wo-domain-options strong{font-size:10px}
+.wo-domain-guide{padding:14px;border:1px solid #e9efe7;border-radius:11px}
+.wo-domain-guide>b{font-size:11px}
+.wo-domain-guide ul{gap:8px}
+.wo-domain-guide li{font-size:10px;line-height:1.6}
+.wo-domain-foot{font-size:9px;line-height:1.65}
+.wo-pricing-insights{margin-top:16px;padding:18px;border:1px solid #dce8d9;border-radius:14px;background:#fff}
+.wo-pricing-insights-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.wo-pricing-insights-head h4{font-size:17px;letter-spacing:-.035em;margin:5px 0;color:#29412f}
+.wo-pricing-insights-head p{font-size:11px;line-height:1.5;color:#7c8a7e;margin:0}
+.wo-live-indicator{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #e1eae0;border-radius:99px;font-size:9px;font-weight:800;letter-spacing:.08em;color:#56745a;white-space:nowrap}
+.wo-live-indicator i{width:7px;height:7px;border-radius:50%;background:#5b9864;box-shadow:0 0 0 3px #e8f2e7}
+.wo-pricing-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.wo-pricing-metrics>div{padding:13px;border:1px solid #edf1eb;border-radius:10px;background:#fafcf9;min-width:0}
+.wo-pricing-metrics span,.wo-pricing-metrics b,.wo-pricing-metrics small{display:block}
+.wo-pricing-metrics span,.wo-pricing-selection>span{font-size:9px;letter-spacing:.1em;font-weight:900;color:#829084}
+.wo-pricing-metrics b{font-size:16px;color:#2e4c34;margin:7px 0 3px;overflow-wrap:anywhere}
+.wo-pricing-metrics small{font-size:10px;color:#7d8b7f}
+.wo-pricing-selection{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding:12px 14px;border-radius:10px;background:#f3f7f1}
+.wo-pricing-selection>strong{font-size:14px;color:#315b3a}
+.wo-pricing-selection>small{font-size:10px;color:#7d8b7f;margin-left:auto}
+.wo-estimate{margin-top:12px;padding:18px 20px;border-radius:13px;background:#eaf3e7;border-color:#cbdcc7}
+.wo-estimate>div>span{font-size:10px}
+.wo-estimate>div>small{font-size:10px;line-height:1.5}
+.wo-estimate>strong{font-size:clamp(25px,3vw,34px)}
+.wo-estimate>p{font-size:10px;line-height:1.65}
+@media(max-width:1100px){.wo-plan-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){
+ .wo-pricing{padding:14px;border-radius:14px}
+ .wo-pricing-head h3{font-size:22px}
+ .wo-pricing-head p{font-size:12px}
+ .wo-price-note{max-width:none;text-align:left}
+ .wo-plan-grid{grid-template-columns:1fr 1fr;gap:8px}
+ .wo-plan-card{padding:13px 11px}
+ .wo-plan-card>b{font-size:14px}
+ .wo-plan-card>strong{font-size:21px}
+ .wo-plan-card li{font-size:9px}
+ .wo-pricing-metrics{grid-template-columns:1fr 1fr}
+ .wo-pricing-metrics>div:last-child{grid-column:1/-1}
+ .wo-pricing-insights{padding:13px}
+ .wo-pricing-insights-head h4{font-size:15px}
+ .wo-pricing-selection>small{width:100%;margin-left:0}
+ .wo-extra-grid{grid-template-columns:1fr}
+ .wo-extra-grid label{min-height:58px}
+ .wo-domain-options{grid-template-columns:1fr 1fr}
+}
+@media(max-width:390px){.wo-plan-grid{grid-template-columns:1fr}.wo-pricing-metrics{grid-template-columns:1fr}.wo-pricing-metrics>div:last-child{grid-column:auto}.wo-pricing-insights-head{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.wo-plan-card:hover{transform:none}}
