@@ -48,16 +48,18 @@ function repairMobileCategoryGrid(){
  if(catalog&&body.dataset.ecView!=="combinations"&&body.dataset.ecView!=="preview"){
   catalog.hidden=false;catalog.removeAttribute("hidden");
   const heading=catalog.querySelector(".ec-category-heading");
-  if(heading){heading.hidden=false;heading.removeAttribute("hidden");}
+  if(heading){heading.hidden=false;heading.removeAttribute("hidden");force(heading,{display:"flex",visibility:"visible",opacity:"1",height:"auto","max-height":"none",overflow:"visible",color:"#183b2a"});}
+  force(catalog,{display:"block",visibility:"visible",opacity:"1",height:"auto","max-height":"none",overflow:"visible",position:"relative",transform:"none"});
  }
  grid.querySelectorAll(".ec-category-card").forEach(card=>{
   if(observer)observer.unobserve(card);
   card.classList.add("ec-reveal","ec-revealed","ecx-reveal","ecx-visible");
-  force(card,{display:"flex", "flex-direction":"column",opacity:"1",visibility:"visible",transform:"none",position:"relative",width:"100%","max-width":"100%","min-width":"0","min-height":"140px",height:"auto","flex-basis":"auto",margin:"0",padding:"0","box-sizing":"border-box"});
+  force(card,{display:"flex", "flex-direction":"column",opacity:"1",visibility:"visible",transform:"none",position:"relative",width:"100%","max-width":"100%","min-width":"0","min-height":"140px",height:"auto","flex-basis":"auto",margin:"0",padding:"0","box-sizing":"border-box",background:"#ffffff",color:"#183b2a","-webkit-text-fill-color":"#183b2a",border:"1px solid #dce8df","box-shadow":"0 4px 14px rgba(24,58,34,.08)",overflow:"visible"});
   const photo=card.querySelector(".ec-category-photo");
-  if(photo)force(photo,{display:"block",width:"100%",height:"78px","min-height":"78px","flex-basis":"78px",overflow:"hidden"});
+  if(photo)force(photo,{display:"block",width:"100%",height:"78px","min-height":"78px","flex-basis":"78px",overflow:"hidden",background:"linear-gradient(135deg,#e5efe8,#d5e4da)",opacity:"1",visibility:"visible"});
   const copy=card.querySelector(".ec-category-copy");
-  if(copy)force(copy,{display:"block",width:"100%",visibility:"visible",opacity:"1",padding:"9px","box-sizing":"border-box"});
+  if(copy)force(copy,{display:"block",width:"100%",visibility:"visible",opacity:"1",padding:"9px","box-sizing":"border-box",background:"#ffffff",color:"#183b2a","-webkit-text-fill-color":"#183b2a"});
+  card.querySelectorAll("b,small,i").forEach(node=>force(node,{display:"block",visibility:"visible",opacity:"1",color:node.tagName==="SMALL"?"#65766b":"#183b2a","-webkit-text-fill-color":node.tagName==="SMALL"?"#65766b":"#183b2a",fontSize:node.tagName==="B"?"11px":"9px",lineHeight:"1.4"}));
   const img=card.querySelector("img");
   if(img)force(img,{display:"block",width:"100%",height:"100%","object-fit":"cover",visibility:"visible",opacity:"1"});
  });
