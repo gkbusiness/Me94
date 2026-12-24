@@ -21,10 +21,12 @@ function update(){
  safeText($("#woMetricExtras"),extras.length+" selected");
  safeText($("#woMetricExtraCost"),money(extraTotal)+" additional");
  safeText($("#woMetricDomain"),domain?.value||"Not selected");
- safeText($("#woMetricDomainCost"),money(domainCost)+" / year");
+ safeText($("#woMetricDomainCost"),money(domainCost)+" / year"+(githubPages?" · optional custom domain":""));
  const name=$('[name="preferredDomain"]')?.value.trim()||"yourbrand";
- safeText($("#woDomainPreview"),name+(domain?.value||""));
- safeText($("#woSelectionNote"),extras.length?extras.length+" add-on(s) selected. Domain registration and renewal remain separate.":"Choose add-ons above if your project needs more capabilities.");
+ const githubPages=!!$('[name="githubPagesHosting"]')?.checked;
+ safeText($("#woDomainPreview"),githubPages?"username.github.io/project":name+(domain?.value||""));
+ safeText($("#woSelectionNote"),githubPages?"GitHub Pages hosting is free for eligible static sites. "+(domain?.value?("Optional custom domain: "+domain.value+" · "+money(domainCost)+"/year. "):"")+"See the usage restrictions before choosing it.":(extras.length?extras.length+" add-on(s) selected. Domain registration and renewal remain separate.":"Choose add-ons above if your project needs more capabilities."));
+
 }
 root.addEventListener("change",update);
 const domainName=$('[name="preferredDomain"]');
