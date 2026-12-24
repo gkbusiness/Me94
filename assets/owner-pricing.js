@@ -6,7 +6,7 @@ const labels={food:"Food & restaurants",retail:"Retail & stores",services:"Profe
 const descriptions={plans:"Website package · one-time",extras:"Optional add-on service",domains:"Domain extension estimate",categories:"Category starting-price reference"};
 const units={plans:"One-time starting price",extras:"Per selected service",domains:"Per year · annual estimate",categories:"Starting price · quote reference"};
 const clone=o=>JSON.parse(JSON.stringify(o));
-function normalise(source){const clean=clone(defaults);for(const group of Object.keys(defaults)){if(!source||!source[group]||typeof source[group]!=="object")continue;for(const k of Object.keys(defaults[group])){const n=Number(source[group][k]);if(Number.isFinite(n)&&n>=0)clean[group][k]=Math.round(n);}}return clean;}
+function normalise(source){const clean=clone(defaults);for(const group of Object.keys(defaults)){if(!source||!source[group]||typeof source[group]!=="object")continue;for(const k of Object.keys(defaults[group])){const n=Number(source[group][k]);if(Number.isFinite(n)&&n>=0)clean[group][k]=Math.round(n);}}const legacy={Essential:4999,Business:9999,Growth:19999,Professional:39999,Enterprise:79999};for(const [name,oldPrice] of Object.entries(legacy)){if(Number(source?.plans?.[name])===oldPrice)clean.plans[name]=defaults.plans[name];}return clean;}
 function load(){try{return normalise(JSON.parse(localStorage.getItem(key)||"{}"));}catch{return clone(defaults);}}
 let data=load(),savedSnapshot=JSON.stringify(data);
 const $=id=>document.getElementById(id);
