@@ -358,35 +358,7 @@
 @media(max-width:650px){.wo-order-howto{padding:15px;margin-bottom:14px}.wo-order-howto ol{grid-template-columns:1fr;gap:7px;margin:12px 0 10px}.wo-order-howto li{padding:10px}}
 
 
-/* Keep every order form section visible so customers can find and complete all fields */
-.wo-request-panel .wo-step-pane{
-  display:block!important;
-  visibility:visible!important;
-  opacity:1!important;
-  height:auto!important;
-  overflow:visible!important;
-  margin:0 0 22px!important;
-  padding:20px 0 22px!important;
-  border-bottom:1px solid #e8eee6;
-  animation:none!important;
-}
-.wo-request-panel .wo-step-pane:last-of-type{border-bottom:0}
-.wo-request-panel .wo-step-pane[data-step="0"]{padding-top:8px!important}
-.wo-request-panel .wo-step-pane[data-step="1"]::before,
-.wo-request-panel .wo-step-pane[data-step="2"]::before,
-.wo-request-panel .wo-step-pane[data-step="3"]::before{
-  display:block;
-  margin:0 0 14px;
-  color:#284b31;
-  font-size:17px;
-  font-weight:800;
-  letter-spacing:-.025em;
-}
-.wo-request-panel .wo-step-pane[data-step="1"]::before{content:"02 · Website goals & pages"}
-.wo-request-panel .wo-step-pane[data-step="2"]::before{content:"03 · Features & pricing"}
-.wo-request-panel .wo-step-pane[data-step="3"]::before{content:"04 · Contact & final review"}
-
-
+/* Keep the remaining order form sections visible. */
 /* Simple white order-page theme: transparent surfaces, clear readable sections */
 :root{--wo-paper:#fff;--wo-shadow:none}
 html,body{background:#fff!important}
