@@ -3916,3 +3916,43 @@ body.ec-category-options-open{overflow:hidden;}
 @media(prefers-reduced-motion:reduce){
   #sitePreview .ec10-retail-product,#sitePreview .ec-biz-operation-card{transition:none}
 }
+
+
+/* Mobile fix: expose the nested business-category cards as grid items.
+   Keep the desktop presentation and all original category buttons unchanged. */
+@media(max-width:680px){
+  #catalog #businessCategoryGrid{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-items:stretch;
+    gap:9px!important;
+    width:100%;
+    min-width:0;
+    overflow:visible!important;
+  }
+  #catalog #businessCategoryGrid .ec-category-marquee,
+  #catalog #businessCategoryGrid .ec-category-track,
+  #catalog #businessCategoryGrid .ec-category-set{
+    display:contents!important;
+  }
+  #catalog #businessCategoryGrid .ec-category-set[aria-hidden="true"]{
+    display:none!important;
+  }
+  #catalog #businessCategoryGrid .ec-category-card{
+    display:flex!important;
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    min-height:140px;
+    box-sizing:border-box;
+  }
+  #catalog #businessCategoryGrid .ec-category-photo,
+  #catalog #businessCategoryGrid .ec-category-copy{
+    min-width:0;
+  }
+}
+@media(max-width:360px){
+  #catalog #businessCategoryGrid{gap:7px!important}
+  #catalog #businessCategoryGrid .ec-category-card{min-height:132px}
+  #catalog #businessCategoryGrid .ec-category-copy{padding:8px}
+}
