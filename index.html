@@ -162,6 +162,7 @@
 <div class="footer-column"><h3>Organisation</h3><a href="#trust">Security &amp; trust</a><a href="platform/work-and-people.html">Administration</a><a href="#faq">FAQs</a><a href="README.md">Developer information</a><a href="https://github.com/gkbusiness/Me94">GitHub repository ↗</a><a href="https://github.com/gkbusiness/Me94/issues">Feedback &amp; issues ↗</a></div>
 </div>
 <div class="mega-footer-bottom"><a class="brand footer-brand" href="#home"><span class="brand-symbol">b<span>.</span></span><span>business<span class="brand-os">OS</span></span></a><span>© 2026 BusinessOS. All rights reserved.</span><div><a href="terms.html">Terms &amp; Conditions</a><a href="terms.html#domain-services">Domain &amp; hosting</a><a href="#trust">Privacy &amp; data principles</a><a href="#trust">Security</a><a href="#faq">Help &amp; FAQs</a></div><span>Built for business clarity.</span>
+<div class="owner-pricing-footer" style="max-width:1350px;margin:12px auto 0;display:flex;justify-content:flex-end;align-items:center;gap:12px;flex-wrap:wrap"><span style="font-size:10px;color:#afbeb2">OWNER CONTROL</span><a href="#owner-pricing-login" data-owner-pricing-login style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #ffffff45;border-radius:10px;color:#d5edbf;text-decoration:none;font-size:11px;font-weight:800">Owner Pricing Control Center ↗</a></div>
 <div class="staff-playbook-footer" style="max-width:1350px;margin:18px auto 0;padding-top:16px;border-top:1px solid #ffffff20;display:flex;justify-content:flex-end;align-items:center;gap:12px;flex-wrap:wrap"><span style="font-size:10px;color:#afbeb2">INTERNAL TEAM RESOURCE</span><a href="#staff-login" data-staff-login style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #ffffff45;border-radius:10px;color:#d5edbf;text-decoration:none;font-size:11px;font-weight:800">Staff Marketing &amp; Sales Playbook ↗</a></div>
 </div>
 </footer>
@@ -211,4 +212,30 @@
   error.textContent="Incorrect password. Please try again.";input.focus();input.select();
  });
 })();
-</script></body></html>
+<div id="ownerPricingLoginOverlay" role="dialog" aria-modal="true" aria-labelledby="ownerPricingLoginTitle" hidden>
+ <form id="ownerPricingLoginForm">
+  <span class="opl-kicker">BUSINESSOS · OWNER ACCESS</span><h2 id="ownerPricingLoginTitle">Owner Pricing Control Center</h2>
+  <p>Pricing settings kholne ke liye owner password enter karein.</p>
+  <label for="ownerPricingPassword">Password</label><input id="ownerPricingPassword" type="password" autocomplete="current-password" required placeholder="Enter owner password">
+  <div class="opl-actions"><button type="submit">Unlock control center ↗</button><button type="button" id="ownerPricingCancel">Cancel</button></div><small id="ownerPricingError" role="status"></small>
+ </form>
+</div>
+<style>
+#ownerPricingLoginOverlay[hidden]{display:none!important}#ownerPricingLoginOverlay{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:18px;background:#07130edb;backdrop-filter:blur(8px)}
+#ownerPricingLoginForm{width:min(100%,430px);padding:30px;background:#fff;border:1px solid #e3e9e4;border-radius:18px;box-shadow:0 28px 90px #0005;color:#1d3023}
+#ownerPricingLoginForm .opl-kicker{font-size:10px;font-weight:900;letter-spacing:.14em;color:#46744c}
+#ownerPricingLoginForm h2{font-size:25px;letter-spacing:-.045em;margin:12px 0 7px}
+#ownerPricingLoginForm p{font-size:13px;line-height:1.6;color:#718075;margin:0 0 20px}
+#ownerPricingLoginForm label{display:block;font-size:12px;font-weight:800;margin-bottom:7px}
+#ownerPricingPassword{width:100%;height:48px;border:1px solid #d4dfd5;border-radius:10px;padding:0 13px;font:inherit}
+.opl-actions{display:flex;gap:9px;margin-top:14px}.opl-actions button{flex:1;border:1px solid #244c30;border-radius:10px;padding:12px;background:#244c30;color:#fff;font-weight:800;cursor:pointer}.opl-actions button+button{background:#fff;color:#244c30}
+#ownerPricingError{display:block;min-height:18px;margin-top:10px;color:#b42318;font-size:11px}
+</style>
+<script>
+(()=>{const overlay=document.getElementById("ownerPricingLoginOverlay"),form=document.getElementById("ownerPricingLoginForm"),input=document.getElementById("ownerPricingPassword"),error=document.getElementById("ownerPricingError");if(!overlay)return;
+const close=()=>{overlay.hidden=true;form.reset();error.textContent="";};
+document.addEventListener("click",e=>{const link=e.target.closest("[data-owner-pricing-login]");if(!link)return;e.preventDefault();overlay.hidden=false;input.focus();});
+document.getElementById("ownerPricingCancel").addEventListener("click",close);overlay.addEventListener("click",e=>{if(e.target===overlay)close();});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!overlay.hidden)close();});
+form.addEventListener("submit",async e=>{e.preventDefault();const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(input.value));const hash=[...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,"0")).join("");if(hash==="87419933524246d39cf18650f3808d158170a51786dade63b2c2a373c0c1e2e9"){sessionStorage.setItem("me94-owner-pricing-unlocked","1");location.href="owner-pricing.html";}else{error.textContent="Password incorrect. Dobara try karein.";input.focus();input.select();}});
+})();
+</script></script></body></html>
