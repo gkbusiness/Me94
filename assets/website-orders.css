@@ -290,3 +290,56 @@
 @media(max-width:650px){
   .wo-hero{padding-top:8px!important;padding-bottom:18px!important}
 }
+
+
+/* Clear direct navigation to every existing order-form step */
+.wo-step-nav{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin:-7px 0 18px;
+}
+.wo-step-nav button{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  min-height:34px;
+  padding:7px 11px;
+  border:1px solid #e1e9df;
+  border-radius:9px;
+  background:#fff;
+  color:#657267;
+  font:700 10px "DM Sans",Arial,sans-serif;
+  cursor:pointer;
+}
+.wo-step-nav button span{
+  color:#8a9c8a;
+  font-size:9px;
+}
+.wo-step-nav button.is-active{
+  border-color:#8da88d;
+  background:#eff5ed;
+  color:#244a30;
+}
+.wo-step-nav button.is-complete{
+  border-color:#d5e3d3;
+  color:#315d39;
+}
+.wo-step-nav button:focus-visible{
+  outline:3px solid #9bb99b;
+  outline-offset:2px;
+}
+@media(max-width:650px){
+  .wo-step-nav{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:6px;
+    margin-bottom:14px;
+  }
+  .wo-step-nav button{
+    justify-content:flex-start;
+    min-width:0;
+    padding:8px;
+    font-size:9px;
+  }
+}
