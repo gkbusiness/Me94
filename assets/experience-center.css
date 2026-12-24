@@ -3918,41 +3918,83 @@ body.ec-category-options-open{overflow:hidden;}
 }
 
 
-/* Mobile fix: expose the nested business-category cards as grid items.
-   Keep the desktop presentation and all original category buttons unchanged. */
+/* Mobile category directory: use a real grid at every nested level.
+   The desktop marquee remains untouched. */
 @media(max-width:680px){
   #catalog #businessCategoryGrid{
-    display:grid!important;
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    align-items:stretch;
-    gap:9px!important;
-    width:100%;
-    min-width:0;
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    height:auto!important;
+    min-height:0!important;
     overflow:visible!important;
+    position:relative!important;
   }
   #catalog #businessCategoryGrid .ec-category-marquee,
-  #catalog #businessCategoryGrid .ec-category-track,
+  #catalog #businessCategoryGrid .ec-category-track{
+    display:block!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:visible!important;
+    position:static!important;
+    transform:none!important;
+    animation:none!important;
+  }
   #catalog #businessCategoryGrid .ec-category-set{
-    display:contents!important;
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-items:stretch!important;
+    gap:9px!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:visible!important;
+    position:static!important;
+    transform:none!important;
+    animation:none!important;
   }
   #catalog #businessCategoryGrid .ec-category-set[aria-hidden="true"]{
     display:none!important;
   }
   #catalog #businessCategoryGrid .ec-category-card{
     display:flex!important;
-    width:100%;
-    min-width:0;
-    max-width:100%;
-    min-height:140px;
-    box-sizing:border-box;
+    flex-direction:column!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    min-height:140px!important;
+    height:auto!important;
+    box-sizing:border-box!important;
+    visibility:visible!important;
+    opacity:1!important;
+    position:relative!important;
+    transform:none!important;
   }
-  #catalog #businessCategoryGrid .ec-category-photo,
+  #catalog #businessCategoryGrid .ec-category-photo{
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    height:78px!important;
+    flex:0 0 78px!important;
+  }
+  #catalog #businessCategoryGrid .ec-category-photo img{
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+  }
   #catalog #businessCategoryGrid .ec-category-copy{
-    min-width:0;
+    display:block!important;
+    min-width:0!important;
+    width:100%!important;
+    box-sizing:border-box!important;
   }
 }
 @media(max-width:360px){
-  #catalog #businessCategoryGrid{gap:7px!important}
-  #catalog #businessCategoryGrid .ec-category-card{min-height:132px}
-  #catalog #businessCategoryGrid .ec-category-copy{padding:8px}
+  #catalog #businessCategoryGrid .ec-category-set{gap:7px!important}
+  #catalog #businessCategoryGrid .ec-category-card{min-height:132px!important}
+  #catalog #businessCategoryGrid .ec-category-copy{padding:8px!important}
 }
