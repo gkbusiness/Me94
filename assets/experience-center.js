@@ -170,6 +170,12 @@ function renderCategories(){
   grid.innerHTML='<div class="ec-category-marquee"><div class="ec-category-track"><div class="ec-category-set">'+items+'</div><div class="ec-category-set" aria-hidden="true" inert>'+items+'</div></div></div>';
  }
 }
+const categoryMobileBreakpoint=window.matchMedia?window.matchMedia("(max-width:680px)"):null;
+if(categoryMobileBreakpoint){
+ const refreshCategoryLayout=()=>renderCategories();
+ if(categoryMobileBreakpoint.addEventListener)categoryMobileBreakpoint.addEventListener("change",refreshCategoryLayout);
+ else if(categoryMobileBreakpoint.addListener)categoryMobileBreakpoint.addListener(refreshCategoryLayout);
+}
 let variantPage=1;
 const variantsPerPage=24;
 function ensureVariantPagination(){
