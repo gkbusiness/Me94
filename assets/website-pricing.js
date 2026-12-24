@@ -1,1 +1,34 @@
-(()=>{"use strict";const root=document.querySelector("#websitePricing");if(!root)return;const $=s=>root.querySelector(s),money=n=>"₹"+Number(n||0).toLocaleString("en-IN");function update(){const plan=root.querySelector('input[name="websitePlan"]:checked'),extras=[...root.querySelectorAll('input[name="pricingExtras"]:checked')],domain=root.querySelector('input[name="domainExtension"]:checked');const base=Number(plan?.dataset.price||0),extraTotal=extras.reduce((n,x)=>n+Number(x.dataset.price||0),0),domainCost=Number(domain?.dataset.price||0),total=base+extraTotal;const names=extras.map(x=>x.value+" ("+money(x.dataset.price)+")");$("#woEstimateTotal").textContent=money(total);$("#woEstimateBreakdown").textContent=(plan?.value||"No package")+" · Add-ons "+money(extraTotal)+" · Domain "+money(domainCost)+"/year extra";root.querySelector('[name="packageEstimate"]').value=String(base);root.querySelector('[name="pricingExtrasSummary"]').value=names.join(", ");root.querySelector('[name="domainEstimate"]').value=String(domainCost);root.querySelector('[name="totalEstimate"]').value=String(total);root.querySelectorAll(".wo-plan-card").forEach(c=>c.classList.toggle("is-selected",!!c.querySelector("input:checked")));}root.addEventListener("change",update);root.querySelector('[name="preferredDomain"]').addEventListener("input",e=>{e.target.value=e.target.value.toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,63)});update();})();
+(()=>{"use strict";
+const root=document.querySelector("#websitePricing");if(!root)return;
+const $=s=>root.querySelector(s),money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+const safeText=(node,value)=>{if(node)node.textContent=value;};
+function update(){
+ const plan=root.querySelector('input[name="websitePlan"]:checked');
+ const extras=[...root.querySelectorAll('input[name="pricingExtras"]:checked')];
+ const domain=root.querySelector('input[name="domainExtension"]:checked');
+ const base=Number(plan?.dataset.price||0);
+ const extraTotal=extras.reduce((n,x)=>n+Number(x.dataset.price||0),0);
+ const domainCost=Number(domain?.dataset.price||0);
+ const total=base+extraTotal;
+ const names=extras.map(x=>x.value+" ("+money(x.dataset.price)+")");
+ safeText($("#woEstimateTotal"),money(total));
+ safeText($("#woEstimateBreakdown"),(plan?.value||"No package")+" · Add-ons "+money(extraTotal)+" · Domain "+money(domainCost)+"/year extra");
+ const fields={"[name=\"packageEstimate\"]":base,"[name=\"pricingExtrasSummary\"]":names.join(", "),"[name=\"domainEstimate\"]":domainCost,"[name=\"totalEstimate\"]":total};
+ Object.entries(fields).forEach(([selector,value])=>{const node=$(selector);if(node)node.value=String(value);});
+ root.querySelectorAll(".wo-plan-card").forEach(c=>c.classList.toggle("is-selected",!!c.querySelector("input:checked")));
+ safeText($("#woMetricPackage"),plan?.value||"Not selected");
+ safeText($("#woMetricBase"),money(base)+" one-time");
+ safeText($("#woMetricExtras"),extras.length+" selected");
+ safeText($("#woMetricExtraCost"),money(extraTotal)+" additional");
+ safeText($("#woMetricDomain"),domain?.value||"Not selected");
+ safeText($("#woMetricDomainCost"),money(domainCost)+" / year");
+ const name=$('[name="preferredDomain"]')?.value.trim()||"yourbrand";
+ safeText($("#woDomainPreview"),name+(domain?.value||""));
+ safeText($("#woSelectionNote"),extras.length?extras.length+" add-on(s) selected. Domain registration and renewal remain separate.":"Choose add-ons above if your project needs more capabilities.");
+}
+root.addEventListener("change",update);
+const domainName=$('[name="preferredDomain"]');
+if(domainName)domainName.addEventListener("input",()=>{const clean=domainName.value.toLowerCase().replace(/[^a-z0-9-]/g,"").replace(/--+/g,"-").replace(/^-+|-+$/g,"").slice(0,63);if(domainName.value!==clean)domainName.value=clean;update();});
+root.querySelectorAll('input[name="websitePlan"],input[name="domainExtension"],input[name="pricingExtras"]').forEach(input=>input.addEventListener("change",update));
+update();
+})();
