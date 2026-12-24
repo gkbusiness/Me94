@@ -198,3 +198,79 @@ body.ec-motion-off .ec-category-track,body.ec-motion-off .ec-category-photo img{
 .ec-category-set{display:flex;align-items:stretch;gap:12px;padding-right:12px}
 @keyframes ec-category-loop{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:620px){.ec-category-set{gap:9px;padding-right:9px}}
+
+
+/* Final mobile override: this stylesheet loads after experience-center.css. */
+@media(max-width:680px){
+  #catalog #businessCategoryGrid{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-items:stretch!important;
+    gap:9px!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    margin:14px 0 22px!important;
+    padding:0!important;
+    overflow:visible!important;
+    position:relative!important;
+    mask-image:none!important;
+    -webkit-mask-image:none!important;
+  }
+  #catalog #businessCategoryGrid .ec-category-marquee,
+  #catalog #businessCategoryGrid .ec-category-track{
+    display:contents!important;
+    width:auto!important;
+    height:auto!important;
+    min-height:0!important;
+    overflow:visible!important;
+    animation:none!important;
+    transform:none!important;
+    will-change:auto!important;
+    mask-image:none!important;
+    -webkit-mask-image:none!important;
+  }
+  #catalog #businessCategoryGrid .ec-category-set{
+    display:contents!important;
+    width:auto!important;
+    height:auto!important;
+    padding:0!important;
+    animation:none!important;
+    transform:none!important;
+  }
+  #catalog #businessCategoryGrid .ec-category-set[aria-hidden="true"]{display:none!important}
+  #catalog #businessCategoryGrid .ec-category-card{
+    display:flex!important;
+    flex-direction:column!important;
+    flex-basis:auto!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    min-height:140px!important;
+    height:auto!important;
+    padding:0!important;
+    margin:0!important;
+    visibility:visible!important;
+    opacity:1!important;
+    transform:none!important;
+    box-sizing:border-box!important;
+  }
+  #catalog #businessCategoryGrid .ec-category-photo{
+    display:block!important;
+    flex:0 0 78px!important;
+    width:100%!important;
+    height:78px!important;
+    min-width:0!important;
+  }
+  #catalog #businessCategoryGrid .ec-category-copy{
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    padding:9px!important;
+    box-sizing:border-box!important;
+  }
+}
+@media(max-width:360px){
+  #catalog #businessCategoryGrid{gap:7px!important}
+  #catalog #businessCategoryGrid .ec-category-card{min-height:132px!important}
+}
