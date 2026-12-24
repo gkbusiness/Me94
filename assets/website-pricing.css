@@ -96,3 +96,17 @@
 .wo-github-pages-note{margin:10px 0 0;padding:10px 11px;border-left:3px solid #d5a34a;border-radius:5px;background:#fff9ec;color:#796644;font-size:10px;line-height:1.6}
 .wo-github-pages-note a{color:#315b3a;font-weight:800;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:420px){.wo-github-pages-choice{align-items:flex-start;flex-wrap:wrap}.wo-github-pages-choice strong{margin-left:24px}}
+
+
+/* Match the order page's clean white, transparent-card presentation */
+.wo-pricing,.wo-plan-card,.wo-price-box,.wo-pricing-insights,
+.wo-pricing-metrics>div,.wo-estimate,.wo-github-pages-option{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.wo-plan-card,.wo-price-box,.wo-pricing-insights,.wo-pricing-metrics>div,
+.wo-estimate,.wo-github-pages-option{border-color:#e5e9e5!important}
+.wo-plan-card:has(input:checked){background:#f7faf7!important;box-shadow:none!important}
+.wo-extra-grid label,.wo-domain-options label{background:transparent!important;box-shadow:none!important}
+.wo-extra-grid label:has(input:checked),.wo-domain-options label:has(input:checked){background:#f7faf7!important}
+.wo-domain-guide,.wo-pricing-selection{background:transparent!important;border:1px solid #e5e9e5}
