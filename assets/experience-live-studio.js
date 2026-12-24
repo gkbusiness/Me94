@@ -587,5 +587,6 @@ overlay.addEventListener("click",e=>{
 
 overlay.addEventListener("submit",e=>{if(!e.target.matches("[data-export-form]"))return;e.preventDefault();const input=e.target.querySelector("#ecExportPasswordInput"),error=e.target.querySelector(".ec-export-password-error");if(input.value!=="Gangaram94"){error.textContent="Incorrect password. Please try again.";input.value="";input.focus();return;}closeExportPassword();performExportPreview();},true);
 overlay.addEventListener("click",e=>{if(e.target.closest("[data-export-cancel]")||e.target.matches("#ecExportPasswordModal"))closeExportPassword();},true);
+document.addEventListener("click",e=>{const exportButton=e.target.closest('button[data-action="export"],button[data-export-preview]');if(!exportButton||!overlay.contains(exportButton))return;e.preventDefault();e.stopImmediatePropagation();openExportPassword();},true);
 if(standalone&&standalonePayload&&standalonePayload.pages&&standalonePayload.pages.length)open();
 })();
