@@ -1,6 +1,8 @@
 (()=>{"use strict";
 const root=document.querySelector("#websitePricing");if(!root)return;
 const saved=(()=>{try{return JSON.parse(localStorage.getItem("me94-owner-pricing")||"{}")}catch{return {}}})();
+const legacyPlans={Essential:4999,Business:9999,Growth:19999,Professional:39999,Enterprise:79999},currentPlans={Essential:1999,Business:3999,Growth:6999,Professional:11999,Enterprise:24999};
+if(saved.plans&&typeof saved.plans==="object")for(const [name,oldPrice] of Object.entries(legacyPlans)){if(Number(saved.plans[name])===oldPrice)saved.plans[name]=currentPlans[name];}
 const apply=(selector,key)=>{root.querySelectorAll(selector).forEach(node=>{if(saved[key]&&saved[key][node.value]!=null){node.dataset.price=String(saved[key][node.value]);const strong=node.closest("label")?.querySelector("strong");if(strong)strong.textContent=(selector.includes("domainExtension")?"₹"+Number(saved[key][node.value]).toLocaleString("en-IN")+"/yr*":"+"+("₹"+Number(saved[key][node.value]).toLocaleString("en-IN"))+(node.value.includes("maintenance")?"/mo":""));const planPrice=node.closest(".wo-plan-card")?.querySelector(":scope > strong");if(planPrice)planPrice.textContent="₹"+Number(saved[key][node.value]).toLocaleString("en-IN")+(node.value==="Enterprise"?"+":"");}})};
 apply('input[name="websitePlan"]',"plans");apply('input[name="pricingExtras"]',"extras");apply('input[name="domainExtension"]',"domains");
 const $=s=>root.querySelector(s),money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
