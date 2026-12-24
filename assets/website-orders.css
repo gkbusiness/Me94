@@ -271,3 +271,22 @@
     align-content:start;
   }
 }
+
+
+/* Hard override for the mobile first-fold whitespace above the hero content */
+@media(max-width:850px){
+  main.wo-shell{padding-top:0!important;margin-top:0!important}
+  .wo-hero{
+    min-height:0!important;
+    height:auto!important;
+    margin-top:0!important;
+    padding-top:12px!important;
+    padding-bottom:20px!important;
+    align-items:start!important;
+    align-content:start!important;
+  }
+  .wo-hero-copy{margin-top:0!important;padding-top:0!important}
+}
+@media(max-width:650px){
+  .wo-hero{padding-top:8px!important;padding-bottom:18px!important}
+}
