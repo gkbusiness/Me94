@@ -184,3 +184,32 @@
   .wo-order-list{grid-template-columns:1fr}
   .wo-footer{padding-left:16px;padding-right:16px}
 }
+
+
+/* Full-width stacked order form and information — preserve all existing content */
+.wo-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  width:100%;
+  align-items:stretch;
+  gap:clamp(20px,2.5vw,34px);
+}
+.wo-request-panel{
+  width:100%;
+  min-width:0;
+}
+.wo-side-column{
+  width:100%;
+  min-width:0;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:clamp(14px,1.8vw,22px);
+}
+.wo-side-column > *{
+  width:100%;
+  min-width:0;
+}
+@media(max-width:850px){
+  .wo-grid{grid-template-columns:minmax(0,1fr)}
+  .wo-side-column{grid-template-columns:minmax(0,1fr)}
+}
