@@ -248,3 +248,26 @@
   .wo-workspace{padding-top:20px;padding-bottom:20px}
   .wo-orders-panel{padding:20px 14px}
 }
+
+
+/* Remove oversized blank space above the order-page hero */
+.wo-hero{
+  min-height:0;
+  align-content:start;
+}
+@media(max-width:850px){
+  .wo-hero{
+    min-height:0;
+    padding-top:clamp(16px,3vw,26px);
+    padding-bottom:clamp(20px,3vw,30px);
+    align-content:start;
+  }
+}
+@media(max-width:650px){
+  .wo-hero{
+    min-height:0;
+    padding-top:16px;
+    padding-bottom:22px;
+    align-content:start;
+  }
+}
