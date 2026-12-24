@@ -30,29 +30,52 @@ function repairMobileCategoryGrid(){
  const grid=doc.getElementById("businessCategoryGrid");
  if(!grid||body.dataset.ecView==="combinations"||body.dataset.ecView==="preview")return;
  if(!window.matchMedia||!window.matchMedia("(max-width:680px)").matches)return;
- const firstSet=grid.querySelector(".ec-category-set:not([aria-hidden='true'])");
- if(firstSet){
-  const cards=[...firstSet.querySelectorAll(":scope > .ec-category-card")];
-  if(cards.length)grid.replaceChildren(...cards);
+ /* Select only the first real category set; the second desktop set is a
+    decorative marquee duplicate and must never be the mobile source. */
+ let cards=[...grid.querySelectorAll(".ec-category-card")].filter(card=>!card.closest(".ec-category-set[aria-hidden='true']"));
+ if(!cards.length){
+  const set=grid.querySelector(".ec-category-set");
+  if(set)cards=[...set.querySelectorAll(".ec-category-card")];
  }
+ if(cards.length)grid.replaceChildren(...cards);
  grid.hidden=false;
- grid.style.setProperty("display","grid","important");
- grid.style.setProperty("grid-template-columns","repeat(2,minmax(0,1fr))","important");
- grid.style.setProperty("gap","9px","important");
+ grid.removeAttribute("hidden");
+ grid.classList.add("ec-category-mobile-grid");
+ const force=(node,styles)=>Object.entries(styles).forEach(([key,value])=>node.style.setProperty(key,value,"important"));
+ force(grid,{display:"grid","grid-template-columns":"repeat(2,minmax(0,1fr))",gap:"9px",width:"100%",height:"auto","min-height":"1px",overflow:"visible",position:"relative",visibility:"visible",opacity:"1",transform:"none",margin:"14px 0 22px",padding:"0"});
+ /* Reveal the catalog branch too, in case a previous flow state left it hidden. */
+ const catalog=doc.getElementById("catalog");
+ if(catalog&&body.dataset.ecView!=="combinations"&&body.dataset.ecView!=="preview"){
+  catalog.hidden=false;catalog.removeAttribute("hidden");
+  const heading=catalog.querySelector(".ec-category-heading");
+  if(heading){heading.hidden=false;heading.removeAttribute("hidden");}
+ }
  grid.querySelectorAll(".ec-category-card").forEach(card=>{
   if(observer)observer.unobserve(card);
   card.classList.add("ecx-reveal","ecx-visible");
-  card.style.setProperty("display","flex","important");
-  card.style.setProperty("opacity","1","important");
-  card.style.setProperty("visibility","visible","important");
-  card.style.setProperty("transform","none","important");
-  card.style.setProperty("width","100%","important");
-  card.style.setProperty("min-width","0","important");
-  card.style.setProperty("flex-basis","auto","important");
+  force(card,{display:"flex", "flex-direction":"column",opacity:"1",visibility:"visible",transform:"none",position:"relative",width:"100%","max-width":"100%","min-width":"0","min-height":"140px",height:"auto","flex-basis":"auto",margin:"0",padding:"0","box-sizing":"border-box"});
+  const photo=card.querySelector(".ec-category-photo");
+  if(photo)force(photo,{display:"block",width:"100%",height:"78px","min-height":"78px","flex-basis":"78px",overflow:"hidden"});
+  const copy=card.querySelector(".ec-category-copy");
+  if(copy)force(copy,{display:"block",width:"100%",visibility:"visible",opacity:"1",padding:"9px","box-sizing":"border-box"});
+  const img=card.querySelector("img");
+  if(img)force(img,{display:"block",width:"100%",height:"100%","object-fit":"cover",visibility:"visible",opacity:"1"});
  });
 }
+
 repairMobileCategoryGrid();
 window.addEventListener("resize",repairMobileCategoryGrid,{passive:true});
+/* Re-apply after the core renderer, language updates, or late DOM mutations. */
+const categoryGridNode=doc.getElementById("businessCategoryGrid");
+if(categoryGridNode&&"MutationObserver"in window){
+ let categoryRepairQueued=false;
+ new MutationObserver(()=>{
+  if(categoryRepairQueued)return;
+  categoryRepairQueued=true;
+  requestAnimationFrame(()=>{categoryRepairQueued=false;repairMobileCategoryGrid();});
+ }).observe(categoryGridNode,{childList:true,subtree:true});
+}
+window.addEventListener("load",repairMobileCategoryGrid,{once:true});
 ["businessCategoryGrid","demoGrid","styleGrid","ecLabGrid"].forEach(id=>{
  const node=doc.getElementById(id);if(node&&"MutationObserver"in window)new MutationObserver(()=>reveal(node)).observe(node,{childList:true,subtree:true});
 });
