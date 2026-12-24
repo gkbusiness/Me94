@@ -385,3 +385,45 @@
 .wo-request-panel .wo-step-pane[data-step="1"]::before{content:"02 · Website goals & pages"}
 .wo-request-panel .wo-step-pane[data-step="2"]::before{content:"03 · Features & pricing"}
 .wo-request-panel .wo-step-pane[data-step="3"]::before{content:"04 · Contact & final review"}
+
+
+/* Simple white order-page theme: transparent surfaces, clear readable sections */
+:root{--wo-paper:#fff;--wo-shadow:none}
+html,body{background:#fff!important}
+.wo-shell,.wo-workspace,.wo-orders-panel{background:#fff!important}
+.wo-hero-art,.wo-panel,.wo-request-panel,.wo-side-card,.wo-scope-card,
+.wo-contact-strip article,.wo-order-compass,.wo-order-card,
+.wo-project-summary>div,.wo-order-howto,.wo-order-howto li,
+.wo-demo-attachment,.wo-pricing,.wo-price-box,.wo-pricing-insights,
+.wo-plan-card,.wo-extra-grid label,.wo-domain-options label,
+.wo-pricing-metrics>div,.wo-review,.wo-review-head,.wo-estimate,
+.wo-security,.wo-direct-send,.wo-github-pages-option{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.wo-hero-art{border-color:#e7ebe6}
+.wo-panel,.wo-request-panel,.wo-side-card,.wo-scope-card,.wo-order-compass,
+.wo-orders-panel,.wo-order-card,.wo-order-howto,.wo-pricing,.wo-price-box,
+.wo-pricing-insights,.wo-review,.wo-security,.wo-direct-send{
+  border-color:#e5e9e5!important;
+}
+.wo-connect,.wo-help-card{background:#fff!important;box-shadow:none!important}
+.wo-order-howto li,.wo-plan-card,.wo-extra-grid label,.wo-domain-options label{
+  border-color:#e7ebe6!important;
+}
+.wo-plan-card:has(input:checked),.wo-extra-grid label:has(input:checked),
+.wo-domain-options label:has(input:checked),.wo-feature:has(input:checked),
+.wo-check-grid label:has(input:checked){
+  background:#f7faf7!important;box-shadow:none!important;
+}
+.wo-wizard-actions{background:#fff!important;backdrop-filter:none!important;box-shadow:none!important}
+.wo-pricing-selection{background:transparent!important;border:1px solid #e5e9e5}
+.wo-estimate{background:#fff!important;border-color:#dfe6de!important}
+.wo-order-compass{background:#fff!important}
+.wo-compass-steps>div{background:transparent!important}
+.wo-contact-strip article{background:transparent!important}
+.wo-github-pages-note{background:#fff!important}
+.wo-help-card{color:#26382b!important;border:1px solid #e5e9e5!important}
+.wo-help-card>span,.wo-help-card p{color:#68766d!important}
+.wo-help-card>b{color:#26382b!important}
+.wo-help-card>a{color:#315b3a!important}
