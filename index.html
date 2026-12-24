@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="assets/landing.css?v=ui-refresh-1"><script src="assets/landing.js?v=ui-refresh-1" defer></script>
 <link rel="stylesheet" href="assets/ui-polish.css?v=ui-refresh-1">
 <link rel="stylesheet" href="assets/universal-search.css?v=search-4"><script src="assets/universal-search.js?v=search-5" defer></script>
-<link rel="stylesheet" href="assets/design-system-refinement.css?v=1"><script src="assets/design-motion.js?v=1" defer></script></head>
+<link rel="stylesheet" href="assets/design-system-refinement.css?v=1"><script src="assets/design-motion.js?v=1" defer></script><link rel="stylesheet" href="assets/show-password.css?v=1"><script src="assets/show-password.js?v=1" defer></script></head>
 <body>
 <div class="scroll-progress" aria-hidden="true"><span></span></div>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -186,7 +186,7 @@
   <h2 id="staffLoginTitle">Staff Playbook Login</h2>
   <p>इस internal team resource को खोलने के लिए password दर्ज करें।</p>
   <label for="staffLoginPassword">Password</label>
-  <input id="staffLoginPassword" type="password" autocomplete="current-password" placeholder="Enter staff password" required>
+  <div class="password-field"><input id="staffLoginPassword" type="password" autocomplete="current-password" placeholder="Enter staff password" required><button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false">Show</button></div>
   <div class="staff-login-actions"><button type="submit">Login &amp; Continue</button><button class="secondary" type="button" id="staffLoginCancel">Cancel</button></div>
   <div id="staffLoginError" role="status" aria-live="polite"></div>
  </form>
@@ -195,7 +195,7 @@
  <form id="ownerPricingLoginForm">
   <span class="opl-kicker">BUSINESSOS · OWNER ACCESS</span><h2 id="ownerPricingLoginTitle">Owner Pricing Control Center</h2>
   <p>Pricing settings kholne ke liye owner password enter karein.</p>
-  <label for="ownerPricingPassword">Password</label><input id="ownerPricingPassword" type="password" autocomplete="current-password" required placeholder="Enter owner password">
+  <label for="ownerPricingPassword">Password</label><div class="password-field"><input id="ownerPricingPassword" type="password" autocomplete="current-password" required placeholder="Enter owner password"><button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false">Show</button></div>
   <div class="opl-actions"><button type="submit">Unlock control center ↗</button><button type="button" id="ownerPricingCancel">Cancel</button></div><small id="ownerPricingError" role="status"></small>
  </form>
 </div>
