@@ -52,7 +52,7 @@ function repairMobileCategoryGrid(){
  }
  grid.querySelectorAll(".ec-category-card").forEach(card=>{
   if(observer)observer.unobserve(card);
-  card.classList.add("ecx-reveal","ecx-visible");
+  card.classList.add("ec-reveal","ec-revealed","ecx-reveal","ecx-visible");
   force(card,{display:"flex", "flex-direction":"column",opacity:"1",visibility:"visible",transform:"none",position:"relative",width:"100%","max-width":"100%","min-width":"0","min-height":"140px",height:"auto","flex-basis":"auto",margin:"0",padding:"0","box-sizing":"border-box"});
   const photo=card.querySelector(".ec-category-photo");
   if(photo)force(photo,{display:"block",width:"100%",height:"78px","min-height":"78px","flex-basis":"78px",overflow:"hidden"});
