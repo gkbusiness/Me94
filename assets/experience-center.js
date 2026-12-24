@@ -155,7 +155,21 @@ function art(d,variant){
  if(!variant)return '<div class="ec-card-art" style="--art-bg:'+soft+';--art-accent:'+accent+'">'+img(0,'ec-card-photo')+'<div class="ec-card-photo-shade"></div><span class="ec-art-label">'+label+'</span></div>';
  return '<div class="ec-card-art ec-card-art-variant ec-look-'+look+'" data-look="'+look+'" data-category="'+esc(d.id)+'" data-variation="'+(profile?profile.id:"base")+'" style="--art-bg:'+soft+';--art-accent:'+(profile?esc(profile.accent):accent)+';--art-seed:'+seed+';'+variationStyle+'">'+(compositions[look]||compositions.editorial)+'<span class="ec-art-label">'+label+'</span></div>';
 }
-function renderCategories(){const all='<button class="ec-category-card ec-category-all" type="button" data-business-type="all" aria-pressed="'+(businessType==="all")+'"><span class="ec-category-photo ec-category-all-art"><span>✦</span><small>43 INDUSTRIES</small></span><span class="ec-category-copy"><b>All business types</b><small>Explore every starter category</small></span></button>';const cards=demos.map(d=>'<button class="ec-category-card" type="button" data-business-type="'+d.id+'" aria-pressed="'+(businessType===d.id)+'"><span class="ec-category-photo"><img src="'+photoUrl((photoSets[d.id]||photoSets.agency).hero,480)+'" alt="" loading="lazy" decoding="async"><i>'+(categoryIcons[d.id]||"◇")+'</i></span><span class="ec-category-copy"><b>'+esc(d.name)+'</b><small>'+esc(d.label)+'</small></span></button>').join("");const items=all+cards;$("businessCategoryGrid").innerHTML='<div class="ec-category-marquee"><div class="ec-category-track"><div class="ec-category-set">'+items+'</div><div class="ec-category-set" aria-hidden="true" inert>'+items+'</div></div></div>'}
+function renderCategories(){
+ const all='<button class="ec-category-card ec-category-all" type="button" data-business-type="all" aria-pressed="'+(businessType==="all")+'"><span class="ec-category-photo ec-category-all-art"><span>✦</span><small>43 INDUSTRIES</small></span><span class="ec-category-copy"><b>All business types</b><small>Explore every starter category</small></span></button>';
+ const cards=demos.map(d=>'<button class="ec-category-card" type="button" data-business-type="'+d.id+'" aria-pressed="'+(businessType===d.id)+'"><span class="ec-category-photo"><img src="'+photoUrl((photoSets[d.id]||photoSets.agency).hero,480)+'" alt="" loading="lazy" decoding="async"><i>'+(categoryIcons[d.id]||"◇")+'</i></span><span class="ec-category-copy"><b>'+esc(d.name)+'</b><small>'+esc(d.label)+'</small></span></button>').join("");
+ const items=all+cards;
+ const grid=$("businessCategoryGrid");
+ /* Mobile receives real grid children, not nested marquee/flex wrappers.
+    Desktop keeps the original animated marquee presentation. */
+ if(window.matchMedia&&window.matchMedia("(max-width:680px)").matches){
+  grid.innerHTML=items;
+  grid.classList.add("ec-category-mobile-grid");
+ }else{
+  grid.classList.remove("ec-category-mobile-grid");
+  grid.innerHTML='<div class="ec-category-marquee"><div class="ec-category-track"><div class="ec-category-set">'+items+'</div><div class="ec-category-set" aria-hidden="true" inert>'+items+'</div></div></div>';
+ }
+}
 let variantPage=1;
 const variantsPerPage=24;
 function ensureVariantPagination(){
