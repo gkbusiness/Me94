@@ -13,6 +13,7 @@ import { fileURLToPath } from "node:url";
 import { registerBusinessRoutes } from "./business-routes.js";
 import { registerWebsiteOrderRoutes, registerRazorpayWebhook } from "./website-orders.js";
 import { registerPortalRoutes } from "./portal-routes.js";
+import { registerAcquisitionRoutes } from "./acquisition-routes.js";
 
 const { Pool } = pg;
 const app = express();
@@ -108,6 +109,7 @@ async function requireMembership(req, res, next) {
 registerPortalRoutes(app, { pool, requireAuth, requireMembership, limitAuth });
 registerBusinessRoutes(app, { pool, requireAuth, requireMembership });
 registerWebsiteOrderRoutes(app, { pool, requireAuth, requireMembership });
+registerAcquisitionRoutes(app, { pool, requireAuth, requireMembership });
 // Serve the product UI and API from one origin in production.
 app.use("/assets", express.static(path.join(REPOSITORY_ROOT, "assets"), {
   fallthrough: false,
