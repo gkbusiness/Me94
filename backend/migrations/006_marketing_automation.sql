@@ -42,6 +42,7 @@ CREATE TABLE IF NOT EXISTS marketing_prospects (
   last_contacted_at timestamptz,
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now(),
+  UNIQUE (id, organization_id),
   UNIQUE (organization_id, source, source_record_id)
 );
 
@@ -78,6 +79,7 @@ CREATE TABLE IF NOT EXISTS marketing_proposals (
     CHECK (status IN ('draft','ready','sent','accepted','rejected','expired')),
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now(),
+  UNIQUE (id, organization_id),
   FOREIGN KEY (prospect_id, organization_id)
     REFERENCES marketing_prospects(id, organization_id) ON DELETE CASCADE
 );
@@ -120,6 +122,7 @@ CREATE TABLE IF NOT EXISTS marketing_conversations (
   intent text NOT NULL DEFAULT 'unclassified'
     CHECK (intent IN ('unclassified','genuine_enquiry','pricing_request','not_interested','opt_out','complaint','other')),
   received_at timestamptz NOT NULL DEFAULT now(),
+  UNIQUE (id, organization_id),
   FOREIGN KEY (prospect_id, organization_id)
     REFERENCES marketing_prospects(id, organization_id) ON DELETE CASCADE,
   UNIQUE (organization_id, channel, provider_message_id, direction)
@@ -142,8 +145,8 @@ CREATE TABLE IF NOT EXISTS marketing_notifications (
   created_at timestamptz NOT NULL DEFAULT now(),
   FOREIGN KEY (prospect_id, organization_id)
     REFERENCES marketing_prospects(id, organization_id) ON DELETE CASCADE,
-  FOREIGN KEY (conversation_id)
-    REFERENCES marketing_conversations(id) ON DELETE CASCADE
+  FOREIGN KEY (conversation_id, organization_id)
+    REFERENCES marketing_conversations(id, organization_id) ON DELETE CASCADE
 );
 CREATE INDEX IF NOT EXISTS marketing_notifications_pending_idx
   ON marketing_notifications(organization_id, status, created_at DESC);
