@@ -37,7 +37,7 @@ CREATE TABLE IF NOT EXISTS ai_tasks (
   input_data jsonb NOT NULL DEFAULT '{}'::jsonb,
   output_data jsonb,
   status varchar(24) NOT NULL DEFAULT 'queued'
-    CHECK (status IN ('queued','planning','assigned','running','waiting_approval','completed','failed','cancelled')),
+    CHECK (status IN ('queued','planning','assigned','running','waiting_approval','blocked','completed','failed','cancelled')),
   risk_level varchar(16) NOT NULL DEFAULT 'low'
     CHECK (risk_level IN ('low','medium','high','critical')),
   requires_approval boolean NOT NULL DEFAULT false,
