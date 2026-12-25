@@ -110,3 +110,9 @@
 .wo-extra-grid label,.wo-domain-options label{background:transparent!important;box-shadow:none!important}
 .wo-extra-grid label:has(input:checked),.wo-domain-options label:has(input:checked){background:#f7faf7!important}
 .wo-domain-guide,.wo-pricing-selection{background:transparent!important;border:1px solid #e5e9e5}
+
+/* Transparent, honest two-price presentation */
+.wo-price-was{display:block;width:max-content;max-width:100%;margin:7px 0 1px;color:#929a93;font-size:12px;font-weight:650;text-decoration:line-through;text-decoration-thickness:1.5px}
+.wo-plan-card>.wo-price-was{font-size:13px}
+.wo-extra-grid .wo-price-was{display:inline-block;margin:0 5px 0 0;font-size:9px;vertical-align:middle}
+.wo-extra-grid label>del[hidden],.wo-plan-card>del[hidden]{display:none}
