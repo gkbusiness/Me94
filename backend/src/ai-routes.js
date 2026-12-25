@@ -312,7 +312,7 @@ export function registerAiRoutes(app, { pool, requireAuth, requireMembership }) 
       }
       const approval = found.rows[0];
       const nextApprovalStatus = parsed.data.decision === "approve" ? "approved" : "rejected";
-      const nextTaskStatus = parsed.data.decision === "approve" ? "queued" : "cancelled";
+      const nextTaskStatus = parsed.data.decision === "approve" ? (INTERNAL_TASK_TYPES.has(approval.task_type) ? "queued" : "blocked") : "cancelled";
       await client.query(
         `UPDATE ai_approvals SET status=$1, reviewed_by=$2, reviewed_at=now(), review_note=$3
           WHERE id=$4 AND organization_id=$5`,
