@@ -1316,3 +1316,31 @@ body{overflow-x:clip}
   .experience-spotlight-button .spotlight-button-label b{font-size:19px}
   .experience-spotlight-button .spotlight-button-label small{font-size:10px}
 }
+
+
+/* Experience Center CTA: emphasize the label only; preserve glass button */
+.experience-spotlight-button{
+  background:linear-gradient(115deg,rgba(255,255,255,.58),rgba(218,235,213,.22)) !important;
+  border:1.5px solid rgba(42,91,51,.38) !important;
+  color:#193f26 !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92),0 12px 28px rgba(29,61,38,.08) !important;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+.experience-spotlight-button .spotlight-button-label b{
+  font-size:clamp(23px,2.5vw,29px) !important;
+  font-weight:950 !important;
+  letter-spacing:-.045em;
+  line-height:1.08;
+}
+.experience-spotlight-button .spotlight-button-label small{
+  font-size:11px !important;
+  font-weight:650 !important;
+}
+.experience-spotlight-button:hover{
+  background:linear-gradient(115deg,rgba(255,255,255,.76),rgba(210,232,204,.38)) !important;
+  color:#153b22 !important;
+}
+@media(max-width:760px){
+  .experience-spotlight-button .spotlight-button-label b{font-size:23px !important}
+}
