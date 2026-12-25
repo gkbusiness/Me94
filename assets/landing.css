@@ -1076,3 +1076,72 @@ body{overflow-x:clip}
 .spotlight-float-tag{position:absolute;z-index:3;right:0;bottom:9px;padding:10px 13px;border:1px solid rgba(205,220,201,.9);border-radius:9px;background:rgba(255,255,255,.9);color:#527052;font-size:9px;font-weight:850;box-shadow:0 10px 25px rgba(33,65,42,.1);backdrop-filter:blur(10px)}
 @media(max-width:760px){.experience-spotlight{padding-block:22px}.experience-spotlight-card{grid-template-columns:1fr;gap:8px;min-height:0;padding:25px 20px 22px;border-radius:19px}.experience-spotlight-copy h2{font-size:clamp(34px,10vw,46px)}.experience-spotlight-copy p{font-size:12px}.experience-spotlight-button{width:100%;min-height:56px;justify-content:space-between}.experience-spotlight-visual{min-height:260px;margin-top:4px}.spotlight-window{width:min(82%,320px);height:225px}.spotlight-preview-hero{min-height:128px}.spotlight-preview-hero b{font-size:23px}.spotlight-float-tag{right:2px;bottom:0;font-size:8px}}
 @media(prefers-reduced-motion:reduce){.experience-spotlight-button{transition:none}.experience-spotlight-button:hover{transform:none}}
+
+
+/* Premium Experience Center spotlight — refined editorial layout and responsive preview stage. */
+.experience-spotlight{width:min(100% - 48px,1320px);padding-block:clamp(32px,5vw,64px)}
+.experience-spotlight-card{min-height:440px;grid-template-columns:minmax(0,1.02fr) minmax(330px,.98fr);gap:clamp(20px,4vw,58px);padding:clamp(30px,5.3vw,68px);border-radius:30px;border-color:#dce8d9;background:radial-gradient(ellipse at 83% 12%,rgba(205,226,197,.55),transparent 34%),linear-gradient(118deg,#f4f8f0 0%,#fff 49%,#eef5ed 100%);box-shadow:0 28px 80px rgba(31,65,39,.10),inset 0 1px 0 rgba(255,255,255,.95)}
+.experience-spotlight-card:before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.8);border-radius:22px;pointer-events:none}
+.experience-spotlight-glow{width:520px;height:520px;right:2%;top:-42%;background:radial-gradient(circle,rgba(133,177,123,.24),rgba(156,195,143,0) 68%)}
+.experience-spotlight-copy{max-width:590px}
+.experience-spotlight-kicker{padding:9px 12px;border:1px solid #dce8d7;border-radius:99px;background:rgba(255,255,255,.72);font-size:9px;letter-spacing:.13em}
+.experience-spotlight-copy h2{max-width:590px;margin:23px 0 16px;font-size:clamp(39px,4.8vw,64px);line-height:1.01;letter-spacing:-.072em}
+.experience-spotlight-copy h2 em{color:#6d9168}
+.experience-spotlight-copy p{max-width:490px;color:#657568;font-size:14px;line-height:1.9}
+.experience-spotlight-benefits{display:flex;flex-wrap:wrap;gap:8px;margin-top:21px}
+.experience-spotlight-benefits span{display:inline-flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #e1e9de;border-radius:8px;background:rgba(255,255,255,.68);color:#607260;font-size:9px;font-weight:750}
+.experience-spotlight-benefits i{font-style:normal;color:#7c9a72;font-size:8px;font-weight:900}
+.experience-spotlight-button{width:min(100%,340px);min-height:70px;justify-content:flex-start;gap:13px;margin-top:27px;padding:9px 15px;border:1px solid #214b30;border-radius:13px;background:linear-gradient(135deg,#285c39,#173d27);box-shadow:0 13px 28px rgba(31,78,47,.22),inset 0 1px 0 rgba(255,255,255,.14)}
+.experience-spotlight-button:hover{transform:translateY(-3px);box-shadow:0 19px 36px rgba(31,78,47,.28),inset 0 1px 0 rgba(255,255,255,.18)}
+.spotlight-button-icon{display:grid;place-items:center;width:42px;height:42px;flex:none;border:1px solid rgba(255,255,255,.2);border-radius:10px;background:rgba(255,255,255,.11);font-size:18px}
+.spotlight-button-label{display:grid;gap:4px;text-align:left}
+.spotlight-button-label b{font-size:13px;letter-spacing:-.01em}
+.spotlight-button-label small{color:rgba(255,255,255,.68);font-size:9px;font-weight:550}
+.spotlight-button-arrow{margin-left:auto;font-size:20px;font-weight:400;transition:transform .2s ease}
+.experience-spotlight-button:hover .spotlight-button-arrow{transform:translateX(4px)}
+.experience-spotlight-note{margin-top:15px;font-size:8px;letter-spacing:.16em}
+.experience-spotlight-visual{min-height:350px;border:1px solid rgba(218,230,214,.85);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.52),rgba(234,243,230,.45));box-shadow:inset 0 1px 0 #fff;overflow:hidden}
+.experience-spotlight-visual:before,.experience-spotlight-visual:after{content:"";position:absolute;border:1px solid rgba(132,166,124,.16);border-radius:50%;pointer-events:none}
+.experience-spotlight-visual:before{width:370px;height:370px}
+.experience-spotlight-visual:after{width:285px;height:285px}
+.spotlight-window{width:min(78%,365px);height:260px;border-radius:15px;box-shadow:0 30px 65px rgba(35,65,41,.18)}
+.spotlight-window-back{transform:translate(-22px,-16px) rotate(-8deg);opacity:.78}
+.spotlight-window-front{transform:translate(15px,13px) rotate(2.5deg)}
+.spotlight-window-top{height:29px;padding-inline:11px}
+.spotlight-window-top i{width:6px;height:6px}
+.spotlight-window-top span{font-size:7px}
+.spotlight-preview-nav{padding:11px 14px;font-size:7px}
+.spotlight-preview-nav b{font-size:9px}
+.spotlight-preview-hero{min-height:155px;margin-inline:11px;padding:18px;background:linear-gradient(115deg,#e4eddf,#f7f0e3 72%,#e6eee1)}
+.spotlight-preview-hero small{font-size:7px}
+.spotlight-preview-hero b{font-size:29px}
+.spotlight-preview-hero i{width:94px;height:94px;right:18px;bottom:12px}
+.spotlight-preview-foot{padding:10px;font-size:7px}
+.spotlight-float-tag{right:12px;bottom:13px;display:flex;align-items:center;gap:7px;padding:11px 14px;border-radius:10px;font-size:9px;box-shadow:0 14px 30px rgba(33,65,42,.13)}
+.spotlight-float-tag i{display:grid;place-items:center;width:19px;height:19px;border-radius:6px;background:#edf5e9;color:#5b8555;font-style:normal}
+@media(max-width:900px){.experience-spotlight-card{grid-template-columns:1fr 0.9fr;gap:18px;padding:30px}.experience-spotlight-copy h2{font-size:clamp(35px,5vw,48px)}.experience-spotlight-visual{min-height:310px}.spotlight-window{width:84%}}
+@media(max-width:760px){
+ .experience-spotlight{width:min(100% - 30px,600px);padding-block:24px}
+ .experience-spotlight-card{grid-template-columns:1fr;gap:20px;min-height:0;padding:25px 19px 18px;border-radius:22px}
+ .experience-spotlight-card:before{inset:8px;border-radius:16px}
+ .experience-spotlight-copy h2{margin:19px 0 12px;font-size:clamp(37px,10.5vw,49px);line-height:1.02}
+ .experience-spotlight-copy p{font-size:12px;line-height:1.8}
+ .experience-spotlight-benefits{gap:6px;margin-top:16px}
+ .experience-spotlight-benefits span{padding:7px 8px;font-size:8px}
+ .experience-spotlight-button{width:100%;min-height:68px;margin-top:20px}
+ .experience-spotlight-visual{min-height:285px;margin-top:2px;border-radius:16px}
+ .spotlight-window{width:min(80%,320px);height:225px}
+ .spotlight-preview-hero{min-height:128px;padding:15px}
+ .spotlight-preview-hero b{font-size:24px}
+ .spotlight-preview-hero i{width:76px;height:76px}
+ .spotlight-float-tag{right:8px;bottom:8px;padding:9px 11px;font-size:8px}
+ .experience-spotlight-note{font-size:7px;letter-spacing:.11em}
+}
+@media(max-width:380px){.experience-spotlight-benefits span{font-size:7px;padding:6px}.spotlight-preview-nav span{font-size:5px}}
+@media(prefers-reduced-motion:no-preference){
+ .experience-spotlight-visual .spotlight-window-front{animation:spotlightFloat 7s ease-in-out infinite}
+ .experience-spotlight-visual .spotlight-window-back{animation:spotlightFloatBack 8s ease-in-out infinite}
+ @keyframes spotlightFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+ @keyframes spotlightFloatBack{0%,100%{translate:0 0}50%{translate:0 5px}}
+}
+@media(prefers-reduced-motion:reduce){.experience-spotlight-visual .spotlight-window{animation:none!important}}
