@@ -1234,153 +1234,163 @@ main.wo-shell,
 .wo-hero-art{background:#fff!important}
 
 
-/* Authoritative viewport + surface correction (2026-12-25)
-   This final layer replaces the conflicting historical width rules above. */
+
+/* Final approved visual system: forest green + pure white */
 :root{
-  --wo-paper:#fff;
-  --wo-soft:#fff;
-  --wo-green:#285338;
-  --wo-green-2:#426e4b;
-  --wo-white:#fff;
+ --wo-ink:#17251c;
+ --wo-muted:#69776d;
+ --wo-line:#e4e9e3;
+ --wo-green:#285338;
+ --wo-green-2:#426e4b;
+ --wo-paper:#fff;
+ --wo-soft:#fff;
+ --wo-white:#fff;
+ --wo-shadow:0 12px 34px rgba(25,48,31,.055);
 }
 html,body{
-  width:100%;
-  min-width:0;
-  max-width:100%;
-  margin:0;
-  background:#fff!important;
+ width:100%;min-width:0;max-width:100%;margin:0;
+ background:#fff!important;color:#17251c!important;
 }
 html{overflow-x:clip}
-body{
-  position:relative;
-  overflow-x:clip;
-  color:#17251c;
+body{position:relative;overflow-x:clip}
+.wo-header,.wo-footer{background:#fff!important;border-color:#e4e9e3!important}
+.wo-header nav a:hover,.wo-footer a:hover{color:#285338!important}
+.wo-mark{background:#285338!important}
+.wo-brand,.wo-hero h1,.wo-section-heading h2,.wo-wizard-head h3,
+.wo-side-card h3,.wo-scope-card h3,.wo-project-heading h2{color:#17251c!important}
+.wo-hero,.wo-workspace,.wo-orders-panel,.wo-panel,.wo-request-panel,
+.wo-side-card,.wo-scope-card,.wo-order-compass,.wo-pricing,
+.wo-price-box,.wo-estimate,.wo-pricing-insights,.wo-order-card,
+.wo-plan-card,.wo-security,.wo-footer,.wo-hero-copy,.wo-hero-art{
+ background:#fff!important;
 }
-.wo-header,.wo-shell,.wo-footer{
-  box-sizing:border-box;
-  min-width:0;
-  max-width:100%;
+.wo-hero h1 em,.wo-eyebrow,.wo-private span{color:#426e4b!important}
+.wo-button,.wo-button-dark,.wo-button-whatsapp{
+ background:#285338!important;border-color:#285338!important;color:#fff!important;
 }
-.wo-header{width:100%;background:#fff!important}
-.wo-shell{width:100%;max-width:none;margin:0;padding:0}
-.wo-hero,.wo-workspace,.wo-orders-panel,.wo-footer,
-.wo-panel,.wo-request-panel,.wo-side-card,.wo-scope-card,
-.wo-order-compass,.wo-pricing,.wo-price-box,.wo-estimate,
-.wo-pricing-insights,.wo-order-card,.wo-plan-card{
-  background:#fff!important;
+.wo-button:hover,.wo-button-dark:hover,.wo-button-whatsapp:hover{
+ background:#1f422b!important;border-color:#1f422b!important;
 }
-.wo-hero,.wo-workspace,.wo-grid,.wo-pricing,.wo-pricing-lower,
-.wo-price-box,.wo-orders-panel,.wo-order-list{
-  min-width:0;
-  max-width:100%;
+.wo-button-quiet,.wo-quiet{
+ background:#fff!important;color:#315b3a!important;border-color:#dce6da!important;
 }
-.wo-grid,.wo-pricing-lower{grid-template-columns:minmax(0,1fr)!important}
-.wo-grid>*,.wo-pricing-lower>*,.wo-side-column>*,
-.wo-field-grid>*,.wo-feature-grid>*,.wo-plan-grid>*,
-.wo-extra-grid>*,.wo-order-list>*{min-width:0;max-width:100%}
-.wo-field input,.wo-field select,.wo-field textarea,
-.wo-admin-controls input,.wo-admin-controls select{width:100%;min-width:0;max-width:100%}
+.wo-connect,.wo-demo-attachment,.wo-callout,.wo-security,
+.wo-compass-steps>div,.wo-completion,.wo-price-note,
+.wo-plan-enterprise,.wo-pricing-metrics>div,.wo-project-summary>div,
+.wo-order-howto,.wo-order-howto li,.wo-order-meta>span,
+.wo-estimate,.wo-extra-grid label,.wo-domain-options label{
+ background:#fff!important;
+}
+.wo-connect{border-color:#dce7d8!important;border-left-color:#426e4b!important}
+.wo-connect-icon,.wo-demo-icon,.wo-feature-icon,.wo-security-icon{
+ background:#edf4eb!important;color:#315b3a!important;
+}
 .wo-compass-bar i,.wo-step-track span.active,.wo-step-track span.complete,
 .wo-progress i,.wo-timeline li>i{background:#426e4b!important}
 .wo-completion strong,.wo-compass-steps>div>span,
 .wo-step-nav button.is-active,.wo-demo-attachment>a,
-.wo-feature-icon,.wo-extra-grid label>strong,.wo-plan-tag,
-.wo-order-number,.wo-timeline summary,.wo-security-icon{color:#315b3a!important}
+.wo-plan-tag,.wo-order-number,.wo-timeline summary,
+.wo-security-icon,.wo-price-current,.wo-price-value{color:#315b3a!important}
 .wo-step-nav button.is-active,.wo-plan-card:has(input:checked),
 .wo-extra-grid label:has(input:checked),
 .wo-domain-options label:has(input:checked),
 .wo-feature:has(input:checked){
-  border-color:#426e4b!important;
-  background:#f3f7f2!important;
-  color:#285338!important;
+ border-color:#426e4b!important;background:#f3f7f2!important;
+ color:#285338!important;
 }
-.wo-callout{background:#fff!important;border-left-color:#426e4b!important}
 .wo-help-card,.wo-toast{background:#285338!important}
+.wo-help-card b,.wo-help-card p,.wo-help-card>span,.wo-help-card>a,
+.wo-toast{color:#fff!important}
 .wo-status{background:#edf4eb!important;color:#315b3a!important}
-.wo-hero-art{background:#fff!important}
+.wo-callout{border-left-color:#426e4b!important}
+.wo-shell{width:100%!important;max-width:none!important;margin:0!important;padding:0}
+.wo-header,.wo-shell,.wo-footer,.wo-workspace,.wo-hero,.wo-connect,
+.wo-orders-panel,.wo-grid,.wo-pricing,.wo-pricing-lower,.wo-price-box,
+.wo-pricing-insights,.wo-estimate,.wo-security{
+ min-width:0;max-width:100%;box-sizing:border-box;
+}
+.wo-grid,.wo-pricing-lower{grid-template-columns:minmax(0,1fr)!important}
+.wo-grid>*,.wo-pricing-lower>*,.wo-side-column>*,
+.wo-field-grid>*,.wo-feature-grid>*,.wo-plan-grid>*,
+.wo-extra-grid>*,.wo-domain-options>*,.wo-order-list>*{
+ min-width:0;max-width:100%;
+}
+.wo-field input,.wo-field select,.wo-field textarea,
+.wo-admin-controls input,.wo-admin-controls select{
+ width:100%;min-width:0;max-width:100%;
+}
+.wo-hero-art{min-width:0;max-width:100%;overflow:hidden}
 @media(max-width:650px){
-  html,body{width:100%;min-width:0;max-width:100%;overflow-x:clip}
-  .wo-header{
-    width:100%!important;max-width:100%!important;min-width:0;
-    height:62px;padding:0 14px!important;gap:8px;
-    box-sizing:border-box;overflow:hidden;
-  }
-  .wo-brand{min-width:0;flex:0 1 auto;gap:8px}
-  .wo-brand>span:last-child{min-width:0}
-  .wo-header nav{
-    min-width:0;max-width:55%;flex:0 1 auto;
-    display:flex;gap:9px!important;justify-content:flex-end;
-    flex-wrap:nowrap;overflow:hidden;
-  }
-  .wo-header nav a{font-size:9px!important;white-space:nowrap}
-  .wo-shell,main.wo-shell{
-    display:block;width:100%!important;max-width:none!important;
-    margin:0!important;padding:0!important;overflow:clip;
-  }
-  .wo-hero{
-    display:grid;width:100%!important;max-width:100%!important;
-    margin:0!important;padding:26px 14px 22px!important;
-    grid-template-columns:minmax(0,1fr)!important;gap:14px!important;
-    box-sizing:border-box;
-  }
-  .wo-hero-copy,.wo-hero-art{
-    width:100%!important;max-width:100%!important;min-width:0;
-    margin:0!important;justify-self:stretch;box-sizing:border-box;
-  }
-  .wo-hero-art{overflow:hidden;min-height:0}
-  .wo-art-note{right:9px!important;max-width:calc(100% - 18px)}
-  .wo-connect{
-    display:flex;width:calc(100% - 28px)!important;
-    max-width:none!important;margin:0 14px 24px!important;
-    box-sizing:border-box;
-  }
-  .wo-workspace{
-    display:block;width:100%!important;max-width:none!important;
-    min-width:0;margin:0!important;padding:26px 14px!important;
-    box-sizing:border-box;
-  }
-  .wo-section-heading,.wo-order-compass,.wo-grid{
-    width:100%!important;max-width:100%!important;
-    min-width:0;margin-left:0!important;margin-right:0!important;
-    box-sizing:border-box;
-  }
-  .wo-grid{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
-  .wo-panel,.wo-request-panel,.wo-side-column,.wo-side-card,.wo-scope-card{
-    width:100%!important;max-width:100%!important;min-width:0;
-    margin-left:0!important;margin-right:0!important;box-sizing:border-box;
-  }
-  .wo-request-panel{padding:14px!important}
-  .wo-pricing,.wo-price-box,.wo-pricing-insights,.wo-estimate{
-    width:100%!important;max-width:100%!important;min-width:0;
-    margin-left:0!important;margin-right:0!important;
-    padding:14px!important;box-sizing:border-box;
-  }
-  .wo-plan-grid,.wo-extra-grid,.wo-feature-grid,.wo-field-grid,
-  .wo-domain-options,.wo-pricing-lower{
-    width:100%;max-width:100%;min-width:0;
-    grid-template-columns:minmax(0,1fr)!important;
-  }
-  .wo-plan-card,.wo-feature,.wo-extra-grid label,.wo-domain-options label{
-    width:100%;max-width:100%;min-width:0;box-sizing:border-box;
-  }
-  .wo-orders-panel{
-    display:block;width:100%!important;max-width:none!important;
-    min-width:0;margin:0!important;padding:22px 14px!important;
-    box-sizing:border-box;
-  }
-  .wo-order-list{grid-template-columns:minmax(0,1fr)!important}
-  .wo-footer{
-    display:flex;width:100%!important;max-width:none!important;
-    min-width:0;margin:0!important;padding:16px 14px!important;
-    box-sizing:border-box;flex-wrap:wrap;
-  }
+ html,body{width:100%;min-width:0;max-width:100%;overflow-x:clip}
+ .wo-header{
+  width:100%!important;max-width:100%!important;min-width:0;
+  height:62px;padding:0 14px!important;gap:8px;overflow:hidden;
+ }
+ .wo-brand{min-width:0;flex:0 1 auto;gap:8px}
+ .wo-header nav{
+  min-width:0;max-width:55%;flex:0 1 auto;display:flex;
+  gap:9px!important;justify-content:flex-end;flex-wrap:nowrap;overflow:hidden;
+ }
+ .wo-header nav a{font-size:9px!important;white-space:nowrap}
+ .wo-shell,main.wo-shell{
+  display:block;width:100%!important;max-width:none!important;
+  margin:0!important;padding:0!important;overflow:clip;
+ }
+ .wo-hero{
+  display:grid;width:100%!important;max-width:100%!important;
+  margin:0!important;padding:26px 14px 22px!important;
+  grid-template-columns:minmax(0,1fr)!important;gap:14px!important;
+ }
+ .wo-hero-copy,.wo-hero-art{
+  width:100%!important;max-width:100%!important;min-width:0;
+  margin:0!important;justify-self:stretch;box-sizing:border-box;
+ }
+ .wo-art-note{right:9px!important;max-width:calc(100% - 18px)}
+ .wo-connect{
+  display:flex;width:calc(100% - 28px)!important;max-width:none!important;
+  margin:0 14px 24px!important;box-sizing:border-box;
+ }
+ .wo-workspace{
+  display:block;width:100%!important;max-width:none!important;min-width:0;
+  margin:0!important;padding:26px 14px!important;
+ }
+ .wo-section-heading,.wo-order-compass,.wo-grid{
+  width:100%!important;max-width:100%!important;min-width:0;
+  margin-left:0!important;margin-right:0!important;
+ }
+ .wo-grid{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+ .wo-panel,.wo-request-panel,.wo-side-column,.wo-side-card,.wo-scope-card{
+  width:100%!important;max-width:100%!important;min-width:0;
+  margin-left:0!important;margin-right:0!important;box-sizing:border-box;
+ }
+ .wo-request-panel{padding:14px!important}
+ .wo-pricing,.wo-price-box,.wo-pricing-insights,.wo-estimate{
+  width:100%!important;max-width:100%!important;min-width:0;
+  margin-left:0!important;margin-right:0!important;padding:14px!important;
+ }
+ .wo-plan-grid,.wo-extra-grid,.wo-feature-grid,.wo-field-grid,
+ .wo-domain-options,.wo-pricing-lower{
+  width:100%;max-width:100%;min-width:0;
+  grid-template-columns:minmax(0,1fr)!important;
+ }
+ .wo-plan-card,.wo-feature,.wo-extra-grid label,.wo-domain-options label{
+  width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+ }
+ .wo-orders-panel{
+  display:block;width:100%!important;max-width:none!important;min-width:0;
+  margin:0!important;padding:22px 14px!important;
+ }
+ .wo-order-list{grid-template-columns:minmax(0,1fr)!important}
+ .wo-footer{
+  display:flex;width:100%!important;max-width:none!important;min-width:0;
+  margin:0!important;padding:16px 14px!important;box-sizing:border-box;flex-wrap:wrap;
+ }
 }
 @media(max-width:380px){
-  .wo-header{padding-inline:10px!important}
-  .wo-brand{gap:6px}
-  .wo-brand small{font-size:7px}
-  .wo-header nav{gap:7px!important;max-width:53%}
-  .wo-header nav a{font-size:8px!important}
-  .wo-hero{padding-inline:12px!important}
-  .wo-workspace{padding-inline:12px!important}
+ .wo-header{padding-inline:10px!important}
+ .wo-brand{gap:6px}
+ .wo-brand small{font-size:7px}
+ .wo-header nav{gap:7px!important;max-width:53%}
+ .wo-header nav a{font-size:8px!important}
+ .wo-hero,.wo-workspace{padding-inline:12px!important}
 }
