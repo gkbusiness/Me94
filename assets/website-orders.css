@@ -1050,3 +1050,48 @@ body{background:#f3f3f3!important;color:#181f2d}
 @media(max-width:600px){
   .wo-hero-art{min-height:220px}
 }
+
+
+/* Viewport alignment repair: prevent wide children from shifting the page */
+html,body{
+  width:100%;
+  max-width:100%;
+  overflow-x:clip;
+}
+body{position:relative}
+.wo-header,.wo-footer,.wo-shell,.wo-workspace,.wo-grid,
+.wo-hero,.wo-pricing,.wo-pricing-lower,.wo-price-box,
+.wo-pricing-insights,.wo-estimate,.wo-orders-panel,
+.wo-security,.wo-connect{
+  min-width:0;
+  max-width:100%;
+}
+.wo-shell{width:min(1240px,calc(100% - 48px))}
+.wo-header{gap:12px}
+.wo-header nav{min-width:0;max-width:100%;flex-wrap:wrap;justify-content:flex-end}
+.wo-grid>*,
+.wo-hero>*,
+.wo-pricing-lower>*,
+.wo-side-column>*,
+.wo-field-grid>*,
+.wo-feature-grid>*,
+.wo-plan-grid>*,
+.wo-extra-grid>*,
+.wo-domain-options>*,
+.wo-order-list>*{min-width:0;max-width:100%}
+.wo-panel,.wo-request-panel,.wo-price-box,.wo-order-card,
+.wo-feature,.wo-plan-card,.wo-estimate,.wo-pricing-insights{
+  overflow-wrap:anywhere;
+}
+.wo-field input,.wo-field select,.wo-field textarea,
+.wo-admin-controls input,.wo-admin-controls select{
+  max-width:100%;
+}
+.wo-order-meta{flex-wrap:wrap}
+img,svg,video,iframe,canvas{max-width:100%}
+@media(max-width:650px){
+  .wo-shell{width:calc(100% - 24px)}
+  .wo-header{padding-left:12px;padding-right:12px}
+  .wo-header nav{gap:8px}
+  .wo-footer>div{flex-wrap:wrap}
+}
