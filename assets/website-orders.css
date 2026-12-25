@@ -418,3 +418,120 @@ html,body{background:#fff!important}
 .wo-help-card>span,.wo-help-card p{color:#68766d!important}
 .wo-help-card>b{color:#26382b!important}
 .wo-help-card>a{color:#315b3a!important}
+
+
+/* BusinessOS Order Studio — focused visual refinement */
+:root{
+  --wo-paper:#f7f9f7;
+  --wo-ink:#17251c;
+  --wo-muted:#68766d;
+  --wo-line:#e3eae2;
+  --wo-green:#285338;
+}
+html,body{background:#f7f9f7!important}
+.wo-header{background:rgba(255,255,255,.9);border-bottom-color:#e7ece6;box-shadow:0 4px 20px rgba(28,49,33,.035)}
+.wo-shell{max-width:1280px}
+.wo-hero{padding-top:76px;padding-bottom:62px;gap:clamp(28px,5vw,68px)}
+.wo-hero-copy>p{font-size:14px;max-width:590px}
+.wo-hero-points{gap:12px}
+.wo-hero-points span{padding:9px 12px;border:1px solid #e5ebe4;border-radius:999px;background:rgba(255,255,255,.7)}
+.wo-hero-art{border-radius:22px;box-shadow:0 18px 46px rgba(31,54,36,.09);background:linear-gradient(145deg,#f1f6ef,#e9f0e8)}
+.wo-connect,.wo-order-compass,.wo-panel,.wo-request-panel,.wo-side-card,.wo-scope-card,.wo-orders-panel,.wo-security{
+  border:1px solid #e4ebe3!important;
+  border-radius:18px!important;
+  background:rgba(255,255,255,.88)!important;
+  box-shadow:0 10px 30px rgba(27,48,31,.045)!important;
+}
+.wo-connect{padding:18px 22px;margin:0 0 28px}
+.wo-workspace{padding-top:12px}
+.wo-section-heading{margin-bottom:18px}
+.wo-section-heading h2{letter-spacing:-.055em}
+.wo-order-compass{padding:22px 24px;margin-bottom:22px}
+.wo-compass-steps>div{border:1px solid #e8eee7;border-radius:12px;padding:12px;background:#fbfcfb!important}
+.wo-compass-steps>div>i{color:#6b9270}
+.wo-grid{gap:22px;align-items:start}
+.wo-request-panel{padding:22px!important}
+.wo-wizard-head{padding-bottom:17px;border-bottom:1px solid #edf1ec}
+.wo-step-nav{gap:8px;margin:16px 0}
+.wo-step-nav button{min-height:42px;padding:10px 13px;border-radius:10px;font-size:11px;background:#fbfcfb}
+.wo-step-nav button.is-active{background:#edf5ed;border-color:#91ad91;box-shadow:inset 0 0 0 1px rgba(64,111,69,.08)}
+.wo-order-howto{border-radius:14px;background:#f7faf6!important}
+.wo-field input,.wo-field select,.wo-field textarea{
+  min-height:44px;border:1px solid #dfe7de;border-radius:10px;background:#fff;
+  padding:11px 12px;font:500 13px "DM Sans",Arial,sans-serif;color:#24362a;
+  transition:border-color .18s,box-shadow .18s;
+}
+.wo-field input:focus,.wo-field select:focus,.wo-field textarea:focus{
+  outline:none;border-color:#83a184;box-shadow:0 0 0 3px rgba(93,139,96,.13)
+}
+.wo-field{gap:7px}
+.wo-field small{line-height:1.5}
+.wo-feature-grid{gap:9px}
+.wo-feature{min-height:74px;border:1px solid #e5ebe4;border-radius:12px;background:#fff;transition:border-color .18s,transform .18s,box-shadow .18s}
+.wo-feature:hover{transform:translateY(-2px);border-color:#b9cdb8;box-shadow:0 8px 18px rgba(31,52,36,.055)}
+.wo-feature:has(input:checked){background:#f3f8f2!important;border-color:#9ab79b}
+.wo-side-column{gap:16px}
+.wo-side-card,.wo-scope-card{padding:21px}
+.wo-process article{padding:12px 0;border-bottom:1px solid #edf1ec}
+.wo-help-card{border-radius:16px!important;box-shadow:0 8px 24px rgba(31,52,36,.05)!important}
+.wo-button{min-height:42px;border-radius:10px;font-size:11px;transition:transform .18s,box-shadow .18s}
+.wo-button-dark{box-shadow:0 5px 12px rgba(40,83,56,.14)}
+.wo-button-dark:hover{transform:translateY(-1px);box-shadow:0 9px 18px rgba(40,83,56,.18)}
+.wo-wizard-actions{border-top:1px solid #edf1ec;padding-top:15px}
+.wo-orders-panel{padding:24px!important;margin-top:28px}
+.wo-project-summary>div{border:1px solid #e8eee7;border-radius:12px;background:#fbfcfb!important;padding:14px}
+.wo-order-card{border:1px solid #e5ebe4!important;border-radius:14px!important;background:#fff!important;box-shadow:0 7px 20px rgba(31,52,36,.045)!important;padding:17px}
+.wo-order-card:hover{box-shadow:0 12px 26px rgba(31,52,36,.075)!important}
+.wo-security{margin:24px 0;padding:18px 20px}
+.wo-footer{margin-top:42px}
+body .wo-pricing{border:1px solid #e3eae2!important;border-radius:17px!important;background:rgba(255,255,255,.72)!important;box-shadow:0 10px 28px rgba(27,48,31,.045)!important;padding:22px}
+body .wo-pricing .wo-plan-card,
+body .wo-pricing .wo-price-box,
+body .wo-pricing .wo-pricing-insights,
+body .wo-pricing .wo-pricing-metrics>div,
+body .wo-pricing .wo-estimate,
+body .wo-pricing .wo-github-pages-option{
+  border-radius:13px!important;
+  border-color:#e2eae1!important;
+  box-shadow:0 7px 20px rgba(31,52,36,.065)!important;
+}
+body .wo-pricing .wo-plan-card{padding:16px 14px;min-height:100%;background:rgba(255,255,255,.82)!important}
+body .wo-pricing .wo-plan-card>strong{font-size:23px}
+body .wo-pricing .wo-plan-card li{font-size:9px;line-height:1.5}
+body .wo-pricing .wo-plan-card>small{font-size:9px}
+body .wo-pricing .wo-plan-card:has(input:checked){background:#f5faf4!important;border-color:#82a582!important;box-shadow:0 0 0 3px rgba(120,160,120,.13),0 12px 25px rgba(31,72,38,.10)!important}
+body .wo-pricing .wo-extra-grid label,
+body .wo-pricing .wo-domain-options label{border-radius:10px!important;border-color:#e5ebe4!important}
+.wo-price-was{color:#8a928b}
+@media(max-width:900px){
+  .wo-hero{padding-top:48px;grid-template-columns:1fr;min-height:0}
+  .wo-hero-art{justify-self:stretch;max-width:none}
+  .wo-grid{grid-template-columns:1fr}
+  .wo-side-column{display:grid;grid-template-columns:1fr 1fr}
+  .wo-help-card{grid-column:1/-1}
+}
+@media(max-width:650px){
+  .wo-shell{width:calc(100% - 28px)}
+  .wo-header{height:62px;padding:0 14px}
+  .wo-header nav{gap:12px}
+  .wo-header nav a{font-size:10px}
+  .wo-hero{padding:38px 0 28px;gap:22px}
+  .wo-hero h1{font-size:clamp(36px,10vw,48px)}
+  .wo-hero-copy>p{font-size:12px;line-height:1.75}
+  .wo-hero-points{gap:7px}
+  .wo-hero-points span{font-size:9px;padding:8px 9px}
+  .wo-connect{padding:14px;gap:10px;align-items:flex-start;flex-wrap:wrap}
+  .wo-connect .wo-button{margin-left:0}
+  .wo-order-compass{padding:16px;margin-bottom:15px}
+  .wo-compass-top{gap:12px}
+  .wo-request-panel{padding:15px!important}
+  .wo-side-column{display:flex}
+  .wo-orders-panel{padding:16px!important}
+  body .wo-pricing{padding:14px;margin-top:18px}
+  body .wo-pricing .wo-plan-card{padding:14px}
+  .wo-section-heading{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .wo-feature,.wo-button,.wo-plan-card,.wo-extra-grid label{transition:none!important}
+  .wo-feature:hover,.wo-button-dark:hover{transform:none}
+}
