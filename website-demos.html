@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website Demos — BusinessOS</title>
+<meta name="description" content="Sample website designs in many UI styles for different businesses.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/ui-polish.css?v=ui-refresh-1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:wght@500;700&family=Space+Grotesk:wght@500;700&family=Nunito:wght@500;800&family=DM+Serif+Display&family=Orbitron:wght@600;800&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f5f7f4;color:#17251c;line-height:1.5}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 5vw;background:#10251a;color:#fff}.top a{color:#d5edbf;font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.wrap{max-width:1200px;margin:auto;padding:28px 18px}h1{font-size:clamp(28px,5vw,44px);margin:0;line-height:1.15}
+.bar{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}label{display:grid;gap:4px;font-size:13px;font-weight:600;flex:1 1 180px}
+select,.btn{font:inherit;min-height:44px;border:1px solid #bccabf;border-radius:10px;background:#fff;color:#17251c;padding:0 14px;cursor:pointer}.btn[aria-pressed=true]{background:#1f4a30;color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{border:2px solid transparent;border-radius:14px;padding:0;overflow:hidden;cursor:pointer;background:#fff;text-align:left;font:inherit;color:#17251c}.card[aria-pressed=true]{border-color:#1f4a30}
+.card i{display:block;height:70px}.card span{display:block;padding:9px 11px;font-weight:600;font-size:14px}
+:focus-visible{outline:3px solid #e08a00;outline-offset:2px}
+#stage{margin-top:24px;margin-inline:auto;container-type:inline-size;border:1px solid #ccd6ce;border-radius:16px;overflow:hidden}#stage.phone{max-width:390px}
+.site{background:var(--bg);color:var(--fg);font-family:var(--bf)}.site h2,.site h3{font-family:var(--hf);line-height:1.2;margin:0 0 10px}
+.site nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 6cqw;font-weight:600}.site nav a{color:inherit;text-decoration:none;margin-left:14px;font-size:14px}
+.site section{padding:38px 6cqw}.site h2{font-size:clamp(22px,3.5cqw,32px)}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}.hero h1{font-family:var(--hf);font-size:clamp(30px,6cqw,62px)}
+.art{min-height:240px;border-radius:var(--r);background:var(--art);border:var(--bd);box-shadow:var(--sh)}
+.L-center .hero{grid-template-columns:1fr;text-align:center}.L-center .art{min-height:180px}
+.L-banner .hero{grid-template-columns:1fr}.L-banner .art{order:-1;min-height:300px}
+.cta{display:inline-block;background:var(--ac);color:var(--on);border:var(--bd);border-radius:var(--r);padding:12px 22px;font-weight:800;text-decoration:none;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.box{background:var(--sf);border:var(--bd);border-radius:var(--r);box-shadow:var(--sh);padding:20px;backdrop-filter:blur(14px)}
+.tile{min-height:130px;border-radius:var(--r);background:var(--art);border:var(--bd)}.tile:nth-child(2){filter:hue-rotate(35deg)}.tile:nth-child(3){filter:hue-rotate(-35deg)}
+.S-bento .grid .box:first-child,.S-bento .grid .tile:first-child{grid-column:span 2}
+.site input,.site textarea{width:100%;font:inherit;padding:11px;margin:4px 0 10px;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit}
+.site label{display:block;flex:none}.site button{cursor:pointer;font:inherit}.site footer{padding:22px 6cqw;font-size:13px;border-top:1px solid currentColor}
+@container (max-width:700px){.hero,.grid{grid-template-columns:1fr}.S-bento .grid>:first-child{grid-column:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><strong>BusinessOS · Website Demos</strong><span><a href="index.html">← Home</a> &nbsp; <a href="website-orders.html">Order a website ↗</a></span></header>
+<main class="wrap">
+<h1>Apne business ke liye design chuniye</h1>
+<p>Business, UI style aur layout badal kar demo dekhiye. All names, prices and text below are sample content.</p>
+<div class="bar">
+<label>Business type<select id="biz"></select></label>
+<label>UI style<select id="sty"></select></label>
+<label>Layout<select id="lay"><option value="split">Split hero</option><option value="center">Centered</option><option value="banner">Banner</option></select></label>
+<button class="btn" id="phone" aria-pressed="false">Mobile view</button>
+</div>
+<div class="cards" id="cards"></div>
+<div id="stage" aria-live="polite"></div>
+</main>
+<script>
+"use strict";
+const B=[["Restaurant","Spice Courtyard","Ghar jaisa swaad, har din","Dine-in|Home delivery|Party orders","Book a table"],
+["Gym & fitness","Iron Peak Fitness","Train strong, live strong","Strength|Cardio|Personal training","Join a trial"],
+["Salon & spa","Glow Studio","Your time to shine","Hair|Skin|Bridal","Book a slot"],
+["Clinic","CarePoint Clinic","Care that listens","Consultation|Diagnostics|Follow-up","Book appointment"],
+["School & coaching","Bright Path Academy","Learning with direction","Classes 6–10|Test series|Doubt sessions","Enquire now"],
+["Real estate","UrbanNest Homes","Find the right address","Buy|Rent|Site visits","Schedule a visit"],
+["Retail shop","Bazaar Lane","Everyday quality, fair price","New arrivals|Best sellers|Local delivery","Shop now"],
+["Travel agency","Roam Routes","Trips planned around you","Family tours|Honeymoon|Pilgrimage","Plan my trip"],
+["CA & legal","Clearbook Associates","Clear advice, clean records","GST|Tax filing|Registration","Request a call"],
+["Wedding & events","Marigold Events","Celebrations, well managed","Decor|Catering|Photography","Check a date"],
+["Tech startup","Orbitly","Work moves faster here","Automation|Dashboards|Integrations","Request a demo"],
+["Portfolio","Frame by Asha","Stories in every frame","Portraits|Products|Events","See my work"]];
+const I="Inter,sans-serif",P="'Playfair Display',serif",G="'Space Grotesk',sans-serif",N="Nunito,sans-serif",D="'DM Serif Display',serif",O="Orbitron,sans-serif";
+const lg=(a,b)=>`linear-gradient(135deg,${a},${b})`;
+/* name, bg, text, surface, accent, on-accent, radius, border, shadow, art, heading font, body font */
+const S=[["Minimal","#fff","#161616","#f6f6f6","#161616","#fff","6px","1px solid #e5e5e5","none",lg("#eee","#bbb"),I,I],
+["Glassmorphism",lg("#27185c","#0b6c7a"),"#fff","#ffffff20","#fff","#1c1650","20px","1px solid #ffffff55","0 12px 32px #0004",lg("#ffffff55","#ffffff11"),G,I],
+["Neubrutalism","#fff4d6","#111","#fff","#ffdd33","#111","0px","3px solid #111","6px 6px 0 #111",lg("#ff7a59","#7c5cff"),G,G],
+["Dark luxury","#0f0e0c","#f4ead2","#1b1915","#d4af5a","#14110a","2px","1px solid #d4af5a55","none",lg("#5c4719","#171410"),P,I],
+["Claymorphism","#eae8ff","#2a2457","#f6f5ff","#5b45d6","#fff","28px","0 solid","inset -6px -6px 12px #c9c4f0,8px 10px 20px #b7b0e655",lg("#ffb3c7","#a9c7ff"),N,N],
+["Aurora","#070b1d","#eef4ff","#121a35","#5ef2c2","#052118","18px","1px solid #5ef2c244","0 0 30px #7a5cff44",lg("#6d3df5","#12b886"),G,I],
+["Bento","#f2f2ef","#181818","#fff","#1f4fd8","#fff","24px","1px solid #ddd","0 4px 14px #0001",lg("#7aa2ff","#c2f0d8"),G,I],
+["Editorial","#faf6ee","#231c14","#fffdf8","#8c2f1b","#fff","0px","1px solid #231c14","none",lg("#d9c3a0","#8c6a4a"),D,I],
+["Neumorphism","#e3e8ee","#1f2a37","#e3e8ee","#2f5f8f","#fff","18px","1px solid #c5ced9","7px 7px 16px #bec7d2,-7px -7px 16px #fff",lg("#cfd8e3","#9fb2c8"),N,I],
+["Retro","#f7e3b5","#3a1f10","#fff1cf","#b83b1d","#fff","10px","2px solid #3a1f10","4px 4px 0 #2b7a78",lg("#e8792b","#2b7a78"),D,N],
+["Cyberpunk","#0a0a12","#e8fbff","#14142a","#fcee0a","#111","0px","1px solid #00e5ff","0 0 16px #ff2bd655",lg("#ff2bd6","#00e5ff"),O,I],
+["Organic earth","#eef1e4","#24361f","#fbfcf5","#3f6b35","#fff","32px","1px solid #c9d4b8","none",lg("#a7c08a","#c99b6b"),P,N],
+["Corporate","#f7f9fc","#10213d","#fff","#0a57c2","#fff","8px","1px solid #d8e0ec","0 2px 8px #10213d12",lg("#0a57c2","#74b0ff"),I,I],
+["Swiss grid","#fff","#000","#fff","#d6001c","#fff","0px","2px solid #000","none",lg("#d6001c","#ff5a5f"),I,I],
+["Pastel playful","#fff0f5","#4a2340","#fff","#a3285f","#fff","22px","2px solid #f3b6d0","0 8px 0 #f9d3e3",lg("#ffc6a8","#b8e6ff"),N,N],
+["Material","#fef7ff","#1d1b20","#f3edf7","#6750a4","#fff","16px","0 solid","0 2px 6px #0003",lg("#6750a4","#d0bcff"),I,I]];
+const $=id=>document.getElementById(id),[biz,sty,lay,stage,cards]=["biz","sty","lay","stage","cards"].map($);
+B.forEach((b,i)=>biz.add(new Option(b[0],i)));
+S.forEach((s,i)=>{sty.add(new Option(s[0],i));const c=document.createElement("button");c.type="button";c.className="card";c.innerHTML=`<i style="background:${s[1]};border-bottom:14px solid ${s[4]}"></i><span>${s[0]}</span>`;c.onclick=()=>{sty.value=i;draw();stage.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};cards.append(c)});
+function draw(){
+ const b=B[biz.value],s=S[sty.value],v=["bg","fg","sf","ac","on","r","bd","sh","art","hf","bf"].map((k,i)=>`--${k}:${s[i+1]}`).join(";"),items=b[3].split("|");
+ [...cards.children].forEach((c,i)=>c.setAttribute("aria-pressed",i==sty.value));
+ stage.innerHTML=`<div class="site L-${lay.value} ${s[0]=="Bento"?"S-bento":""}" style="${v.replace(/"/g,"'")}">
+ <nav><span>${b[1]}</span><span><a href="#s-services">Services</a><a href="#s-pricing">Pricing</a><a href="#s-contact">Contact</a></span></nav>
+ <section class="hero"><div><h1>${b[2]}</h1><p>${b[1]} — sample website for a ${b[0].toLowerCase()} business.</p><a class="cta" href="#s-contact">${b[4]}</a></div><div class="art" role="img" aria-label="Photo placeholder"></div></section>
+ <section id="s-about"><h2>About us</h2><p>Yahan aapke business ki kahani, experience aur location aayegi.</p></section>
+ <section id="s-services"><h2>Services</h2><div class="grid">${items.map(x=>`<div class="box"><h3>${x}</h3><p>Short description of ${x.toLowerCase()}.</p></div>`).join("")}</div></section>
+ <section><h2>Gallery</h2><div class="grid"><div class="tile"></div><div class="tile"></div><div class="tile"></div></div></section>
+ <section id="s-pricing"><h2>Pricing (sample)</h2><div class="grid">${[["Basic","₹499"],["Standard","₹999"],["Premium","₹1,999"]].map(p=>`<div class="box"><h3>${p[0]}</h3><h2>${p[1]}</h2><p>Sample plan</p></div>`).join("")}</div></section>
+ <section><h2>Customer reviews</h2><div class="box">Aapke asli customers ke reviews yahan dikhenge.</div></section>
+ <section><h2>FAQs</h2><details class="box"><summary>Booking kaise karein?</summary><p>Contact form bhariye ya call kijiye.</p></details></section>
+ <section id="s-contact"><h2>Contact</h2><form class="box"><label>Name<input required></label><label>Phone<input type="tel" required></label><label>Message<textarea rows="3"></textarea></label><button class="cta">${b[4]}</button><p role="status"></p></form></section>
+ <footer>© ${b[1]} · Demo website</footer></div>`;
+ stage.querySelector("form").onsubmit=e=>{e.preventDefault();e.target.querySelector("[role=status]").textContent="Demo only: kuch bheja nahi gaya."};
+}
+[biz,sty,lay].forEach(e=>e.onchange=draw);
+$("phone").onclick=e=>e.target.setAttribute("aria-pressed",stage.classList.toggle("phone"));
+draw();
+</script>
+</body>
+</html>
