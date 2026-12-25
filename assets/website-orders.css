@@ -1109,3 +1109,126 @@ img,svg,video,iframe,canvas{max-width:100%}
     margin-right:0!important;
   }
 }
+
+/* Final forest-green + white-surface and mobile viewport alignment pass */
+:root{
+  --wo-paper:#ffffff;
+  --wo-soft:#ffffff;
+  --wo-green:#285338;
+  --wo-green-2:#426e4b;
+  --wo-white:#ffffff;
+  --wo-shadow:0 12px 34px rgba(25,48,31,.055);
+}
+html,body{
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  margin:0;
+  background:#fff!important;
+  overflow-x:hidden;
+}
+body{position:relative}
+*,*::before,*::after{box-sizing:border-box}
+.wo-shell,
+main.wo-shell,
+.wo-workspace,
+.wo-hero,
+.wo-connect,
+.wo-orders-panel,
+.wo-footer{
+  min-width:0;
+  max-width:100%;
+}
+.wo-shell{width:100%!important;margin:0!important}
+.wo-hero,.wo-workspace,.wo-footer{background:#fff!important}
+.wo-workspace{width:100%!important}
+.wo-connect,.wo-contact-strip{
+  max-width:calc(100% - clamp(24px,8vw,128px));
+}
+.wo-orders-panel{
+  width:100%!important;
+  max-width:100%!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  background:#fff!important;
+}
+.wo-header{width:100%;max-width:100%;min-width:0}
+.wo-header nav{min-width:0;max-width:100%}
+.wo-shell :where(section,article,form,fieldset,div){min-width:0}
+.wo-shell :where(input,select,textarea,button){max-width:100%}
+.wo-hero-art{max-width:100%;min-width:0}
+.wo-art-note{right:10px}
+.wo-field-grid,.wo-feature-grid,.wo-plan-grid,.wo-extra-grid,.wo-order-list{min-width:0}
+@media(max-width:650px){
+  .wo-header{padding-left:12px!important;padding-right:12px!important}
+  .wo-hero{
+    width:100%!important;
+    padding-left:16px!important;
+    padding-right:16px!important;
+  }
+  .wo-workspace{
+    width:100%!important;
+    padding-left:12px!important;
+    padding-right:12px!important;
+  }
+  .wo-connect,.wo-contact-strip{
+    width:calc(100% - 24px)!important;
+    max-width:calc(100% - 24px)!important;
+    margin-left:12px!important;
+    margin-right:12px!important;
+  }
+  .wo-orders-panel{
+    width:100%!important;
+    padding-left:12px!important;
+    padding-right:12px!important;
+  }
+  .wo-footer{
+    width:100%!important;
+    padding-left:14px!important;
+    padding-right:14px!important;
+  }
+  .wo-hero-art{overflow:hidden}
+  .wo-art-note{right:10px}
+}
+
+/* Green forest accents — remove the accidental Salesforce-blue layer. */
+.wo-compass-bar i,
+.wo-step-track span.active,
+.wo-step-track span.complete,
+.wo-progress i,
+.wo-timeline li>i{background:#426e4b!important}
+.wo-completion strong,
+.wo-compass-steps>div>span,
+.wo-step-nav button.is-active,
+.wo-demo-attachment>a,
+.wo-feature-icon,
+.wo-extra-grid label>strong,
+.wo-plan-tag,
+.wo-order-number,
+.wo-timeline summary,
+.wo-security-icon{color:#315b3a!important}
+.wo-step-nav button.is-active,
+.wo-plan-card:has(input:checked),
+.wo-extra-grid label:has(input:checked),
+.wo-domain-options label:has(input:checked),
+.wo-feature:has(input:checked){
+  border-color:#426e4b!important;
+  background:#f3f7f2!important;
+  color:#285338!important;
+  box-shadow:inset 0 0 0 1px rgba(66,110,75,.08)!important;
+}
+.wo-order-howto,.wo-order-howto li,.wo-demo-attachment,
+.wo-compass-steps>div,.wo-price-note,.wo-plan-enterprise,
+.wo-pricing-metrics>div,.wo-project-summary>div,
+.wo-order-meta>span,.wo-security,.wo-estimate{
+  background:#fff!important;
+}
+.wo-panel,.wo-request-panel,.wo-side-card,.wo-scope-card,
+.wo-orders-panel,.wo-pricing,.wo-order-compass,.wo-price-box,
+.wo-plan-card,.wo-order-card,.wo-security,.wo-footer{
+  background:#fff!important;
+}
+.wo-callout{background:#fff!important;border-left-color:#426e4b!important}
+.wo-help-card,.wo-toast{background:#285338!important}
+.wo-status{background:#edf4eb!important;color:#315b3a!important}
+.wo-hero-art{background:#fff!important}
