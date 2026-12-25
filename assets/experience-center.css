@@ -4015,3 +4015,11 @@ body.ec-category-options-open{overflow:hidden;}
 .ec-uipx-guidelines article p{margin:5px 0}
 .ec-uipx-guidelines article small{color:#69766e}
 @media(max-width:700px){.ec-uipx-industry-group select{font-size:16px}.ec-industry-palette-swatches span:not(.ec-industry-empty){width:30px;height:30px}}
+
+/* Keep the original editor directly beneath the full website preview */
+.ec-preview-head-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+.ec-edit-jump{border:1px solid #315b3c;background:#315b3c;color:#fff;border-radius:8px;padding:9px 13px;font:700 11px Manrope,Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.ec-edit-jump:hover,.ec-edit-jump:focus-visible{background:#24482e;outline:2px solid #a7c7a8;outline-offset:2px}
+.ec-customizer-panel-primary{margin:16px 0 20px;scroll-margin-top:18px}
+.ec-customizer-panel-primary.ec-editor-focus{outline:3px solid #91b995;outline-offset:3px;transition:outline-color .3s}
+@media(max-width:700px){.ec-preview-head{align-items:flex-start;flex-wrap:wrap}.ec-preview-head-actions{width:100%;justify-content:space-between}.ec-edit-jump{min-height:40px;font-size:12px}.ec-customizer-panel-primary{padding:13px;margin:12px 0 16px}}
