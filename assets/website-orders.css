@@ -1095,3 +1095,17 @@ img,svg,video,iframe,canvas{max-width:100%}
   .wo-header nav{gap:8px}
   .wo-footer>div{flex-wrap:wrap}
 }
+
+
+/* Mobile viewport alignment: keep the full-screen project studio flush to both edges.
+   The earlier full-screen rule sets margin:0; later narrow shell widths left a blank strip.
+   Restore the intended full viewport width without changing inner section padding. */
+@media(max-width:650px){
+  html,body{width:100%;max-width:100%;}
+  main.wo-shell,.wo-shell{
+    width:100%!important;
+    max-width:100%!important;
+    margin-left:0!important;
+    margin-right:0!important;
+  }
+}
