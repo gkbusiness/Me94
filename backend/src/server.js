@@ -13,6 +13,7 @@ import { fileURLToPath } from "node:url";
 import { registerBusinessRoutes } from "./business-routes.js";
 import { registerWebsiteOrderRoutes, registerRazorpayWebhook } from "./website-orders.js";
 import { registerPortalRoutes } from "./portal-routes.js";
+import { registerAiRoutes } from "./ai-routes.js";
 
 const { Pool } = pg;
 const app = express();
@@ -44,7 +45,7 @@ app.use(cors({
   origin: APP_ORIGIN,
   credentials: true,
   methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
-  allowedHeaders: ["Content-Type"]
+  allowedHeaders: ["Content-Type", "Idempotency-Key"]
 }));
 // Verify payment webhook signatures against the original request bytes.
 registerRazorpayWebhook(app, { pool });
@@ -108,6 +109,7 @@ async function requireMembership(req, res, next) {
 registerPortalRoutes(app, { pool, requireAuth, requireMembership, limitAuth });
 registerBusinessRoutes(app, { pool, requireAuth, requireMembership });
 registerWebsiteOrderRoutes(app, { pool, requireAuth, requireMembership });
+registerAiRoutes(app, { pool, requireAuth, requireMembership });
 // Serve the product UI and API from one origin in production.
 app.use("/assets", express.static(path.join(REPOSITORY_ROOT, "assets"), {
   fallthrough: false,
@@ -116,7 +118,7 @@ app.use("/assets", express.static(path.join(REPOSITORY_ROOT, "assets"), {
 }));
 app.get("/", (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, "index.html")));
 app.get("/app.html", (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, "app.html")));
-for (const page of ["sign-in.html","owner-sign-in.html","admin-sign-in.html","customer-sign-in.html","admin-control-center.html","customer-workspace.html","customer-activate.html"]) {
+for (const page of ["sign-in.html","owner-sign-in.html","admin-sign-in.html","customer-sign-in.html","admin-control-center.html","ai-command-center.html","customer-workspace.html","customer-activate.html"]) {
   app.get("/" + page, (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, page)));
 }
 app.get("/manifest.webmanifest", (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, "manifest.webmanifest")));

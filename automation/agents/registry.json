@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "product": "BusinessOS",
+  "orchestrator": {
+    "key": "master_orchestrator",
+    "displayName": "BusinessOS Master AI",
+    "status": "planned",
+    "responsibilities": [
+      "understand_owner_goal",
+      "create_bounded_tasks",
+      "select_specialist_agents",
+      "validate_outputs",
+      "enforce_approval_policy",
+      "summarize_execution"
+    ]
+  },
+  "agents": [
+    {
+      "key": "research_agent",
+      "displayName": "Research Agent",
+      "role": "research",
+      "status": "planned",
+      "allowedActions": ["search_authorized_sources", "summarize_public_business_information"],
+      "blockedActions": ["send_messages", "purchase", "change_accounts"]
+    },
+    {
+      "key": "qualification_agent",
+      "displayName": "Lead Qualification Agent",
+      "role": "qualification",
+      "status": "planned",
+      "allowedActions": ["score_evidence_based_fit", "classify_inbound_intent"],
+      "blockedActions": ["invent_customer_facts", "send_messages"]
+    },
+    {
+      "key": "content_agent",
+      "displayName": "Marketing Content Agent",
+      "role": "content",
+      "status": "planned",
+      "allowedActions": ["draft_personalized_content", "adapt_approved_templates"],
+      "blockedActions": ["publish_without_approval", "make_unverified_claims"]
+    },
+    {
+      "key": "conversation_agent",
+      "displayName": "Customer Conversation Agent",
+      "role": "conversation",
+      "status": "planned",
+      "allowedActions": ["classify_inbound_replies", "draft_customer_responses"],
+      "blockedActions": ["contact_without_permission", "ignore_opt_out", "make_unapproved_commitments"]
+    },
+    {
+      "key": "crm_agent",
+      "displayName": "CRM Agent",
+      "role": "crm",
+      "status": "planned",
+      "allowedActions": ["create_or_update_authorized_crm_records", "create_follow_up_tasks"],
+      "blockedActions": ["cross_organization_access", "delete_records_without_approval"]
+    },
+    {
+      "key": "analytics_agent",
+      "displayName": "Analytics Agent",
+      "role": "analytics",
+      "status": "planned",
+      "allowedActions": ["summarize_verified_metrics", "report_data_gaps"],
+      "blockedActions": ["fabricate_metrics", "present_targets_as_actual_results"]
+    },
+    {
+      "key": "quality_agent",
+      "displayName": "Quality and Policy Agent",
+      "role": "quality",
+      "status": "planned",
+      "allowedActions": ["validate_outputs", "check_policy_and_permission_flags"],
+      "blockedActions": ["approve_its_own_high_risk_actions"]
+    }
+  ],
+  "approvalPolicy": {
+    "autonomous": [
+      "internal_research",
+      "draft_generation",
+      "classification",
+      "deduplication",
+      "internal_reporting"
+    ],
+    "requiresOwnerApproval": [
+      "external_promotional_send",
+      "bulk_campaign_launch",
+      "pricing_exception",
+      "public_content_publish",
+      "financial_action",
+      "account_permission_change",
+      "irreversible_data_change"
+    ],
+    "alwaysEnforce": [
+      "channel_permission",
+      "suppression_and_opt_out",
+      "platform_terms",
+      "rate_limits",
+      "tenant_isolation",
+      "audit_logging"
+    ]
+  }
+}

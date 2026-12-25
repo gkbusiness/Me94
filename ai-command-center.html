@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f9f6">
+<title>AI Command Center · BusinessOS</title>
+<link rel="stylesheet" href="assets/portal-workspace.css">
+<link rel="stylesheet" href="assets/ui-polish.css?v=20261221-premium-ui">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+.ai-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:26px 0}.ai-hero h1{margin:8px 0}.ai-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.ai-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;min-width:0}.ai-card strong{display:block;font:800 25px Manrope;margin:8px 0 4px}.ai-card small,.muted{color:var(--muted)}.agent-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.agent{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}.agent-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.agent h3{font-size:13px;margin:9px 0 4px}.agent p{font-size:11px;color:var(--muted);margin:0;line-height:1.5}.pill{display:inline-flex;border-radius:30px;padding:5px 8px;background:#eef3ee;color:#42634d;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}.pill.warn{background:#fff4df;color:#8a5b0c}.pill.error{background:#fdecec;color:#9d3030}.ai-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ai-form label{display:grid;gap:6px;color:var(--muted);font-size:11px;font-weight:700}.ai-form label.wide{grid-column:1/-1}.ai-form input,.ai-form select,.ai-form textarea,.api-config input{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;background:#fff;color:var(--ink);font:inherit;font-size:12px;min-width:0}.ai-form textarea{min-height:100px;resize:vertical}.ai-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.ai-actions button,.ai-button{border:0;border-radius:9px;padding:11px 14px;background:var(--green);color:#fff;font-size:11px;font-weight:800;cursor:pointer}.ai-actions button.secondary{background:#eef3ee;color:#31563b}.ai-actions button:disabled{opacity:.5;cursor:wait}.api-config{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.api-config input{flex:1;min-width:220px}.table-wrap td{white-space:normal;min-width:110px}.empty{padding:15px;color:var(--muted);font-size:12px}.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px}.section-title h2{margin:0}.section-title p{font-size:11px;color:var(--muted)}.approval-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-top:1px solid #edf0ed}.approval-row:first-child{border-top:0}.approval-row strong{font-size:12px}.approval-row p{font-size:11px;color:var(--muted);margin:4px 0}.notice a{color:var(--green);font-weight:800}@media(max-width:850px){.agent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ai-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.ai-hero{align-items:flex-start;flex-direction:column}.ai-form{grid-template-columns:1fr}.ai-form label.wide{grid-column:auto}.agent-grid{grid-template-columns:1fr 1fr}.approval-row{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="portal-top"><a class="brand" href="app.html"><span class="brand-mark">b.</span>BusinessOS</a><div><span class="role-pill">OWNER AI WORKSPACE</span><a class="quiet" href="app.html">Back to workspace</a></div></header>
+<main class="workspace">
+  <div class="ai-hero"><div><span class="eyebrow">AI ORCHESTRATION · PHASE 1</span><h1>AI Command Center</h1><p class="muted">One Master AI, specialist agents, governed tasks and owner approvals.</p></div><button id="refresh" class="primary">Refresh data</button></div>
+  <div id="status" class="notice" role="status" aria-live="polite">Connecting to your BusinessOS account…</div>
+  <section class="panel">
+    <div class="panel-head"><div><span class="eyebrow">CONNECTION</span><h2>BusinessOS API</h2></div></div>
+    <div class="api-config"><input id="apiBase" type="url" placeholder="API base URL (blank = same origin)" aria-label="API base URL"><button id="saveApi" class="primary">Save connection</button><a href="owner-sign-in.html">Owner sign in ↗</a></div>
+    <p class="footnote">Use the same API origin as your authenticated Owner workspace. Never enter provider API keys here.</p>
+  </section>
+  <section class="ai-grid" aria-label="AI system summary">
+    <article class="ai-card"><small>Registered agents</small><strong id="agentCount">—</strong><small>Tenant-scoped registry</small></article>
+    <article class="ai-card"><small>Open tasks</small><strong id="taskCount">—</strong><small>Queued, assigned or running</small></article>
+    <article class="ai-card"><small>Pending approvals</small><strong id="approvalCount">—</strong><small>Owner decisions required</small></article>
+    <article class="ai-card"><small>Orchestration</small><strong id="n8nState">—</strong><small>Configured status is server-reported</small></article>
+  </section>
+  <section class="panel">
+    <div class="section-title"><div><span class="eyebrow">SPECIALIST WORKFORCE</span><h2>AI Agents</h2><p>Agents are planned until a provider and workflow are connected and tested.</p></div></div>
+    <div id="agents" class="agent-grid"><div class="empty">Loading agents…</div></div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><span class="eyebrow">TASK DELEGATION</span><h2>Give work to Master AI</h2></div></div>
+    <form id="taskForm" class="ai-form">
+      <label>Task type<select id="taskType" required><option value="internal_research">Internal research</option><option value="draft_generation">Draft generation</option><option value="lead_classification">Lead classification</option><option value="internal_report">Internal report</option><option value="external_message_draft">External message draft · approval gated</option><option value="bulk_campaign_plan">Bulk campaign plan · approval gated</option><option value="public_publish">Public publishing · approval gated</option></select></label>
+      <label>Task title<input id="taskTitle" maxlength="200" minlength="3" required placeholder="Example: Research website needs in a customer segment"></label>
+      <label class="wide">Instructions<textarea id="taskInstructions" maxlength="6000" minlength="5" required placeholder="Explain the goal, scope, expected result and any constraints."></textarea></label>
+      <div class="wide ai-actions"><button type="submit" id="createTask">Create task</button><span class="muted">Internal tasks may run autonomously when n8n is connected. External actions remain approval-gated and connector-disabled in this phase.</span></div>
+    </form>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><span class="eyebrow">OWNER CONTROL</span><h2>Approval queue</h2></div></div>
+    <div id="approvals"><div class="empty">Loading approvals…</div></div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><span class="eyebrow">EXECUTION HISTORY</span><h2>Recent tasks</h2></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Task</th><th>Type</th><th>Status</th><th>Risk</th><th>Created</th></tr></thead><tbody id="tasks"><tr><td colspan="5">Loading tasks…</td></tr></tbody></table></div>
+  </section>
+  <p class="footnote">Phase 1 foundation only. No AI model is active until credentials are added in n8n and an imported workflow passes end-to-end tests. Public contact details do not imply permission to send marketing messages. Opt-outs and platform limits always take priority.</p>
+</main>
+<script>
+(() => {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  const safe = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const apiBase = () => (localStorage.getItem("businessos.apiBase") || "").replace(/\/$/, "");
+  let organizationId = localStorage.getItem("businessos.organizationId") || "";
+  let currentTasks = [];
+  async function api(path, options={}) {
+    const response = await fetch(apiBase()+path, { ...options, credentials:"include", headers:{"Content-Type":"application/json",...(options.headers||{})} });
+    const data = await response.json().catch(()=>({}));
+    if (!response.ok) throw new Error(data.error || "API request failed ("+response.status+")");
+    return data;
+  }
+  function status(message, kind="info") {
+    $("#status").textContent = message;
+    $("#status").style.borderColor = kind==="error" ? "#e5b5b5" : "";
+  }
+  function renderAgents(items) {
+    $("#agentCount").textContent = items.length;
+    $("#agents").innerHTML = items.map(a => `<article class="agent"><div class="agent-top"><span class="pill">${safe(a.agent_role)}</span><span class="pill ${a.status==="error"?"error":a.status==="active"?"":"warn"}">${safe(a.status)}</span></div><h3>${safe(a.display_name)}</h3><p>${safe(a.description || "Specialist responsibility is defined; activation awaits provider and workflow setup.")}</p></article>`).join("") || '<div class="empty">No agents configured.</div>';
+  }
+  function renderTasks(items) {
+    currentTasks = items;
+    const open = items.filter(t => ["queued","planning","assigned","running","waiting_approval"].includes(t.status)).length;
+    $("#taskCount").textContent = open;
+    $("#tasks").innerHTML = items.map(t => `<tr><td><strong>${safe(t.title)}</strong><br><small>${safe(t.id)}</small></td><td>${safe(t.task_type)}</td><td><span class="pill ${t.status==="failed"?"error":t.status==="waiting_approval"?"warn":""}">${safe(t.status)}</span></td><td>${safe(t.risk_level)}</td><td>${new Date(t.created_at).toLocaleString()}</td></tr>`).join("") || '<tr><td colspan="5" class="empty">No tasks yet.</td></tr>';
+  }
+  function renderApprovals(items) {
+    $("#approvalCount").textContent = items.filter(a=>a.status==="pending").length;
+    $("#approvals").innerHTML = items.map(a => `<div class="approval-row"><div><strong>${safe(a.action_summary)}</strong><p>${safe(a.action_type)} · ${safe(a.status)} · ${new Date(a.requested_at).toLocaleString()}</p></div>${a.status==="pending"?`<div class="ai-actions"><button class="secondary" data-approval="${safe(a.id)}" data-decision="reject">Reject</button><button data-approval="${safe(a.id)}" data-decision="approve">Approve</button></div>`:""}</div>`).join("") || '<div class="empty">No approval requests.</div>';
+  }
+  async function load() {
+    $("#refresh").disabled = true;
+    try {
+      const me = await api("/api/v1/me");
+      const orgs = me.organizations || [];
+      if (!organizationId || !orgs.some(o=>o.id===organizationId)) {
+        organizationId = orgs[0]?.id || "";
+        if (organizationId) localStorage.setItem("businessos.organizationId", organizationId);
+      }
+      if (!organizationId) throw new Error("No Owner workspace found. Sign in with an Owner account first.");
+      const root = "/api/v1/organizations/"+encodeURIComponent(organizationId)+"/ai/";
+      const [agents,tasks,approvals] = await Promise.all([api(root+"agents"),api(root+"tasks"),api(root+"approvals")]);
+      renderAgents(agents.agents || []);
+      renderTasks(tasks.tasks || []);
+      renderApprovals(approvals.approvals || []);
+      $("#n8nState").textContent = tasks.tasks?.some(t=>t.status==="assigned"||t.status==="running") ? "Active" : "Setup";
+      status("Connected · "+(orgs.find(o=>o.id===organizationId)?.name || "Owner workspace"));
+    } catch (error) {
+      status(error.message+" · Check API URL and Owner sign-in.", "error");
+      $("#n8nState").textContent = "Offline";
+    } finally { $("#refresh").disabled = false; }
+  }
+  $("#saveApi").addEventListener("click",()=>{const value=$("#apiBase").value.trim().replace(/\/$/,"");if(value)localStorage.setItem("businessos.apiBase",value);else localStorage.removeItem("businessos.apiBase");load();});
+  $("#apiBase").value = apiBase();
+  $("#refresh").addEventListener("click",load);
+  $("#taskForm").addEventListener("submit",async e=>{
+    e.preventDefault(); const button=$("#createTask"); button.disabled=true;
+    try {
+      const result=await api("/api/v1/organizations/"+encodeURIComponent(organizationId)+"/ai/tasks",{method:"POST",body:JSON.stringify({taskType:$("#taskType").value,title:$("#taskTitle").value,instructions:$("#taskInstructions").value,inputData:{source:"owner_command_center"}})});
+      $("#taskTitle").value="";$("#taskInstructions").value="";
+      status("Task created · "+result.task.status);
+      await load();
+    } catch(error){status(error.message,"error");}
+    finally{button.disabled=false;}
+  });
+  $("#approvals").addEventListener("click",async e=>{
+    const button=e.target.closest("[data-approval]"); if(!button)return;
+    button.disabled=true;
+    try{
+      const id=button.dataset.approval, decision=button.dataset.decision;
+      await api("/api/v1/organizations/"+encodeURIComponent(organizationId)+"/ai/approvals/"+encodeURIComponent(id)+"/decision",{method:"POST",body:JSON.stringify({decision,note:"Reviewed in BusinessOS AI Command Center"})});
+      status("Approval "+decision+" recorded."); await load();
+    }catch(error){status(error.message,"error");button.disabled=false;}
+  });
+  load();
+})();
+</script>
+</body>
+</html>
