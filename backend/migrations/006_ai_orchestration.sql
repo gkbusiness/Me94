@@ -53,10 +53,10 @@ CREATE TABLE IF NOT EXISTS ai_tasks (
   updated_at timestamptz NOT NULL DEFAULT now(),
   CONSTRAINT ai_tasks_parent_same_org_fk
     FOREIGN KEY (organization_id, parent_task_id)
-    REFERENCES ai_tasks(organization_id, id) ON DELETE SET NULL,
+    REFERENCES ai_tasks(organization_id, id) ON DELETE SET NULL (parent_task_id),
   CONSTRAINT ai_tasks_agent_same_org_fk
     FOREIGN KEY (organization_id, assigned_agent_id)
-    REFERENCES ai_agents(organization_id, id) ON DELETE SET NULL,
+    REFERENCES ai_agents(organization_id, id) ON DELETE SET NULL (agent_id) (assigned_agent_id),
   UNIQUE (organization_id, idempotency_key)
 );
 
@@ -104,7 +104,7 @@ CREATE TABLE IF NOT EXISTS ai_execution_events (
   created_at timestamptz NOT NULL DEFAULT now(),
   CONSTRAINT ai_events_task_same_org_fk
     FOREIGN KEY (organization_id, task_id)
-    REFERENCES ai_tasks(organization_id, id) ON DELETE SET NULL,
+    REFERENCES ai_tasks(organization_id, id) ON DELETE SET NULL (task_id),
   CONSTRAINT ai_events_agent_same_org_fk
     FOREIGN KEY (organization_id, agent_id)
     REFERENCES ai_agents(organization_id, id) ON DELETE SET NULL
