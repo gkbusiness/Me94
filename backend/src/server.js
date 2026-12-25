@@ -118,7 +118,7 @@ app.use("/assets", express.static(path.join(REPOSITORY_ROOT, "assets"), {
 }));
 app.get("/", (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, "index.html")));
 app.get("/app.html", (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, "app.html")));
-for (const page of ["sign-in.html","owner-sign-in.html","admin-sign-in.html","customer-sign-in.html","admin-control-center.html","customer-workspace.html","customer-activate.html"]) {
+for (const page of ["sign-in.html","owner-sign-in.html","admin-sign-in.html","customer-sign-in.html","admin-control-center.html","ai-command-center.html","customer-workspace.html","customer-activate.html"]) {
   app.get("/" + page, (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, page)));
 }
 app.get("/manifest.webmanifest", (_req, res) => res.sendFile(path.join(REPOSITORY_ROOT, "manifest.webmanifest")));
