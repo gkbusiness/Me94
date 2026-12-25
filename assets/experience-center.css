@@ -4023,3 +4023,16 @@ body.ec-category-options-open{overflow:hidden;}
 .ec-customizer-panel-primary{margin:16px 0 20px;scroll-margin-top:18px}
 .ec-customizer-panel-primary.ec-editor-focus{outline:3px solid #91b995;outline-offset:3px;transition:outline-color .3s}
 @media(max-width:700px){.ec-preview-head{align-items:flex-start;flex-wrap:wrap}.ec-preview-head-actions{width:100%;justify-content:space-between}.ec-edit-jump{min-height:40px;font-size:12px}.ec-customizer-panel-primary{padding:13px;margin:12px 0 16px}}
+
+/* Experience Center — integrated editor toolbar and category workspace */
+.ec-editor-toolbar{position:sticky;top:8px;z-index:12;margin:-2px -2px 15px;padding:10px;background:#f4f8f2;border:1px solid #dce7d9;border-radius:12px;box-shadow:0 5px 18px #203b2410}
+.ec-editor-toolbar-main{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ec-editor-device-tools,.ec-editor-history-tools,.ec-editor-tabs{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.ec-editor-toolbar button{border:1px solid #dce6d9;background:#fff;color:#405545;border-radius:7px;padding:7px 9px;font-size:9px;font-weight:700;line-height:1.2}
+.ec-editor-toolbar button[aria-pressed=true]{background:#294f34;border-color:#294f34;color:#fff}
+.ec-editor-toolbar button:disabled{opacity:.4;cursor:not-allowed}
+.ec-editor-tabs{border-top:1px solid #e0e9dd;margin-top:9px;padding-top:9px}
+.ec-editor-tabs button{min-width:66px}
+.ec-editor-group[hidden]{display:none!important}
+.ec-editor-group{scroll-margin-top:80px}
+@media(max-width:620px){.ec-editor-toolbar{position:relative;top:auto;margin:0 0 12px;padding:8px}.ec-editor-toolbar-main{align-items:stretch}.ec-editor-device-tools,.ec-editor-history-tools{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.ec-editor-toolbar button{min-height:34px;padding:7px 5px;font-size:8px}.ec-editor-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.ec-editor-tabs button{min-width:0;font-size:8px;padding:7px 3px}}
