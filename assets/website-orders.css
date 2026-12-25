@@ -1394,3 +1394,133 @@ body{position:relative;overflow-x:clip}
  .wo-header nav a{font-size:8px!important}
  .wo-hero,.wo-workspace{padding-inline:12px!important}
 }
+
+
+/* Landing-page visual match — typography, palette, surfaces and interaction only.
+   Existing order structure, fields, pricing logic and responsive stacking are preserved. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{
+ --wo-ink:#14201d;
+ --wo-muted:#66736e;
+ --wo-line:#e5eae5;
+ --wo-paper:#fbfcf9;
+ --wo-soft:#f4f7f1;
+ --wo-green:#173b32;
+ --wo-green-2:#527767;
+ --wo-lime:#c8f169;
+ --wo-white:#fff;
+ --wo-shadow:0 18px 48px rgba(25,53,41,.075);
+ font-family:'DM Sans',sans-serif;
+ color:var(--wo-ink);
+}
+html,body{background:var(--wo-paper)!important;color:var(--wo-ink)!important;font-family:'DM Sans',sans-serif!important}
+.wo-header{
+ background:rgba(251,252,249,.92)!important;
+ -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+ border-bottom:1px solid #edf0eb!important;
+ box-shadow:none!important;
+}
+.wo-brand{font:800 19px 'Manrope',sans-serif!important;letter-spacing:-1px;color:#14201d!important}
+.wo-mark{background:#173b32!important;color:#fff!important;border-radius:11px!important}
+.wo-brand small{font-family:'DM Sans',sans-serif!important;letter-spacing:.12em;color:#87938b!important}
+.wo-header nav a{font:600 12px 'DM Sans',sans-serif!important;color:#53615b!important}
+.wo-header nav a:hover{color:#1a6a51!important}
+.wo-shell{background:transparent!important}
+.wo-hero{background:transparent!important}
+.wo-hero-copy{background:transparent!important}
+.wo-eyebrow{color:#527767!important;letter-spacing:.12em!important}
+.wo-eyebrow i{background:#7ab65d!important;box-shadow:0 0 0 4px #edf6e8!important}
+.wo-hero h1,.wo-section-heading h2,.wo-wizard-head h3,
+.wo-pricing-head h3,.wo-side-card h3,.wo-scope-card h3,
+.wo-project-heading h2{
+ font-family:'Manrope',sans-serif!important;
+ color:#14201d!important;letter-spacing:-.065em!important;
+}
+.wo-hero h1{font-weight:600!important;line-height:1.02!important}
+.wo-hero h1 em{font-family:Georgia,'Times New Roman',serif!important;font-weight:400!important;color:#527767!important}
+.wo-hero-copy>p,.wo-section-heading p,.wo-pricing-head p,
+.wo-side-card p,.wo-scope-card p{color:#69766f!important;line-height:1.85!important}
+.wo-hero-points span{background:#fff!important;border:1px solid #e5eae5!important;color:#53615b!important;border-radius:30px!important}
+.wo-hero-points span b{color:#527767!important}
+.wo-hero-art{
+ background:#fff!important;border:1px solid #e4e9e3!important;
+ border-radius:13px!important;box-shadow:0 25px 65px rgba(25,53,41,.09)!important;
+}
+.wo-art-top,.wo-art-browser,.wo-art-bottom{border-color:#edf0ed!important;color:#87938b!important}
+.wo-art-window{background:#fff!important;border-color:#e4e9e3!important;border-radius:10px!important}
+.wo-art-copy small{color:#87938b!important}
+.wo-art-copy b{font-family:'Manrope',sans-serif!important;color:#14201d!important}
+.wo-art-copy>span{background:#e8eee5!important}
+.wo-art-copy>i{background:#d7e8c2!important}
+.wo-art-photo{background:#edf4e9!important}
+.wo-art-photo>div{background:#c8e69a!important}
+.wo-art-note{background:#fff!important;border:1px solid #e7ece6!important;border-radius:8px!important;box-shadow:0 12px 30px #183b2c12!important}
+.wo-art-note>b{background:#edf5e7!important;color:#4b805b!important}
+.wo-connect{
+ background:#fff!important;border:1px solid #e4e9e3!important;
+ border-left:3px solid #527767!important;border-radius:8px!important;
+ box-shadow:0 8px 24px rgba(25,53,41,.035)!important;
+}
+.wo-connect-icon{background:#edf4e9!important;color:#477455!important}
+.wo-connect b{font-family:'Manrope',sans-serif!important;color:#14201d!important}
+.wo-connect p{color:#748078!important}
+.wo-button,.wo-button-dark,.wo-button-whatsapp{
+ background:#173b32!important;border:1px solid #173b32!important;
+ color:#fff!important;border-radius:6px!important;box-shadow:none!important;
+ font-family:'Manrope',sans-serif!important;
+}
+.wo-button:hover,.wo-button-dark:hover,.wo-button-whatsapp:hover{background:#245443!important;border-color:#245443!important}
+.wo-button-quiet,.wo-quiet{background:transparent!important;color:#33443b!important;border-color:#dce3dc!important}
+.wo-workspace{background:transparent!important}
+.wo-section-heading{border-color:#e5eae5!important}
+.wo-section-heading h2{font-size:clamp(30px,4vw,48px)!important}
+.wo-private{color:#66736e!important}
+.wo-private span{color:#527767!important}
+.wo-order-compass,.wo-request-panel,.wo-side-card,.wo-scope-card,
+.wo-pricing,.wo-orders-panel,.wo-order-card,.wo-plan-card,
+.wo-price-box,.wo-pricing-insights,.wo-estimate,.wo-security{
+ background:#fff!important;border:1px solid #e5eae5!important;
+ border-radius:8px!important;box-shadow:0 8px 26px rgba(25,53,41,.035)!important;
+}
+.wo-order-compass{border-radius:10px!important}
+.wo-compass-top h3,.wo-wizard-head h3,.wo-pricing-head h3{font-family:'Manrope',sans-serif!important;letter-spacing:-.045em!important}
+.wo-compass-bar{background:#e8eee5!important}
+.wo-compass-bar i,.wo-step-track span.active,.wo-step-track span.complete,
+.wo-progress i,.wo-timeline li>i{background:#527767!important}
+.wo-compass-steps>div{background:#fbfcf9!important;border-color:#e5eae5!important}
+.wo-compass-steps>div>span,.wo-completion strong,
+.wo-step-nav button.is-active,.wo-order-number,.wo-plan-tag,
+.wo-timeline summary{color:#315b43!important}
+.wo-step-nav button{font-family:'DM Sans',sans-serif!important}
+.wo-step-nav button.is-active{background:#edf4e9!important;border-color:#b9cfb4!important}
+.wo-order-howto,.wo-demo-attachment,.wo-callout,.wo-price-note{
+ background:#fbfcf9!important;border:1px solid #e5eae5!important;border-radius:7px!important;
+}
+.wo-callout{border-left:3px solid #527767!important}
+.wo-demo-icon,.wo-feature-icon,.wo-connect-icon,.wo-security-icon{
+ background:#edf4e9!important;color:#477455!important;
+}
+.wo-field{font-family:'DM Sans',sans-serif!important;color:#34443b!important}
+.wo-field input,.wo-field select,.wo-field textarea{
+ border:1px solid #dce3dc!important;border-radius:6px!important;
+ background:#fff!important;color:#14201d!important;
+ font-family:'DM Sans',sans-serif!important;box-shadow:none!important;
+}
+.wo-field input:focus,.wo-field select:focus,.wo-field textarea:focus{
+ border-color:#527767!important;box-shadow:0 0 0 3px rgba(82,119,103,.13)!important;
+}
+.wo-feature,.wo-extra-grid label,.wo-domain-options label{
+ background:#fff!important;border:1px solid #e5eae5!important;border-radius:7px!important;
+}
+.wo-feature:has(input:checked),.wo-extra-grid label:has(input:checked),
+.wo-domain-options label:has(input:checked),.wo-plan-card:has(input:checked){
+ background:#f4f8f0!important;border-color:#8fae8d!important;
+ box-shadow:inset 0 0 0 1px rgba(82,119,103,.08)!important;
+}
+.wo-plan-card>strong,.wo-price-current,.wo-price-value{color:#173b32!important}
+.wo-plan-card em{color:#527767!important}
+.wo-status{background:#edf5e7!important;color:#315b43!important}
+.wo-help-card,.wo-toast{background:#173b32!important;border-radius:8px!important}
+.wo-footer{background:#fbfcf9!important;border-top:1px solid #e5eae5!important}
+.wo-footer a{color:#637168!important}
+@media(prefers-reduced-motion:reduce){.wo-button,.wo-plan-card,.wo-feature{transition:none!important}}
