@@ -1042,3 +1042,37 @@ body{overflow-x:clip}
  .achievement-primary>strong{font-size:42px}
 }
 @media(max-width:380px){.achievement-grid{grid-template-columns:1fr}}
+
+
+/* Prominent transparent Experience Center launch card on the main landing page. */
+.experience-spotlight{padding-block:clamp(28px,4vw,54px)}
+.experience-spotlight-card{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);align-items:center;gap:clamp(22px,5vw,70px);min-height:390px;padding:clamp(26px,5vw,58px);overflow:hidden;border:1px solid rgba(188,207,185,.72);border-radius:26px;background:linear-gradient(118deg,rgba(244,249,240,.94),rgba(255,255,255,.82) 55%,rgba(235,245,237,.9));box-shadow:0 22px 65px rgba(35,68,43,.09);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.experience-spotlight-glow{position:absolute;z-index:-1;width:430px;height:430px;right:7%;top:-48%;border-radius:50%;background:radial-gradient(circle,rgba(156,195,143,.27),rgba(156,195,143,0) 68%);pointer-events:none}
+.experience-spotlight-copy{position:relative;z-index:2;max-width:610px}
+.experience-spotlight-kicker{display:inline-flex;align-items:center;gap:9px;color:#547454;font-size:9px;font-weight:900;letter-spacing:.15em}
+.experience-spotlight-kicker i{width:7px;height:7px;border-radius:50%;background:#6e9b61;box-shadow:0 0 0 5px rgba(110,155,97,.12)}
+.experience-spotlight-copy h2{margin:20px 0 14px;color:#243b2b;font:750 clamp(34px,4.6vw,58px)/1.04 Manrope,sans-serif;letter-spacing:-.065em}
+.experience-spotlight-copy h2 em{color:#668766;font:400 1em Georgia,serif}
+.experience-spotlight-copy p{max-width:520px;margin:0;color:#68796b;font-size:13px;line-height:1.85}
+.experience-spotlight-button{display:inline-flex;align-items:center;justify-content:center;gap:24px;min-height:58px;margin-top:25px;padding:0 23px;border:1px solid #234d31;border-radius:11px;background:linear-gradient(135deg,#285a39,#173f29);color:#fff;text-decoration:none;font-size:13px;font-weight:850;box-shadow:0 12px 25px rgba(31,78,47,.2);transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.experience-spotlight-button b{font-size:19px;font-weight:500}
+.experience-spotlight-button:hover{transform:translateY(-3px);background:linear-gradient(135deg,#347348,#1b4a30);box-shadow:0 17px 32px rgba(31,78,47,.25)}
+.experience-spotlight-note{display:block;margin-top:16px;color:#89988a;font-size:8px;font-weight:850;letter-spacing:.14em}
+.experience-spotlight-visual{position:relative;min-height:290px;display:grid;place-items:center;perspective:900px}
+.spotlight-window{position:absolute;width:min(82%,360px);height:245px;overflow:hidden;border:1px solid rgba(211,224,210,.95);border-radius:13px;background:rgba(255,255,255,.92);box-shadow:0 24px 55px rgba(33,65,42,.14)}
+.spotlight-window-back{transform:translate(-14px,-9px) rotate(-7deg);opacity:.65}
+.spotlight-window-front{transform:translate(14px,12px) rotate(3deg);z-index:1}
+.spotlight-window-top{height:26px;display:flex;align-items:center;gap:4px;padding:0 9px;border-bottom:1px solid #edf1eb;background:#fbfcfa}
+.spotlight-window-top i{width:5px;height:5px;border-radius:50%;background:#c6d2c3}
+.spotlight-window-top span{margin-left:7px;color:#8a988b;font-size:6px;font-weight:850;letter-spacing:.09em}
+.spotlight-window-art{height:135px;margin:10px;border-radius:6px;background:linear-gradient(125deg,#dcebd7,#f4eee1 48%,#bfd4bd)}
+.spotlight-window-lines{display:grid;gap:5px;margin:10px}.spotlight-window-lines i{height:5px;width:78%;border-radius:8px;background:#e7ede5}.spotlight-window-lines i:nth-child(2){width:58%}.spotlight-window-lines i:nth-child(3){width:38%}
+.spotlight-preview-nav{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;color:#46594a;font-size:6px}.spotlight-preview-nav b{font-size:8px;letter-spacing:.06em}
+.spotlight-preview-hero{position:relative;min-height:145px;margin:0 9px;padding:16px;border-radius:6px;overflow:hidden;background:linear-gradient(115deg,#e7eee1,#f6f0e5)}
+.spotlight-preview-hero small{display:block;color:#6d8069;font-size:6px;font-weight:900;letter-spacing:.1em}
+.spotlight-preview-hero b{display:block;margin-top:9px;color:#314c36;font:700 25px/.98 Georgia,serif;letter-spacing:-.04em}
+.spotlight-preview-hero i{position:absolute;width:82px;height:82px;right:14px;bottom:10px;border-radius:50%;background:linear-gradient(135deg,#9bb894,#d7dfc9);box-shadow:inset -12px -8px 20px rgba(49,83,49,.12)}
+.spotlight-preview-foot{display:flex;justify-content:space-around;padding:9px 5px;color:#839082;font-size:6px;font-weight:850;letter-spacing:.08em}
+.spotlight-float-tag{position:absolute;z-index:3;right:0;bottom:9px;padding:10px 13px;border:1px solid rgba(205,220,201,.9);border-radius:9px;background:rgba(255,255,255,.9);color:#527052;font-size:9px;font-weight:850;box-shadow:0 10px 25px rgba(33,65,42,.1);backdrop-filter:blur(10px)}
+@media(max-width:760px){.experience-spotlight{padding-block:22px}.experience-spotlight-card{grid-template-columns:1fr;gap:8px;min-height:0;padding:25px 20px 22px;border-radius:19px}.experience-spotlight-copy h2{font-size:clamp(34px,10vw,46px)}.experience-spotlight-copy p{font-size:12px}.experience-spotlight-button{width:100%;min-height:56px;justify-content:space-between}.experience-spotlight-visual{min-height:260px;margin-top:4px}.spotlight-window{width:min(82%,320px);height:225px}.spotlight-preview-hero{min-height:128px}.spotlight-preview-hero b{font-size:23px}.spotlight-float-tag{right:2px;bottom:0;font-size:8px}}
+@media(prefers-reduced-motion:reduce){.experience-spotlight-button{transition:none}.experience-spotlight-button:hover{transform:none}}
