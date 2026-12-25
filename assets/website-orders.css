@@ -1524,3 +1524,56 @@ html,body{background:var(--wo-paper)!important;color:var(--wo-ink)!important;fon
 .wo-footer{background:#fbfcf9!important;border-top:1px solid #e5eae5!important}
 .wo-footer a{color:#637168!important}
 @media(prefers-reduced-motion:reduce){.wo-button,.wo-plan-card,.wo-feature{transition:none!important}}
+
+
+/* Pricing cards: fully opaque surfaces + stronger two-price hierarchy. */
+#websitePricing .wo-plan-card{
+  background:#fff!important;
+  background-color:#fff!important;
+  opacity:1!important;
+  border:1.5px solid #d9e2d8!important;
+  box-shadow:0 10px 28px rgba(23,59,50,.075)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+#websitePricing .wo-plan-card::before,
+#websitePricing .wo-plan-card::after{opacity:1}
+#websitePricing .wo-plan-card.is-selected,
+#websitePricing .wo-plan-card:has(input:checked){
+  background:#f4f8f1!important;
+  border:2px solid #527767!important;
+  box-shadow:0 12px 30px rgba(23,59,50,.11)!important;
+}
+#websitePricing .wo-plan-card > strong{
+  display:block!important;
+  margin-top:9px!important;
+  font-family:'Manrope',sans-serif!important;
+  font-size:clamp(30px,3.1vw,38px)!important;
+  line-height:1.12!important;
+  font-weight:800!important;
+  letter-spacing:-1.4px!important;
+  color:#173b32!important;
+}
+#websitePricing .wo-plan-card > .wo-price-was{
+  display:block!important;
+  margin-top:14px!important;
+  margin-bottom:2px!important;
+  font-family:'DM Sans',sans-serif!important;
+  font-size:clamp(18px,2vw,23px)!important;
+  line-height:1.25!important;
+  font-weight:700!important;
+  letter-spacing:-.35px!important;
+  color:#87938b!important;
+  text-decoration:line-through!important;
+  text-decoration-thickness:2px!important;
+  text-decoration-color:#9a625b!important;
+}
+#websitePricing .wo-plan-card > .wo-price-was[hidden]{display:none!important}
+#websitePricing .wo-plan-card > small{
+  font-size:12px!important;
+  color:#66736e!important;
+}
+@media(max-width:650px){
+ #websitePricing .wo-plan-card > strong{font-size:34px!important}
+ #websitePricing .wo-plan-card > .wo-price-was{font-size:21px!important}
+}
