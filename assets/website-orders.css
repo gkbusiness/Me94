@@ -1014,3 +1014,39 @@ body{background:#f3f3f3!important;color:#181f2d}
 @media(prefers-reduced-motion:reduce){
  .wo-feature,.wo-button,.wo-plan-card,.wo-compass-bar i{transition:none!important}
 }
+
+
+/* Layout correction: stack major workspace sections vertically on every screen */
+.wo-hero{
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:16px!important;
+  align-items:stretch;
+}
+.wo-hero-copy,.wo-hero-art{width:100%;max-width:none;justify-self:stretch}
+.wo-hero-art{min-height:260px}
+.wo-grid{
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:18px!important;
+}
+.wo-request-panel{width:100%}
+.wo-side-column{
+  position:static!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:14px!important;
+}
+.wo-side-column>*{width:100%;min-width:0}
+.wo-pricing-lower{
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:14px!important;
+}
+.wo-pricing-lower>*{width:100%;min-width:0}
+@media(max-width:820px){
+  .wo-hero{grid-template-columns:minmax(0,1fr)!important}
+  .wo-grid{grid-template-columns:minmax(0,1fr)!important}
+  .wo-side-column{grid-template-columns:minmax(0,1fr)!important}
+  .wo-pricing-lower{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:600px){
+  .wo-hero-art{min-height:220px}
+}
