@@ -42,3 +42,15 @@
 .uipx-site[data-style=liquid] .uipx-hero{border-radius:36px 12px 36px 12px;background:linear-gradient(130deg,#e3f3ed,#e8e7fa)}
 .uipx-site[data-style=brutalist] .uipx-site-header{border-bottom:3px solid #17231c}.uipx-site[data-style=brutalist] .uipx-content-card{box-shadow:5px 5px 0 #17231c}
 .uipx-site[data-style=glass-dark] .uipx-page-content{background:linear-gradient(145deg,#1c2924,#111b18)}
+
+/* Additional testimonial/quote presentation variants, independent of the legacy preview. */
+.uipx-site[data-quote=spotlight] .uipx-quote-card,.uipx-site[data-quote=video] .uipx-quote-card,.uipx-site[data-quote=magazine] .uipx-quote-card{padding:34px 38px}.uipx-site[data-quote=spotlight] .uipx-quote-card blockquote,.uipx-site[data-quote=magazine] .uipx-quote-card blockquote{font-size:clamp(24px,3vw,34px)}
+.uipx-site[data-quote=minimal] .uipx-quote-card,.uipx-site[data-quote=minimalist] .uipx-quote-card,.uipx-site[data-quote=borderless] .uipx-quote-card{border:0;box-shadow:none;background:transparent;padding:16px 0}
+.uipx-site[data-quote=split] .uipx-quote-card,.uipx-site[data-quote=profile] .uipx-quote-card{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;align-items:center}
+.uipx-site[data-quote=carousel] .uipx-quote-card,.uipx-site[data-quote=stacked] .uipx-quote-card{box-shadow:8px 8px 0 color-mix(in srgb,var(--uipx-accent) 18%,white)}
+.uipx-site[data-quote=metric] .uipx-quote-card,.uipx-site[data-quote=highlight] .uipx-quote-card,.uipx-site[data-quote=rating] .uipx-quote-card{background:color-mix(in srgb,var(--uipx-accent) 12%,var(--uipx-bg));border-color:var(--uipx-accent)}
+.uipx-site[data-quote=chat] .uipx-quote-card{border-radius:24px 24px 24px 5px;background:#eef5f0}
+.uipx-site[data-quote=timeline] .uipx-quote-card,.uipx-site[data-quote=side-note] .uipx-quote-card{border-left:5px solid var(--uipx-accent);border-radius:0}
+.uipx-site[data-quote=logo] .uipx-quote-card,.uipx-site[data-quote=case-study] .uipx-quote-card{border:2px solid color-mix(in srgb,var(--uipx-accent) 45%,white)}
+.uipx-site[data-quote=masonry] .uipx-quote-card,.uipx-site[data-quote=grid] .uipx-quote-card{border-radius:3px;box-shadow:0 8px 20px #17231c12}
+.uipx-site[data-quote=banner] .uipx-quote-card{border-radius:0;background:var(--uipx-accent);color:#fff}.uipx-site[data-quote=banner] .uipx-quote-card>span,.uipx-site[data-quote=banner] .uipx-quote-card small{color:#fff}
