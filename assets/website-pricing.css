@@ -116,3 +116,55 @@
 .wo-plan-card>.wo-price-was{font-size:13px}
 .wo-extra-grid .wo-price-was{display:inline-block;margin:0 5px 0 0;font-size:9px;vertical-align:middle}
 .wo-extra-grid label>del[hidden],.wo-plan-card>del[hidden]{display:none}
+
+
+/* Floating translucent pricing cards — subtle elevation without opaque panels */
+.wo-plan-card,
+.wo-price-box,
+.wo-pricing-insights,
+.wo-pricing-metrics>div,
+.wo-estimate,
+.wo-github-pages-option{
+  background:rgba(255,255,255,.48)!important;
+  border:1px solid rgba(255,255,255,.88)!important;
+  box-shadow:0 7px 22px rgba(31,52,36,.075),0 1px 3px rgba(31,52,36,.045)!important;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.wo-plan-card{
+  transform:translateY(-2px);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease;
+}
+.wo-plan-card:hover{
+  transform:translateY(-5px);
+  background:rgba(255,255,255,.72)!important;
+  border-color:rgba(125,157,126,.55)!important;
+  box-shadow:0 15px 30px rgba(31,52,36,.12),0 3px 8px rgba(31,52,36,.05)!important;
+}
+.wo-plan-card:has(input:checked){
+  transform:translateY(-5px);
+  background:rgba(255,255,255,.78)!important;
+  border:1.5px solid rgba(83,133,88,.72)!important;
+  box-shadow:0 0 0 3px rgba(120,160,120,.13),0 15px 30px rgba(31,72,38,.12)!important;
+}
+.wo-price-box,.wo-pricing-insights{background:rgba(255,255,255,.36)!important}
+.wo-pricing-metrics>div{background:rgba(255,255,255,.42)!important}
+.wo-estimate{background:rgba(234,243,231,.72)!important}
+.wo-github-pages-option{background:rgba(245,250,243,.66)!important}
+.wo-extra-grid label,.wo-domain-options label{
+  background:rgba(255,255,255,.30)!important;
+  box-shadow:0 3px 10px rgba(31,52,36,.035);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.wo-extra-grid label:hover,.wo-domain-options label:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 18px rgba(31,52,36,.075);
+}
+.wo-extra-grid label:has(input:checked),.wo-domain-options label:has(input:checked){
+  background:rgba(247,250,247,.82)!important;
+  box-shadow:0 5px 14px rgba(31,72,38,.07);
+}
+@media(prefers-reduced-motion:reduce){
+  .wo-plan-card,.wo-extra-grid label,.wo-domain-options label{transition:none;transform:none}
+  .wo-plan-card:hover,.wo-plan-card:has(input:checked){transform:none}
+}
