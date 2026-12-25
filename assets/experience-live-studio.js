@@ -592,7 +592,7 @@ function applyAdvancedPresentation(){
  if(state.autosaveEnabled&&dirty){try{localStorage.setItem("businessos-experience-autosave",JSON.stringify({savedAt:new Date().toISOString(),state:{...state}}));}catch(e){const status=$("#ecEditorStatus");if(status)status.textContent="Autosave unavailable: browser storage is full or blocked.";}}
 }
 const advancedRender=renderPage;
-renderPage=function(page,scroll=true){advancedRender(page,scroll);applyAdvancedPresentation();applyProMaxStudioStyle();};
+renderPage=function(page,scroll=true){advancedRender(page,scroll);applyAdvancedPresentation();try{applyProMaxStudioStyle();}catch(error){console.warn("BusinessOS UI/UX style enhancement skipped; base preview remains available.",error);}};
 host.addEventListener("click",e=>{
  const node=e.target.closest("[data-editable-element]");if(!node||!overlay.classList.contains("is-open")||panel.classList.contains("is-collapsed"))return;
  if(e.target.closest("button,a,input,textarea,select"))return;
