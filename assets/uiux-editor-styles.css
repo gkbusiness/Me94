@@ -41,7 +41,7 @@
 #sitePreview[data-uipx-family=bento] .ec10-preview .ec10-service-card{grid-column:span 3}
 #sitePreview[data-uipx-family=bento] .ec10-preview .ec10-service-card:first-child{grid-column:span 6}
 #sitePreview[data-uipx-family=dimensional] .ec10-preview .ec10-service-card,#sitePreview[data-uipx-family=dimensional] .ec10-preview .ec10-home-visual{box-shadow:0 24px 55px #17211d30!important}
-#sitePreview[data-uipx-family=aurora] .ec10-preview .ec10-home-hero{background:radial-gradient(ellipse at 12% 15%,var(--site-accent)35,transparent 48%),linear-gradient(135deg,var(--uipx-bg),var(--uipx-surface))!important}
+#sitePreview[data-uipx-family=aurora] .ec10-preview .ec10-home-hero{background:radial-gradient(ellipse at 12% 15%,color-mix(in srgb,var(--site-accent) 22%,transparent),transparent 48%),linear-gradient(135deg,var(--uipx-bg),var(--uipx-surface))!important}
 #sitePreview[data-uipx-family=minimal] .ec10-preview .ec10-service-card,#sitePreview[data-uipx-family=minimal] .ec10-preview .ec10-value-card{box-shadow:none!important}
 #sitePreview[data-uipx-family=editorial] .ec10-preview h1,#sitePreview[data-uipx-family=editorial] .ec10-preview h2{letter-spacing:-.045em!important}
 #sitePreview[data-uipx-family=organic] .ec10-preview .ec10-service-card{border-radius:26px!important}
