@@ -46,10 +46,24 @@ An opt-out or suppression record always blocks promotional contact. Publicly vis
 - GitHub Pages can host the static BusinessOS UI, but cannot host n8n or the API. n8n needs a separate always-on host for production operation.
 - Do not expose the n8n editor or webhooks publicly until HTTPS, authentication and webhook authorization are configured.
 
+## API foundation now present
+
+Migration `006_ai_orchestration.sql` adds tenant-scoped agent, task, approval, provider-setting and execution-event tables. The backend registers authenticated endpoints:
+
+- `GET /api/v1/organizations/:organizationId/ai/agents`
+- `GET /api/v1/organizations/:organizationId/ai/tasks`
+- `GET /api/v1/organizations/:organizationId/ai/approvals`
+- `POST /api/v1/organizations/:organizationId/ai/tasks`
+- `POST /api/v1/organizations/:organizationId/ai/approvals/:approvalId/decision`
+- `POST /api/v1/internal/ai/tasks/:taskId/result` (service-token callback)
+
+The Owner AI Command Center is available at `ai-command-center.html` after the API is deployed and the owner is signed in. It reads real API records; it does not treat demo data as live data.
+
 ## Next implementation stage
 
-1. Add authenticated BusinessOS API routes for agent registry, task creation, approval decisions and execution events.
-2. Add n8n webhook authentication and a narrowly scoped service identity.
-3. Import and test the Master Orchestrator and specialist workflows.
-4. Connect the Owner dashboard to real API records.
-5. Verify tenant isolation, idempotency, opt-out handling, approval expiry, retry limits and audit logs before enabling external actions.
+1. Deploy n8n on a protected always-on host and set `N8N_TASK_WEBHOOK_URL`, `N8N_WEBHOOK_TOKEN`, `N8N_CALLBACK_TOKEN` and `BUSINESSOS_AI_CALLBACK_URL` in the backend environment.
+2. Configure a matching webhook authentication credential in n8n. The incoming webhook must require the same bearer token as `N8N_WEBHOOK_TOKEN`.
+3. Import and test the Master Orchestrator and specialist workflows. The workflow must call the internal callback with `N8N_CALLBACK_TOKEN` and the exact organization/task IDs.
+4. Connect approved AI model credentials through n8n Credentials; never place API keys in Git, workflow JSON or browser storage.
+5. Verify tenant isolation, idempotency, approval expiry, retry limits, callback authentication and audit logs before enabling any external connector.
+6. Add channel-specific consent verification and suppression checks before any promotional messaging capability is implemented.
