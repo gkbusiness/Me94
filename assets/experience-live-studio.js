@@ -272,7 +272,7 @@ launch.addEventListener("click",()=>{
  let payload;
  try{payload=window.BusinessOSDemoBridge&&window.BusinessOSDemoBridge.getPayload();if(!payload||!Array.isArray(payload.pages)||!payload.pages.length)throw new Error("The selected demo data is not ready. Reopen the demo and try again.");localStorage.setItem("businessos-studio-launch",JSON.stringify(payload));}
  catch(e){alert(e.message||"The demo could not be prepared for the editor.");return;}
- const editorUrl=new URL("experience-editor.html?studio=1",location.href).href;
+ const editorUrl=new URL("experience-editor.html?studio=1&v=uipx-live-1",location.href).href;
  const popupWidth=Math.max(320,Math.min(screen.availWidth||1600,1920)),popupHeight=Math.max(480,Math.min(screen.availHeight||1000,1200));
  const win=window.open("about:blank","BusinessOSWebsiteEditor","popup=yes,width="+popupWidth+",height="+popupHeight+",left=0,top=0,resizable=yes,scrollbars=yes");
  if(win){try{win.moveTo(0,0);win.resizeTo(screen.availWidth||popupWidth,screen.availHeight||popupHeight);}catch(e){}win.location.href=editorUrl;}
