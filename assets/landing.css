@@ -1000,3 +1000,45 @@ body{overflow-x:clip}
  .release-readiness-head{align-items:flex-start;flex-direction:column}
  .release-readiness-grid{grid-template-columns:1fr}
 }
+
+
+/* Customer testimonial preview + transparent achievement metrics */
+.customer-voices{margin-top:18px}
+.customer-voices>p{max-width:850px}
+.voices-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:25px 0 20px}
+.voice-card{display:flex;flex-direction:column;min-width:0;padding:21px;border:1px solid #e2e9df;border-radius:15px;background:#fff;box-shadow:0 10px 28px rgba(28,55,36,.045)}
+.voice-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.voice-stars{color:#8a9a75;font-size:13px;letter-spacing:2px}
+.voice-label{padding:6px 8px;border-radius:30px;background:#f3f6ef;color:#6c7d68;font-size:8px;font-weight:850;letter-spacing:.1em;white-space:nowrap}
+.voice-card blockquote{flex:1;margin:20px 0 24px;color:#435247;font:500 15px/1.75 Georgia,serif}
+.voice-person{display:flex;align-items:center;gap:11px;padding-top:14px;border-top:1px solid #edf0eb}
+.voice-avatar{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:50%;background:#edf4e9;color:#42684a;font-size:10px;font-weight:800}
+.voice-person b,.voice-person small{display:block}
+.voice-person b{color:#304236;font-size:11px}
+.voice-person small{margin-top:4px;color:#879287;font-size:9px;line-height:1.5}
+.achievement-section{margin-top:24px;padding:clamp(24px,4vw,42px);border:1px solid #e2e9df;border-radius:20px;background:linear-gradient(145deg,#f5f8f1 0%,#fff 70%);box-shadow:0 18px 48px rgba(28,55,36,.045)}
+.achievement-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:26px}
+.achievement-heading h3{margin:12px 0 0;color:#2c3c30;font:650 clamp(28px,3.4vw,42px)/1.08 Manrope,sans-serif;letter-spacing:-.06em}
+.achievement-heading h3 em{color:#648565;font:400 1em Georgia,serif}
+.achievement-heading>p{max-width:390px;margin:0;color:#748176;font-size:11px;line-height:1.8}
+.achievement-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.achievement-card{display:flex;flex-direction:column;min-width:0;min-height:190px;padding:19px;border:1px solid #e4ebe1;border-radius:13px;background:#fff}
+.achievement-index{color:#7b8a7d;font-size:8px;font-weight:850;letter-spacing:.12em}
+.achievement-card>strong{display:block;margin:19px 0 7px;color:#244b30;font:800 clamp(30px,4vw,46px)/1 Manrope,sans-serif;letter-spacing:-.07em;overflow-wrap:anywhere}
+.achievement-card>strong span{color:#6c966b}
+.achievement-card>b{color:#35483a;font-size:11px;line-height:1.45}
+.achievement-card>small{margin-top:9px;color:#879287;font-size:9px;line-height:1.65}
+.achievement-primary{background:#edf4e9;border-color:#d7e5d2}
+.achievement-primary>strong{font-size:clamp(42px,5vw,58px)}
+.achievement-footnote{margin:18px 0 0;color:#879287;font-size:9px;line-height:1.7}
+@media(max-width:900px){.achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .voices-grid{grid-template-columns:1fr}
+ .voice-card{padding:18px}
+ .achievement-heading{align-items:flex-start;flex-direction:column;gap:12px}
+ .achievement-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .achievement-card{min-height:170px;padding:14px}
+ .achievement-card>strong{font-size:34px}
+ .achievement-primary>strong{font-size:42px}
+}
+@media(max-width:380px){.achievement-grid{grid-template-columns:1fr}}
