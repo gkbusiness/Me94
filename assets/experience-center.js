@@ -242,11 +242,16 @@ function renderGrid(){
  const pager=ensureVariantPagination();
  let cards="";
  if(focused){
-  const d=list[0],variants=getCategoryWebsiteVariants(d),total=variants.length,pageCount=Math.ceil(total/variantsPerPage);
+  const d=list[0],baseVariants=getCategoryWebsiteVariants(d),uiuxStyles=(window.UIUXProMaxData&&window.UIUXProMaxData.styles||[]).filter(s=>s.status==="active"||s.status==="supplemental"),entries=baseVariants.map(v=>({kind:"existing",v})).concat(uiuxStyles.map(s=>({kind:"uipx",s}))),total=entries.length,pageCount=Math.ceil(total/variantsPerPage);
   variantPage=Math.max(1,Math.min(variantPage,pageCount));
   const start=(variantPage-1)*variantsPerPage,end=Math.min(start+variantsPerPage,total);
-  cards=variants.slice(start,end).map((v,offset)=>{
-   const index=start+offset,profile=v[6],combinationId=d.id+"-"+v[0];
+  cards=entries.slice(start,end).map((entry,offset)=>{
+   const index=start+offset;
+   if(entry.kind==="uipx"){
+    const s=entry.s,p=proMaxStylePalette(s);
+    return '<article class="ec-card ec-variant-card ec-uipx-variant-card" data-uipx-style-card="'+esc(s.id)+'"><div class="ec-uipx-card-art" style="--ec-uipx-card-bg:'+p.bg+';--ec-uipx-card-accent:'+p.accent+';--ec-uipx-card-ink:'+(p.dark?"#f5f7f5":"#17271d")+'"><div class="ec-uipx-card-browser"><i></i><i></i><i></i></div><div class="ec-uipx-card-site"><span>'+esc(d.name.toUpperCase())+'</span><b>'+esc(s.name)+'</b><small>'+esc(s.type||"UI/UX Pro Max design system")+'</small><div><i></i><i></i><i></i></div></div></div><div class="ec-card-body"><div class="ec-card-meta"><span>'+esc(d.name)+'</span><span class="ec-status">UI/UX Design '+String(uiuxStyles.indexOf(s)+1).padStart(2,"0")+' / 80</span></div><h3>'+esc(s.name)+'</h3><p>'+esc(s.bestFor||s.keywords||"A complete visual design direction from UI/UX Pro Max.")+'</p><div class="ec-variant-meta"><span><b>Design family</b> '+esc(p.family)+'</span><span><b>Type</b> '+esc(s.type||"General")+'</span><span><b>Mode</b> '+esc(s.preferredMode||"Adaptive")+'</span><span><b>Category</b> '+esc(d.name)+'</span></div><div class="ec-card-foot"><small>UI/UX Pro Max design · Category-specific website content, pages and features</small><button class="ec-open" type="button" data-open="'+d.id+'" data-open-uipx-style="'+esc(s.id)+'">Open this website ↗</button></div></div></article>';
+   }
+   const v=entry.v,profile=v[6],combinationId=d.id+"-"+v[0];
    return '<article class="ec-card ec-variant-card ec-look-card-'+v[3]+'" data-look="'+v[3]+'" data-combination-id="'+esc(combinationId)+'" data-variation="'+esc(profile.id)+'">'+art(d,v)+'<div class="ec-card-body"><div class="ec-card-meta"><span>'+esc(d.name)+'</span><span class="ec-status">Combination '+String(index+1).padStart(3,"0")+' / '+total+'</span></div><h3>'+esc(v[1])+'</h3><p>'+esc(v[2])+'</p><div class="ec-variant-meta"><span><b>Structure</b> '+esc(previewStyles.find(x=>x[0]===v[3])?.[1]||v[3])+'</span><span><b>Typography</b> '+esc(textCombinations.find(x=>x[0]===v[4])?.[1]||v[4])+'</span><span><b>Quote layout</b> '+esc(quoteLayouts.find(x=>x[0]===v[5])?.[1]||v[5])+'</span><span><b>Visual system</b> '+esc(profile.name)+'</span></div><div class="ec-card-foot"><small>Unique layout + visual system · Category-specific content & imagery</small><button class="ec-open" type="button" data-open="'+d.id+'" data-open-variant="'+v[0]+'">Open this website ↗</button></div></div></article>';
   }).join("");
   pager.hidden=false;
@@ -484,7 +489,7 @@ function bindEditorJump(){
   window.setTimeout(()=>panel.classList.remove("ec-editor-focus"),1400);
  });
 }
-function openDemo(id,variantKey){
+function openDemo(id,variantKey,proMaxStyleId){
  ecEditorUndo=[];ecEditorRedo=[];
  const d=demos.find(x=>x.id===id);if(!d)return;
  const variants=getCategoryWebsiteVariants(d),variant=variants.find(x=>x[0]===variantKey)||variants[0];
@@ -492,7 +497,8 @@ function openDemo(id,variantKey){
  previewPage="Home";photoType="hero";
  layoutStyle=variant?({"editorial":"stacked","luxury":"immersive","minimal":"classic","corporate":"classic","bold":"stacked","bento":"grid","swiss":"split","glass":"immersive","commerce":"grid","portfolio":"immersive","studio":"stacked","midnight":"immersive"}[variant[3]]||"split"):"split";
  fontStyle=variant?variant[4]:"modern";designStyle=variant?variant[3]:"editorial";textStyle=variant?variant[4]:"modern";quoteLayout=variant?variant[5]:"editorial";
- customAccent="";uiuxStyleId="";industryProfileName="";industryPaletteName="";industryFontName="";
+ customAccent="";uiuxStyleId=proMaxStyleId||"";industryProfileName="";industryPaletteName="";industryFontName="";
+ if(uiuxStyleId&&window.UIUXProMaxData){const products=window.UIUXProMaxData.products||[],categoryName=d.name.toLowerCase(),matchedProfile=products.find(p=>String(p.name||"").toLowerCase()===categoryName);if(matchedProfile){industryProfileName=matchedProfile.name;const palette=(window.UIUXProMaxData.colors||[]).find(p=>p.product===matchedProfile.name);if(palette)industryPaletteName=palette.product;}}
  if(uploadedImage){URL.revokeObjectURL(uploadedImage);uploadedImage="";}
  selectedFeatures=new Set([0,1,2]);customFeatures=[];
  $("detailTitle").textContent=d.name;$("detailDescription").textContent=d.tag+" "+d.intro;$("detailEyebrow").textContent="02 / INTERACTIVE DEMO · "+d.label.toUpperCase();
@@ -507,7 +513,7 @@ function openDemo(id,variantKey){
  $("demoDetail").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
 }
 $("businessCategoryGrid").addEventListener("click",e=>{const b=e.target.closest("[data-business-type]");if(!b)return;const id=b.dataset.businessType;if(id==="all"){location.href="experience-center.html";return;}location.href="experience-center.html?view=combinations&category="+encodeURIComponent(id)});
-$("demoGrid").addEventListener("click",e=>{const card=e.target.closest("[data-combination-id]");if(card){const d=card.querySelector("[data-open]"),key=d?.dataset.openVariant;if(d&&key){location.href="experience-center.html?view=preview&category="+encodeURIComponent(d.dataset.open)+"&combination="+encodeURIComponent(key)}return;}const b=e.target.closest("[data-open]");if(b){if(b.dataset.openVariant){location.href="experience-center.html?view=preview&category="+encodeURIComponent(b.dataset.open)+"&combination="+encodeURIComponent(b.dataset.openVariant)}else if(b.dataset.open){location.href="experience-center.html?view=combinations&category="+encodeURIComponent(b.dataset.open)}}});
+$("demoGrid").addEventListener("click",e=>{const card=e.target.closest("[data-combination-id]");if(card){const d=card.querySelector("[data-open]"),key=d?.dataset.openVariant;if(d&&key){location.href="experience-center.html?view=preview&category="+encodeURIComponent(d.dataset.open)+"&combination="+encodeURIComponent(key)}return;}const b=e.target.closest("[data-open]");if(b){if(b.dataset.openUipxStyle){const d=demos.find(x=>x.id===b.dataset.open);location.href="experience-center.html?view=preview&category="+encodeURIComponent(b.dataset.open)+"&combination="+encodeURIComponent(getCategoryWebsiteVariants(d)[0][0])+"&uipxStyle="+encodeURIComponent(b.dataset.openUipxStyle)}else if(b.dataset.openVariant){location.href="experience-center.html?view=preview&category="+encodeURIComponent(b.dataset.open)+"&combination="+encodeURIComponent(b.dataset.openVariant)}else if(b.dataset.open){location.href="experience-center.html?view=combinations&category="+encodeURIComponent(b.dataset.open)}}});
 
 /* Full design-direction showcase pages */
 const directionPages={
@@ -767,7 +773,7 @@ renderEditor=function(d){
 const basePreview=preview;
 preview=function(d){basePreview(d);$("sitePreview").dataset.architecture=pageArchitecture;};
 const baseOpenDemo=openDemo;
-openDemo=function(id,variantKey){pageArchitecture="conversion";baseOpenDemo(id,variantKey||"");};
+openDemo=function(id,variantKey,proMaxStyleId){pageArchitecture="conversion";baseOpenDemo(id,variantKey||"",proMaxStyleId||"");};
 saveDraftAndContinue=function(d){
  const chosenUiStyle=(window.UIUXProMaxData&&window.UIUXProMaxData.styles||[]).find(s=>s.id===uiuxStyleId)||null;
  const draft={businessCategory:d.id,style:designStyle,uiuxStyleId:chosenUiStyle?chosenUiStyle.id:"",uiuxStyleName:chosenUiStyle?chosenUiStyle.name:"",uiuxStyleStatus:chosenUiStyle?chosenUiStyle.status:"",layout:layoutStyle,architecture:pageArchitecture,accent:customAccent||d.accent,font:fontStyle,heroTitle:customHero||d.hero,aboutText:customAbout||d.intro,selectedFeatures:Array.from(selectedFeatures).sort((a,b)=>a-b).map(i=>d.features[i][0]).concat(customFeatures)};
@@ -787,7 +793,7 @@ function initialiseReveal(){
 }
 
 function initialiseCombinationFlow(){
- const params=new URLSearchParams(location.search),view=params.get("view")||"categories",categoryId=params.get("category")||"",combinationKey=params.get("combination")||"";
+ const params=new URLSearchParams(location.search),view=params.get("view")||"categories",categoryId=params.get("category")||"",combinationKey=params.get("combination")||"",uipxStyleFromUrl=params.get("uipxStyle")||"";
  document.body.dataset.ecView=view;
  const main=document.querySelector("main");
  if(!main)return;
@@ -810,7 +816,7 @@ function initialiseCombinationFlow(){
    $("detailTitle").textContent="Combination not found";
    $("detailDescription").textContent="This design combination could not be found. Return to the category list and select another combination.";
   }else{
-   openDemo(categoryId,combinationKey);
+   openDemo(categoryId,combinationKey,uipxStyleFromUrl);
    const profile=selected[6],site=$("sitePreview");
    const layoutMap={"editorial":"stacked","luxury":"immersive","minimal":"classic","corporate":"classic","bold":"stacked","bento":"grid","swiss":"split","glass":"immersive","commerce":"grid","portfolio":"immersive","studio":"stacked","midnight":"immersive"};
    site.dataset.variation=profile.id;
