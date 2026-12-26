@@ -232,7 +232,7 @@ function ensureVariantPagination(){
  if(nav)return nav;
  nav=document.createElement("nav");nav.id="variantPagination";nav.className="ec-variant-pagination";nav.setAttribute("aria-label","Website combination pages");nav.hidden=true;
  $("demoGrid").insertAdjacentElement("afterend",nav);
- nav.addEventListener("click",e=>{const button=e.target.closest("[data-variant-page]");if(!button)return;variantPage=Number(button.dataset.variantPage);renderGrid();$("demoGrid").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});});
+
  return nav;
 }
 function renderGrid(){
@@ -256,6 +256,7 @@ function renderGrid(){
   }).join("");
   pager.hidden=false;
   pager.innerHTML='<span class="ec-variant-page-summary">Showing '+(start+1)+'–'+end+' of '+total+' unique combinations</span><div class="ec-variant-page-controls"><button type="button" data-variant-page="'+Math.max(1,variantPage-1)+'" '+(variantPage===1?'disabled':'')+' aria-label="Previous page">←</button>'+Array.from({length:pageCount},(_,i)=>i+1).map(page=>'<button type="button" data-variant-page="'+page+'" aria-current="'+(page===variantPage?'page':'false')+'">'+page+'</button>').join("")+'<button type="button" data-variant-page="'+Math.min(pageCount,variantPage+1)+'" '+(variantPage===pageCount?'disabled':'')+' aria-label="Next page">→</button></div>';
+  pager.querySelectorAll("[data-variant-page]").forEach(button=>{button.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();if(button.disabled)return;const nextPage=Number(button.dataset.variantPage);if(!Number.isInteger(nextPage)||nextPage<1||nextPage>pageCount||nextPage===variantPage)return;variantPage=nextPage;renderGrid();$("demoGrid").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});});});
   $("resultCount").innerHTML="<b>"+total+"</b> unique website combinations for "+esc(d.name)+" <span>· Page "+variantPage+" of "+pageCount+"</span>";
  }else{
   pager.hidden=true;variantPage=1;
