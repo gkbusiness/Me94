@@ -231,11 +231,11 @@ function ensureVariantPagination(){
  let nav=$("variantPagination");
  if(nav)return nav;
  nav=document.createElement("nav");nav.id="variantPagination";nav.className="ec-variant-pagination";nav.setAttribute("aria-label","Website combination pages");nav.hidden=true;
- nav.addEventListener("click",event=>{const button=event.target.closest("button[data-variant-page]");if(!button||button.disabled)return;event.preventDefault();event.stopPropagation();const nextPage=Number(button.dataset.variantPage);const pageCount=nav.querySelectorAll("button[data-variant-page]").length?Math.max(...Array.from(nav.querySelectorAll("button[data-variant-page]"),item=>Number(item.dataset.variantPage)||0)):0;if(!Number.isInteger(nextPage)||nextPage<1||nextPage>pageCount||nextPage===variantPage)return;variantPage=nextPage;renderGrid();$("demoGrid").scrollIntoView({behavior:window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});},true);
  $("demoGrid").insertAdjacentElement("afterend",nav);
 
  return nav;
 }
+document.addEventListener("click",event=>{const button=event.target.closest("#variantPagination button[data-variant-page]");if(!button||button.disabled)return;event.preventDefault();event.stopImmediatePropagation();const nextPage=Number(button.dataset.variantPage);const nav=$("variantPagination");const pageButtons=nav?[...nav.querySelectorAll("button[data-variant-page]")]:[];const pageCount=pageButtons.reduce((max,item)=>Math.max(max,Number(item.dataset.variantPage)||0),0);if(!Number.isInteger(nextPage)||nextPage<1||nextPage>pageCount||nextPage===variantPage)return;variantPage=nextPage;renderGrid();$("demoGrid").scrollIntoView({behavior:window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});},true);
 function renderGrid(){
  let list=demos.filter(d=>(category==="all"||d.category===category)&&(businessType==="all"||d.id===businessType)&&[d.name,d.label,d.tag,d.intro,...d.services.flat(),...d.features.flat()].join(" ").toLowerCase().includes(query.toLowerCase()));
  if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
