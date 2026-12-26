@@ -57,7 +57,8 @@ function generateRecommendedSystem(){if(v.industry){const ind=cats.find(x=>x.id=
 function contrastRatio(hex1,hex2){const rgb=h=>{let x=String(h||"").replace("#","");if(x.length===3)x=x.split("").map(c=>c+c).join("");if(!/^[0-9a-f]{6}$/i.test(x))return null;return [0,2,4].map(i=>parseInt(x.slice(i,i+2),16)/255).map(c=>c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2));};const a=rgb(hex1),b=rgb(hex2);if(!a||!b)return null;const l=x=>.2126*x[0]+.7152*x[1]+.0722*x[2];return (Math.max(l(a),l(b))+.05)/(Math.min(l(a),l(b))+.05);}
 document.addEventListener("click",e=>{
  const choice=e.target.closest("[data-uipx-choice]");if(choice){const k=choice.dataset.uipxChoice,val=choice.dataset.uipxChoiceValue;v[k]=val;
- if(k==="profile")recommendForProfile();
+ if(k==="profile"){["primary","accent","background","text"].forEach(x=>v[x]="");recommendForProfile();}
+ if(k==="palette"){["primary","accent","background","text"].forEach(x=>v[x]="");}
  if(k==="industry"){const ind=cats.find(x=>x.id===val);if(ind){v.primary=ind.accent||v.primary;v.accent=ind.accent||v.accent;v.background=ind.bg||v.background;const p=D.products.find(x=>x.name.toLowerCase()===ind.name.toLowerCase());if(p){v.profile=p.name;recommendForProfile();}}}
  save();apply();refreshChoiceStates();setStatus("Selected "+k+": "+choice.querySelector("b")?.textContent+". Live preview updated.");return;}
  const set=e.target.closest("[data-uipx-set]");if(set){v[set.dataset.uipxSet]=set.dataset.uipxSetValue;save();apply();refreshChoiceStates();setStatus(set.textContent.trim()+" applied to the live preview.");return;}
