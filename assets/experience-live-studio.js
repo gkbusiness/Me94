@@ -518,6 +518,14 @@ function safePreviewHtml(markup){
  doc.body.querySelectorAll("*").forEach(n=>{[...n.attributes].forEach(a=>{const k=a.name.toLowerCase(),v=a.value.trim().toLowerCase();if(k.startsWith("on")||((k==="href"||k==="src")&&(v.startsWith("javascript:")||v.startsWith("data:"))))n.removeAttribute(a.name);});});
  return doc.body.innerHTML;
 }
+function scopePreviewCss(raw){
+ const css=String(raw||"").replace(/\/\*[\s\S]*?\*\//g,"").trim();
+ if(!css||/@|url\s*\(|expression\s*\(|javascript:/i.test(css))return "";
+ return css.replace(/(^|})\s*([^{}]+)\s*\{/g,(match,boundary,selectors)=>{
+  const scoped=selectors.split(",").map(selector=>{const item=selector.trim();if(!item)return "";if(item.startsWith("#ecLiveClone .ec-live-website"))return item;return "#ecLiveClone .ec-live-website "+item;}).join(", ");
+  return boundary+scoped+"{";
+ });
+}
 function applyAdvancedPresentation(){
  const site=host.querySelector(".ec-live-website,.ec-site-preview");if(!site)return;
  site.style.setProperty("--live-button-radius",Math.max(0,Number(state.buttonRadius)||0)+"px");
@@ -547,7 +555,7 @@ function applyAdvancedPresentation(){
  if(bookingForm){hideFormField(bookingForm,"email",state.formEmail);hideFormField(bookingForm,"phone",state.formPhone);hideFormField(bookingForm,"service",state.formService);hideFormField(bookingForm,"details",state.formMessage);}
  site.querySelectorAll(".ec-quote-placeholder blockquote,.ec-quote-placeholder p,.ec-quote-live-card blockquote").forEach(n=>{n.textContent=state.testimonialText||n.textContent;});
  let embed=site.querySelector("#ecUserEmbed");if(!embed&&state.customHtml){embed=document.createElement("section");embed.id="ecUserEmbed";embed.className="ec-live-user-embed";site.appendChild(embed);}if(embed){embed.innerHTML=safePreviewHtml(state.customHtml);embed.hidden=!state.customHtml;}
- let custom=site.querySelector("#ecUserCustomCss");if(custom)custom.remove();if(state.customCss){custom=document.createElement("style");custom.id="ecUserCustomCss";custom.textContent=String(state.customCss).replace(/<\/style/gi,"");site.appendChild(custom);}
+ let custom=site.querySelector("#ecUserCustomCss");if(custom)custom.remove();if(state.customCss){custom=document.createElement("style");custom.id="ecUserCustomCss";custom.textContent=scopePreviewCss(state.customCss);site.appendChild(custom);}
  const selected=state.selectedElement&&site.querySelector('[data-editable-element="'+CSS.escape(state.selectedElement)+'"]');site.querySelectorAll("[data-editable-element]").forEach(n=>n.classList.toggle("ec-live-selected-element",n===selected));
  if(state.seoTitle)document.title=state.seoTitle;
  let meta=document.querySelector('meta[name="description"]');if(meta&&state.seoDescription)meta.setAttribute("content",state.seoDescription);
@@ -581,7 +589,22 @@ overlay.addEventListener("click",e=>{
  if(action==="version"){versionSnapshot=JSON.stringify(state);try{localStorage.setItem("businessos-experience-version",versionSnapshot);say("Version snapshot saved locally.");}catch(err){say("Could not save version: browser storage unavailable.");}}
  if(action==="restore-version"){const saved=versionSnapshot||localStorage.getItem("businessos-experience-version");if(!saved){say("No version snapshot exists yet.");return;}saveHistory();state={...defaults,...JSON.parse(saved)};markDirty();buildEditor();renderPage(activePage,false);say("Last local version restored. Use Undo to reverse.");}
  if(action==="export"){openExportPassword();return;}
- if(action==="accessibility"){if(!site){say("Preview is not ready.");return;}const issues=[];site.querySelectorAll("img").forEach((img,i)=>{if(!img.getAttribute("alt"))issues.push("Image "+(i+1)+" has no alt text.");});site.querySelectorAll("button").forEach((btn,i)=>{if(!btn.textContent.trim()&&!btn.getAttribute("aria-label"))issues.push("Button "+(i+1)+" needs an accessible name.");});const contrast=state.contrastMode==="high"?"High-contrast preview selected.":"Standard contrast selected; manually verify text/background contrast.";say((issues.length?issues.join(" "):"No missing image alt text or unnamed buttons detected by this basic local check. ")+" "+contrast+" This is not a certified accessibility audit.");}
+ if(action==="accessibility"){
+ if(!site){say("Preview is not ready.");return;}
+ const issues=[];
+ site.querySelectorAll("img").forEach((img,i)=>{if(!img.getAttribute("alt")?.trim())issues.push("Image "+(i+1)+" needs meaningful alt text.");});
+ site.querySelectorAll("button,[role=button]").forEach((btn,i)=>{if(!(btn.getAttribute("aria-label")||btn.textContent.trim()||btn.getAttribute("title")))issues.push("Button "+(i+1)+" needs an accessible name.");});
+ site.querySelectorAll("a").forEach((link,i)=>{if(!(link.getAttribute("aria-label")||link.textContent.trim()||link.querySelector("img[alt]")))issues.push("Link "+(i+1)+" needs an accessible name.");});
+ site.querySelectorAll("input:not([type=hidden]),select,textarea").forEach((field,i)=>{const id=field.id,linked=id&&site.querySelector('label[for="'+CSS.escape(id)+'"]');if(!linked&&!field.closest("label")&&!field.getAttribute("aria-label")&&!field.getAttribute("aria-labelledby"))issues.push("Form field "+(i+1)+" needs a label.");});
+ let previous=0;site.querySelectorAll("h1,h2,h3,h4,h5,h6").forEach(h=>{const level=Number(h.tagName.slice(1));if(previous&&level>previous+1)issues.push("Heading hierarchy skips from H"+previous+" to H"+level+".");previous=level;});
+ site.querySelectorAll("[tabindex]").forEach(el=>{if(Number(el.getAttribute("tabindex"))>0)issues.push("Positive tabindex can disrupt keyboard order.");});
+ if(!document.documentElement.getAttribute("lang"))issues.push("Document language is not declared.");
+ const contrastRatio=(fg,bg)=>{const rgb=x=>{const m=String(x||"").match(/rgba?\(([^)]+)\)/);if(!m)return null;const a=m[1].split(",").slice(0,3).map(n=>Number(n.trim()));return a.length===3&&a.every(Number.isFinite)?a.map(n=>n/255):null;};const a=rgb(fg),b=rgb(bg);if(!a||!b)return null;const lum=c=>{const q=c.map(n=>n<=.04045?n/12.92:Math.pow((n+.055)/1.055,2));return .2126*q[0]+.7152*q[1]+.0722*q[2];};return (Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);};
+ let lowContrast=0;site.querySelectorAll("p,li,small,a,button,label,h1,h2,h3").forEach(el=>{const cs=getComputedStyle(el);let bg=cs.backgroundColor,parent=el.parentElement;while(parent&&(!bg||bg==="rgba(0, 0, 0, 0)"||bg==="transparent")){bg=getComputedStyle(parent).backgroundColor;parent=parent.parentElement;}const ratio=contrastRatio(cs.color,bg);if(ratio!==null&&ratio<4.5)lowContrast++;});
+ if(lowContrast)issues.push(lowContrast+" text element(s) may be below 4.5:1 contrast; verify manually.");
+ const summary=issues.length?issues.slice(0,12).join(" ")+(issues.length>12?" + "+(issues.length-12)+" more checks.":""):"No missing names, labels, alt text or heading-order issues detected by these checks.";
+ say(summary+" This is an automated preview check, not a certified WCAG audit; test keyboard focus, zoom, screen readers and real contrast before release.");
+}
  if(action==="move-up"||action==="move-down"){const selected=state.selectedElement&&site?.querySelector('[data-editable-element="'+CSS.escape(state.selectedElement)+'"]');if(!selected){say("Click a preview section first to select it.");return;}const sibling=action==="move-up"?selected.previousElementSibling:selected.nextElementSibling;if(sibling&&selected.parentElement===sibling.parentElement){saveHistory();if(action==="move-up")selected.parentNode.insertBefore(selected,sibling);else selected.parentNode.insertBefore(sibling,selected);const parent=selected.parentElement,key=parent.dataset.editorContainer;if(key){state.layerOrders=state.layerOrders||{};state.layerOrders[key]=[...parent.children].map(node=>node.dataset.editableElement).filter(Boolean);markDirty();}say("Section reordered and saved in the draft state.");}else say("No neighbouring section in this container.");}
  if(action==="hide-element"){const selected=state.selectedElement&&site?.querySelector('[data-editable-element="'+CSS.escape(state.selectedElement)+'"]');if(selected){saveHistory();state.hiddenLayers=[...new Set([...(state.hiddenLayers||[]),selected.dataset.editableElement])];selected.hidden=true;markDirty();say("Selected layer hidden and included in draft state.");}else say("Select a preview section first.");}
  if(action==="show-elements"){saveHistory();state.hiddenLayers=[];site?.querySelectorAll("[data-editable-element]").forEach(n=>n.hidden=false);markDirty();say("All selectable layers restored and saved in draft state.");}
