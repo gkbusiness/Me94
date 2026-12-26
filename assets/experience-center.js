@@ -32,7 +32,9 @@ const curatedCombinationRemovalTotal=1800;
 function getCategoryWebsiteVariants(d){
  const categoryIndex=demos.findIndex(item=>item.id===d.id);
  const profilesToExclude=categoryIndex===demos.length-1?duplicateProfileIds.slice(0,6):duplicateProfileIds;
- return categoryWebsiteVariants.filter(variant=>!(profilesToExclude.includes(variant[6].id)&&duplicateLayoutIds.includes(variant[3])));
+ const existing=categoryWebsiteVariants.filter(variant=>!(profilesToExclude.includes(variant[6].id)&&duplicateLayoutIds.includes(variant[3])));
+ const patternVariants=typeof window.Me94UIUXPatternProvider==="function"?window.Me94UIUXPatternProvider(d):[];
+ return existing.concat(patternVariants);
 }
 let layoutStyle="split",fontStyle="modern",textStyle="modern",customAccent="",uploadedImage="",selectedFeatures=new Set(),customFeatures=[],customHero="",customAbout="",activeVariantProfile=null,activeVariantKey="",uiuxStyleId="",industryProfileName="",industryPaletteName="",industryFontName="";
 const layouts=[["split","Split hero","Image and message side by side"],["stacked","Story stack","Full-width editorial sections"],["grid","Modular grid","Card-led modular composition"],["immersive","Immersive","Large visual-first hero"],["classic","Classic business","Clear, familiar business structure"]];
@@ -498,7 +500,7 @@ function openDemo(id,variantKey,proMaxStyleId){
  previewPage="Home";photoType="hero";
  layoutStyle=variant?({"editorial":"stacked","luxury":"immersive","minimal":"classic","corporate":"classic","bold":"stacked","bento":"grid","swiss":"split","glass":"immersive","commerce":"grid","portfolio":"immersive","studio":"stacked","midnight":"immersive"}[variant[3]]||"split"):"split";
  fontStyle=variant?variant[4]:"modern";designStyle=variant?variant[3]:"editorial";textStyle=variant?variant[4]:"modern";quoteLayout=variant?variant[5]:"editorial";
- customAccent="";uiuxStyleId=proMaxStyleId||"";industryProfileName="";industryPaletteName="";industryFontName="";
+ customAccent="";uiuxStyleId=proMaxStyleId||(variant&&variant[6]&&variant[6].ux&&variant[6].ux.style)||"";industryProfileName="";industryPaletteName="";industryFontName="";
  if(uiuxStyleId&&window.UIUXProMaxData){const products=window.UIUXProMaxData.products||[],categoryName=d.name.toLowerCase(),matchedProfile=products.find(p=>String(p.name||"").toLowerCase()===categoryName);if(matchedProfile){industryProfileName=matchedProfile.name;const palette=(window.UIUXProMaxData.colors||[]).find(p=>p.product===matchedProfile.name);if(palette)industryPaletteName=palette.product;}}
  if(uploadedImage){URL.revokeObjectURL(uploadedImage);uploadedImage="";}
  selectedFeatures=new Set([0,1,2]);customFeatures=[];
@@ -510,7 +512,7 @@ function openDemo(id,variantKey,proMaxStyleId){
  $("requestDemo").href="website-orders.html";$("requestDemo").target="_self";$("requestDemo").onclick=e=>{e.preventDefault();saveDraftAndContinue(d)};
  // Keep the established initialization order: build editor controls before painting the live preview.
  try{renderEditor(d);bindEditorJump();}catch(error){console.error("BusinessOS editor render failed",error);toast("Customize editor mein error mila; website preview phir bhi load hoga.");}
- try{preview(d);}catch(error){console.error("BusinessOS preview render failed",error);toast("Website preview render nahi ho paya. Please try another demo.");}
+ try{preview(d);window.dispatchEvent(new CustomEvent("me94:variant-opened",{detail:{category:d,variant:variant}}));}catch(error){console.error("BusinessOS preview render failed",error);toast("Website preview render nahi ho paya. Please try another demo.");}
  $("demoDetail").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
 }
 $("businessCategoryGrid").addEventListener("click",e=>{const b=e.target.closest("[data-business-type]");if(!b)return;const id=b.dataset.businessType;if(id==="all"){location.href="experience-center.html";return;}location.href="experience-center.html?view=combinations&category="+encodeURIComponent(id)});
