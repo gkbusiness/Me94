@@ -3480,3 +3480,5 @@ body.ec-standalone-studio #ecLiveFrame #ecLiveClone .ec-site-preview .ec-biz-ope
 .ec-export-password-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:5px}
 .ec-export-password-actions button{min-height:40px;padding:0 15px;border:1px solid #dce5de;border-radius:8px;background:#fff;color:#4b5e51;font-size:10px;font-weight:800;cursor:pointer}
 .ec-export-password-actions button[type=submit]{border-color:#176b45;background:#176b45;color:#fff}
+
+.ec-advanced-apply{display:block;width:100%;margin-top:12px;padding:11px 13px;border:1px solid #176b45;border-radius:9px;background:#edf5ef;color:#176b45;font:700 12px inherit;text-align:center;cursor:pointer;touch-action:manipulation}.ec-advanced-apply:hover,.ec-advanced-apply:focus-visible{background:#176b45;color:#fff;outline:2px solid #9bc8a9;outline-offset:2px}
