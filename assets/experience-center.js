@@ -231,6 +231,7 @@ function ensureVariantPagination(){
  let nav=$("variantPagination");
  if(nav)return nav;
  nav=document.createElement("nav");nav.id="variantPagination";nav.className="ec-variant-pagination";nav.setAttribute("aria-label","Website combination pages");nav.hidden=true;
+ nav.addEventListener("click",event=>{const button=event.target.closest("button[data-variant-page]");if(!button||button.disabled)return;event.preventDefault();event.stopPropagation();const nextPage=Number(button.dataset.variantPage);const pageCount=nav.querySelectorAll("button[data-variant-page]").length?Math.max(...Array.from(nav.querySelectorAll("button[data-variant-page]"),item=>Number(item.dataset.variantPage)||0)):0;if(!Number.isInteger(nextPage)||nextPage<1||nextPage>pageCount||nextPage===variantPage)return;variantPage=nextPage;renderGrid();$("demoGrid").scrollIntoView({behavior:window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});},true);
  $("demoGrid").insertAdjacentElement("afterend",nav);
 
  return nav;
@@ -256,7 +257,6 @@ function renderGrid(){
   }).join("");
   pager.hidden=false;
   pager.innerHTML='<span class="ec-variant-page-summary">Showing '+(start+1)+'–'+end+' of '+total+' unique combinations</span><div class="ec-variant-page-controls"><button type="button" data-variant-page="'+Math.max(1,variantPage-1)+'" '+(variantPage===1?'disabled':'')+' aria-label="Previous page">←</button>'+Array.from({length:pageCount},(_,i)=>i+1).map(page=>'<button type="button" data-variant-page="'+page+'" aria-current="'+(page===variantPage?'page':'false')+'">'+page+'</button>').join("")+'<button type="button" data-variant-page="'+Math.min(pageCount,variantPage+1)+'" '+(variantPage===pageCount?'disabled':'')+' aria-label="Next page">→</button></div>';
-  pager.querySelectorAll("[data-variant-page]").forEach(button=>{button.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();if(button.disabled)return;const nextPage=Number(button.dataset.variantPage);if(!Number.isInteger(nextPage)||nextPage<1||nextPage>pageCount||nextPage===variantPage)return;variantPage=nextPage;renderGrid();$("demoGrid").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});});});
   $("resultCount").innerHTML="<b>"+total+"</b> unique website combinations for "+esc(d.name)+" <span>· Page "+variantPage+" of "+pageCount+"</span>";
  }else{
   pager.hidden=true;variantPage=1;
