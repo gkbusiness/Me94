@@ -38,7 +38,7 @@ const patterns=[
 ["Hero-Centric Design","Full-width hero > Value proposition > Key benefit > CTA"],
 ["Trust & Authority + Conversion","Mission > Credentials area > Solution overview > CTA"],
 ["Real-Time / Operations Landing","Operations introduction > Service indicators > Process > CTA"],
-["Editorial Service Story","Editorial introduction > Services > Approach > Enquiry"]
+/* Kept to the requested 34 page patterns; no extra pattern added. */
 ];
 const looks=["editorial","luxury","minimal","corporate","bold","bento","swiss","glass","commerce","portfolio","studio","midnight"];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
