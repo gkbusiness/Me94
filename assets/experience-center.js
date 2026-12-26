@@ -513,7 +513,7 @@ function openDemo(id,variantKey,proMaxStyleId){
  $("demoDetail").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
 }
 $("businessCategoryGrid").addEventListener("click",e=>{const b=e.target.closest("[data-business-type]");if(!b)return;const id=b.dataset.businessType;if(id==="all"){location.href="experience-center.html";return;}location.href="experience-center.html?view=combinations&category="+encodeURIComponent(id)});
-$("demoGrid").addEventListener("click",e=>{const card=e.target.closest("[data-combination-id]");if(card){const d=card.querySelector("[data-open]"),key=d?.dataset.openVariant;if(d&&key){location.href="experience-center.html?view=preview&category="+encodeURIComponent(d.dataset.open)+"&combination="+encodeURIComponent(key)}return;}const b=e.target.closest("[data-open]");if(b){if(b.dataset.openUipxStyle){const d=demos.find(x=>x.id===b.dataset.open);location.href="experience-center.html?view=preview&category="+encodeURIComponent(b.dataset.open)+"&combination="+encodeURIComponent(getCategoryWebsiteVariants(d)[0][0])+"&uipxStyle="+encodeURIComponent(b.dataset.openUipxStyle)}else if(b.dataset.openVariant){location.href="experience-center.html?view=preview&category="+encodeURIComponent(b.dataset.open)+"&combination="+encodeURIComponent(b.dataset.openVariant)}else if(b.dataset.open){location.href="experience-center.html?view=combinations&category="+encodeURIComponent(b.dataset.open)}}});
+$("demoGrid").addEventListener("click",e=>{const card=e.target.closest("[data-combination-id]");if(card){const d=card.querySelector("[data-open]"),key=d?.dataset.openVariant;if(d&&key){location.href="experience-center.html?view=preview&category="+encodeURIComponent(d.dataset.open)+"&combination="+encodeURIComponent(key)}return;}const uiCard=e.target.closest("[data-uipx-style-card]"),b=e.target.closest("[data-open]");if(uiCard||b?.dataset.openUipxStyle){const button=uiCard?.querySelector("[data-open-uipx-style]")||b;if(button){const d=demos.find(x=>x.id===button.dataset.open),variants=d?getCategoryWebsiteVariants(d):[],styleId=button.dataset.openUipxStyle||uiCard.dataset.uipxStyleCard;if(d&&variants.length&&styleId){const url=new URL("experience-center.html",location.href);url.searchParams.set("view","preview");url.searchParams.set("category",d.id);url.searchParams.set("combination",variants[0][0]);url.searchParams.set("uipxStyle",styleId);location.assign(url.href);}}return;}if(b){if(b.dataset.openVariant){location.href="experience-center.html?view=preview&category="+encodeURIComponent(b.dataset.open)+"&combination="+encodeURIComponent(b.dataset.openVariant)}else if(b.dataset.open){location.href="experience-center.html?view=combinations&category="+encodeURIComponent(b.dataset.open)}}});
 
 /* Full design-direction showcase pages */
 const directionPages={
@@ -811,23 +811,24 @@ function initialiseCombinationFlow(){
   bar.innerHTML='<div class="ec-flow-inner">'+backCategories+'<a class="ec-flow-back" href="experience-center.html?view=combinations&category='+encodeURIComponent(categoryId)+'">← Back to '+esc(selectedCategory.name)+' combinations</a><div class="ec-flow-title"><span>STEP 3 OF 3 · INDIVIDUAL WEBSITE PREVIEW</span><h1>Explore this <em>website design.</em></h1><p>Preview the selected combination on desktop, tablet and mobile. This is an individual design preview, not the combination list.</p></div></div>';
   main.querySelectorAll(":scope > section").forEach(section=>{if(section.id!=="demoDetail"&&section.id!=="ecFlowNavigation")section.hidden=true;});
   $("demoDetail").classList.add("is-open");
-  const selected=getCategoryWebsiteVariants(selectedCategory).find(item=>item[0]===combinationKey);
-  if(!selected){
-   $("detailTitle").textContent="Combination not found";
-   $("detailDescription").textContent="This design combination could not be found. Return to the category list and select another combination.";
+  const selected=getCategoryWebsiteVariants(selectedCategory).find(item=>item[0]===combinationKey),uipxStyle=(window.UIUXProMaxData&&window.UIUXProMaxData.styles||[]).find(style=>style.id===uipxStyleFromUrl),previewVariant=selected||(uipxStyle?getCategoryWebsiteVariants(selectedCategory)[0]:null);
+  if(!previewVariant){
+   $("detailTitle").textContent="Design not found";
+   $("detailDescription").textContent="This website design could not be loaded. Return to the category list and select another design.";
   }else{
-   openDemo(categoryId,combinationKey,uipxStyleFromUrl);
-   const profile=selected[6],site=$("sitePreview");
+   $("demoDetail").hidden=false;$("demoDetail").classList.add("is-open");
+   openDemo(categoryId,previewVariant[0],uipxStyle?uipxStyle.id:"");
+   const profile=previewVariant[6],site=$("sitePreview");
    const layoutMap={"editorial":"stacked","luxury":"immersive","minimal":"classic","corporate":"classic","bold":"stacked","bento":"grid","swiss":"split","glass":"immersive","commerce":"grid","portfolio":"immersive","studio":"stacked","midnight":"immersive"};
    site.dataset.variation=profile.id;
-   site.dataset.style=selected[3];
-   site.dataset.layout=layoutMap[selected[3]]||"split";
-   site.dataset.font=selected[4];
-   site.dataset.textStyle=selected[4];
+   site.dataset.style=previewVariant[3];
+   site.dataset.layout=layoutMap[previewVariant[3]]||"split";
+   site.dataset.font=previewVariant[4];
+   site.dataset.textStyle=previewVariant[4];
    [["--site-accent",profile.accent],["--site-soft",profile.paper],["--site-paper",profile.paper],["--site-ink",profile.ink],["--site-muted",profile.muted],["--site-line",profile.line],["--site-radius",profile.radius],["--site-display",profile.display],["--site-body",profile.body],["--site-accent-ink",profile.accentInk]].forEach(([name,value])=>site.style.setProperty(name,value));if(uipxStyleFromUrl)applyProMaxEditorStyle();
-   $("detailEyebrow").textContent="03 / "+selected[1].toUpperCase();
-   $("detailTitle").textContent=selected[1];
-   $("detailDescription").textContent=selected[2]+" · "+profile.description+" · Combination "+combinationKey;
+   $("detailEyebrow").textContent="03 / "+(uipxStyle? "UI/UX PRO MAX · "+uipxStyle.name.toUpperCase():previewVariant[1].toUpperCase());
+   $("detailTitle").textContent=uipxStyle?uipxStyle.name:previewVariant[1];
+   $("detailDescription").textContent=(uipxStyle?(uipxStyle.bestFor||uipxStyle.type||"UI/UX Pro Max design system"):previewVariant[2])+" · "+profile.description+" · "+selectedCategory.name+" website preview";
   }
   $("closeDetail").textContent="← Back to combinations";$("closeDetail").onclick=()=>{location.href="experience-center.html?view=combinations&category="+encodeURIComponent(categoryId)};
   $("demoDetail").scrollIntoView({block:"start"});
