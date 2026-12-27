@@ -132,7 +132,7 @@
     if (event.target.closest('[data-editor-tab="sections"]')) requestAnimationFrame(refresh);
   }, true);
   window.addEventListener("load", () => { observePreview(); refresh(); }, {once:true});
-  const bootstrapObserver = new MutationObserver(() => { observePreview(); refresh(); });
+  const bootstrapObserver = new MutationObserver(() => { observePreview(); });
   bootstrapObserver.observe(document.body, {childList:true, subtree:true});
   refresh();
 })();
