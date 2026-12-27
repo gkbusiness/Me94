@@ -1,0 +1,15 @@
+.ec-sections-manager{margin-top:14px;padding-top:16px;border-top:1px solid #dfe9e1}
+.ec-sections-list{display:grid;gap:8px;margin:12px 0}
+.ec-section-row{display:grid;gap:8px;padding:10px;border:1px solid #dfe8e1;border-radius:10px;background:#fff}
+.ec-section-row-title{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center}
+.ec-section-row-title>span{font-size:10px;font-weight:800;color:#688071}
+.ec-section-row-title>b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#263a2d}
+.ec-section-row-title>small{font-size:9px;color:#718076}
+.ec-section-row-actions{display:flex;gap:6px;flex-wrap:wrap}
+.ec-section-row-actions button{border:1px solid #dbe6dd;border-radius:7px;background:#f7faf7;color:#31543d;padding:7px 9px;font-size:10px;font-weight:700;cursor:pointer}
+.ec-sections-add{margin-top:16px;padding:13px;border:1px solid #dfe8e1;border-radius:12px;background:#f8fbf8}
+.ec-sections-add h4{margin:0 0 6px;font-size:12px;color:#263a2d}
+.ec-sections-add .ec-editor-field textarea{min-height:110px;font-family:ui-monospace,monospace;font-size:10px}
+.ec-sections-restore{margin-top:7px}
+.ec-sections-empty{padding:12px;border:1px dashed #cbd9ce;border-radius:9px;font-size:10px;color:#718076}
+@media(max-width:760px){.ec-section-row-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.ec-section-row-actions button{padding:9px 4px}.ec-section-row-title{grid-template-columns:22px minmax(0,1fr) auto}}
