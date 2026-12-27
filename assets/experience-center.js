@@ -492,6 +492,40 @@ function bindEditorJump(){
   window.setTimeout(()=>panel.classList.remove("ec-editor-focus"),1400);
  });
 }
+function bindSharePreview(){
+ const button=$("sharePreviewButton");
+ if(!button||button.dataset.bound==="true")return;
+ button.dataset.bound="true";
+ button.addEventListener("click",async()=>{
+  const url=new URL("experience-center.html",location.href);
+  url.searchParams.set("view","preview");
+  if(active)url.searchParams.set("category",active);
+  if(activeVariantKey)url.searchParams.set("combination",activeVariantKey);
+  if(uiuxStyleId)url.searchParams.set("uipxStyle",uiuxStyleId);
+  const shareUrl=url.href;
+  const original=button.innerHTML;
+  try{
+   if(navigator.share){
+    await navigator.share({title:"Website preview · BusinessOS Experience Center",text:"Explore this website design preview.",url:shareUrl});
+    button.innerHTML='<span aria-hidden="true">✓</span> Shared';
+   }else if(navigator.clipboard&&navigator.clipboard.writeText){
+    await navigator.clipboard.writeText(shareUrl);
+    button.innerHTML='<span aria-hidden="true">✓</span> Link copied';
+   }else{
+    const field=document.createElement("textarea");
+    field.value=shareUrl;field.setAttribute("readonly","");field.style.position="fixed";field.style.opacity="0";
+    document.body.appendChild(field);field.select();
+    const copied=document.execCommand("copy");field.remove();
+    button.innerHTML=copied?'<span aria-hidden="true">✓</span> Link copied':'Copy unavailable';
+    if(!copied)window.prompt("Copy this preview link:",shareUrl);
+   }
+  }catch(error){
+   if(error&&error.name==="AbortError")return;
+   button.innerHTML="Could not share";
+  }
+  window.setTimeout(()=>{button.innerHTML=original;},2200);
+ });
+}
 function openDemo(id,variantKey,proMaxStyleId){
  ecEditorUndo=[];ecEditorRedo=[];
  const d=demos.find(x=>x.id===id);if(!d)return;
@@ -511,7 +545,7 @@ function openDemo(id,variantKey,proMaxStyleId){
  $("demoDetail").classList.add("is-open");
  $("requestDemo").href="website-orders.html";$("requestDemo").target="_self";$("requestDemo").onclick=e=>{e.preventDefault();saveDraftAndContinue(d)};
  // Keep the established initialization order: build editor controls before painting the live preview.
- try{renderEditor(d);bindEditorJump();}catch(error){console.error("BusinessOS editor render failed",error);toast("Customize editor mein error mila; website preview phir bhi load hoga.");}
+ try{renderEditor(d);bindEditorJump();bindSharePreview();}catch(error){console.error("BusinessOS editor render failed",error);toast("Customize editor mein error mila; website preview phir bhi load hoga.");}
  try{preview(d);window.dispatchEvent(new CustomEvent("me94:variant-opened",{detail:{category:d,variant:variant}}));}catch(error){console.error("BusinessOS preview render failed",error);toast("Website preview render nahi ho paya. Please try another demo.");}
  $("demoDetail").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
 }
