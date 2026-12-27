@@ -14,8 +14,8 @@
     if (panel) {
       if (!panel.querySelector(".uipx-pro-panel")) {
         panel.innerHTML = window.UIUXProMaxMarkup();
+        window.UIUXProMaxApply?.();
       }
-      window.UIUXProMaxApply?.();
       return;
     }
 
