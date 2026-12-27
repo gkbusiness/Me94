@@ -73,7 +73,11 @@
       if (node) node.click();
       if (move.dataset.sectionMove === "show-elements") {
         $('[data-editor-tab="advanced"][aria-selected="true"]') || $('[data-editor-tab="advanced"]')?.click();
-        requestAnimationFrame(() => $('[data-advanced-action="show-elements"]')?.click());
+        requestAnimationFrame(() => {
+          $('[data-advanced-action="show-elements"]')?.click();
+          $('[data-editor-tab="sections"]')?.click();
+          refresh();
+        });
       } else {
         requestAnimationFrame(() => {
           $('[data-advanced-action="' + move.dataset.sectionMove + '"]')?.click();
