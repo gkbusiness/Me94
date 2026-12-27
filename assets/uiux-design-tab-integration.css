@@ -1,0 +1,27 @@
+/* Complete UI/UX Pro Max catalog inside the existing Design tab. */
+.ec-editor-uipx-design-catalog{margin-top:14px;padding-top:16px;border-top:1px solid #e1e9e3}
+.ec-editor-uipx-design-catalog>.ec-editor-kicker{display:block;margin-bottom:7px}
+.ec-editor-uipx-design-catalog>.ec-editor-copy{max-width:680px}
+.ec-editor-uipx-design-catalog .uipx-pro-panel{padding:0;color:#203128}
+.ec-editor-uipx-design-catalog .uipx-pro-panel>header{padding:14px;border:1px solid #dce9df;border-radius:14px;background:#f5f9f5}
+.ec-editor-uipx-design-catalog .uipx-subgroup{display:grid;gap:9px;margin-top:12px;padding:12px;border:1px solid #dce8df;border-radius:12px;background:#f8fbf8}
+.ec-editor-uipx-design-catalog .uipx-catalog{min-width:0;border:1px solid #e0e9e2;border-radius:10px;background:#fff;overflow:hidden}
+.ec-editor-uipx-design-catalog .uipx-catalog>summary{padding:12px;font-size:12px;font-weight:800;cursor:pointer}
+.ec-editor-uipx-design-catalog .uipx-search{display:grid;gap:5px;padding:0 10px 10px;font-size:10px;color:#627267}
+.ec-editor-uipx-design-catalog .uipx-search input{width:100%;min-width:0;padding:10px;border:1px solid #dce6de;border-radius:8px;font:inherit}
+.ec-editor-uipx-design-catalog .uipx-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:0 10px 10px;max-height:360px;overflow:auto}
+.ec-editor-uipx-design-catalog .uipx-choice{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;text-align:left;white-space:normal}
+.ec-editor-uipx-design-catalog .uipx-choice[aria-pressed=true]{border-color:#176b45;background:#edf6ef;box-shadow:inset 0 0 0 1px #176b45}
+.ec-editor-uipx-design-catalog .uipx-choice small{font-size:10px;line-height:1.4;color:#68786d}
+.ec-editor-uipx-design-catalog .uipx-control{min-width:0}
+.ec-editor-uipx-design-catalog .uipx-color-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ec-editor-uipx-design-catalog button,.ec-editor-uipx-design-catalog input,.ec-editor-uipx-design-catalog select{max-width:100%;touch-action:manipulation}
+@media(max-width:760px){
+ .ec-editor-uipx-design-catalog .uipx-pro-panel{padding:0}
+ .ec-editor-uipx-design-catalog .uipx-choice-grid{grid-template-columns:1fr;max-height:320px}
+ .ec-editor-uipx-design-catalog .uipx-action-row{display:grid;grid-template-columns:1fr 1fr}
+ .ec-editor-uipx-design-catalog .uipx-color-grid{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ .ec-editor-uipx-design-catalog *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
