@@ -120,8 +120,19 @@
     }
   });
 
-  const observer = new MutationObserver(refresh);
-  observer.observe(document.body, {childList:true, subtree:true});
-  window.addEventListener("load", refresh, {once:true});
+  const previewObserver = new MutationObserver(refresh);
+  const observePreview = () => {
+    const preview = $("#ecLiveClone");
+    if (preview && !preview.dataset.sectionsObserverBound) {
+      preview.dataset.sectionsObserverBound = "true";
+      previewObserver.observe(preview, {childList:true, subtree:true});
+    }
+  };
+  document.addEventListener("click", event => {
+    if (event.target.closest('[data-editor-tab="sections"]')) requestAnimationFrame(refresh);
+  }, true);
+  window.addEventListener("load", () => { observePreview(); refresh(); }, {once:true});
+  const bootstrapObserver = new MutationObserver(() => { observePreview(); refresh(); });
+  bootstrapObserver.observe(document.body, {childList:true, subtree:true});
   refresh();
 })();
